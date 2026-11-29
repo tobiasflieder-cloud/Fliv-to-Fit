@@ -55,18 +55,18 @@ Arme, Beine, Bauch, Rücken, Po, Schulter, Hüfte, Beckenboden, Ganzkörper (9 H
 - **Plan**: fester Zirkel mit Runden und eigener Pause, optional eigene Werte pro Übung.
 - **Frei**: ohne Timer, Wiederholungen/Sekunden pro Durchgang eintragen, Pausen-Uhr.
 - **Abenteuer**: Spielmodus mit Wesen, die man aufheitert (siehe unten).
-- Timer-Ablauf in `bauePhasen()` (Phasen: bereit, uebung, wechsel, pause; im Abenteuer zusätzlich wandern, rast, grummel, abwehr, puste). Countdown-Töne in den letzten 5 s (`countdownTon`), Wdh.-Phasen ohne Countdown mit „Fertig – eintragen“.
+- Timer-Ablauf in `bauePhasen()` (Phasen: bereit, uebung, wechsel, pause; im Abenteuer zusätzlich wandern, rast, ladenfrage, grummel, abwehr, puste). Countdown-Töne in den letzten 5 s (`countdownTon`), Wdh.-Phasen ohne Countdown mit „Fertig – eintragen“.
 
 ## Gerätefilter
 - **Zufall „Womit?“** (Mehrfachauswahl, `geraetErlaubt()`): keine Auswahl = alle Übungen. Sonst ist eine Übung erlaubt, wenn mindestens eines ihrer Geräte gewählt ist; Übungen ohne Gerät nur, wenn „Ohne Gerät“ (`'ohne'`) gewählt ist. Gilt auch für Auf-/Abwärmen (bleibt nichts übrig, fällt der Block weg). Kein Treffer → Toast „Keine Übungen für diese Auswahl“.
 - **Übungsliste und Übungsauswahl** (Einfachauswahl, `geraetFilter()`): „Alle“, „Ohne Gerät“ oder ein Gerät.
 
-## Abenteuer (v1.6 Kampf-Kern, v1.7 Karte/Level/Animationen)
+## Abenteuer (v1.6 Kampf-Kern, v1.7 Karte/Level/Animationen, v1.8 Glühbeeren/Laden/Ausrüstung/Items)
 Code im Abschnitt `/* ---------- Abenteuer ---------- */` in `index.html`. Vierter Reiter auf der Startseite (`S.modus = 'abenteuer'`).
 Grundsätze: für jeden allein, cozy, sanft – man kann nicht verlieren, keine Strafen.
 - **Idee:** Grummelige Wesen (`WESEN`) haben einen Laune-Balken (`ziel`). Übungen sind Angriffe; ist der Balken voll, kommt das Wesen ins Freundebuch.
-- **Reiter:** Status (Level, EP-Balken, Energie) → Karte mit nächstem Ziel und „Weiter wandern“ → „Womit?“ (eigene Geräteauswahl `AB.geraete`, Logik `geraetErlaubt()`)
-  → Angriffs-Slots (`AB.slots`, bearbeiten über `renderAuswahl` mit Zweck `'slots'`, Anzahl `slotAnzahl()`) → Freundebuch.
+- **Reiter:** Status (Figur mit Ausrüstung → Ausrüstung-Screen, Level, EP-Balken, Energie, Glühbeeren, ggf. „Smoothie trinken“) → Karte mit nächstem Ziel und „Weiter wandern“ → „Womit?“ (eigene Geräteauswahl `AB.geraete`, Logik `geraetErlaubt()`)
+  → Angriffs-Slots (`AB.slots`, bearbeiten über `renderAuswahl` mit Zweck `'slots'`, Anzahl `slotAnzahl()`) → Freundebuch und Laden.
 - **Karte** (`KARTE`, Gebiete mit Stationen in Wegreihenfolge; weitere Gebiete anhängen): Gebiet 1 „Pilzwald“:
   Start → pilz → Rastplatz → igel → schnecke → Rastplatz → kraehe → moosriese. `AB.position` = Index der Station, an der die Figur steht.
   Darstellung als SVG (`karteSvg()`, Weg aus Bézier-Stücken `wegStueck()`, Deko `karteDeko()`), im Reiter scrollbar, im Trainings-Screen als Mini-Ausschnitt.
@@ -75,34 +75,53 @@ Grundsätze: für jeden allein, cozy, sanft – man kann nicht verlieren, keine 
   `abenteuerPhaseEnde()` hängt die Phasen fortlaufend an:
   bereit (10 s) → wandern (30 s, Aufwärmen-Übung, Figur läuft live, `figurBewegen()`) → an der Station:
   Wesen → Kampf (bereit mit Intro → Angriff → grummel 5 s → abwehr 15 s → pause → Angriff …),
-  Rastplatz → rast (30 s, Abwärmen-Übung, Energie voll, +30 EP) → automatisch weiter wandern.
+  Rastplatz → rast (30 s, Abwärmen-Übung, Energie voll, +30 EP, +5 🫐) → ladenfrage (10 s „Laden ansehen?“; ohne Tippen automatisch weiter)
+  → wandern. Tippen öffnet den Laden mit „Weiter wandern“; zurück in den Trainings-Screen geht es weiter (popstate-Sonderfall bei laufendem `T`).
   Sieg → `abenteuerSieg()` → Sieg-Screen mit „Weiter wandern“ (gleiche Sitzung) und „Für heute genug“ (`sitzungBeenden()` → Zusammenfassung).
   Freundebuch „Besuchen“ startet einen Kampf mit einem Freund direkt (ohne Wanderung, Position bleibt).
   Abbruch (X): Karte und Freunde bleiben, die Laune des halb aufgeheiterten Wesens nicht.
 - **Kampf-Formeln:** Bonus (`abBonus`): ×2, wenn eine Kategorie zu `mag` gehört; sonst ×0,5, wenn alle Kategorien in `nein` sind; sonst ×1.
-  Laune pro Sekunde Angriff = `staerke × bonus × (1 + 0,05 × (Level − 1))` (`launeProSek`). Bei Wdh.-Übungen höchstens bis zur geschätzten Dauer
+  Laune pro Sekunde Angriff = `staerke × bonus × (1 + 0,05 × (Level − 1)) × (1 + Ausrüstungs-Bonus) × (1,5 mit Kicherkraut)` (`launeProSek`). Bei Wdh.-Übungen höchstens bis zur geschätzten Dauer
   (Wdh. × 3 s); nach „Fertig“ bzw. Zeitablauf wird der Rest gutgeschrieben, beim Überspringen nicht.
   Automatische Angriffswahl (`waehleAngriff`): höchster Bonus, bei Gleichstand zufällig, nicht zweimal direkt hintereinander.
-- **Energie** (`AB.energie`, bleibt zwischen Kämpfen erhalten): Maximum `100 + 5 × (Level − 1)` (`maxEnergie`). Neuer Tag seit `AB.energieDatum` → voll
+- **Energie** (`AB.energie`, bleibt zwischen Kämpfen erhalten): Maximum `100 + 5 × (Level − 1)` + Energie-Bonus der Ausrüstung (`maxEnergie`). Neuer Tag seit `AB.energieDatum` → voll
   (`energieAuffrischen`). Abwehr durchgehalten −10, übersprungen −25. Energie ≤ 0 → puste (30 s), danach 50 % des Maximums. Rastplatz → Maximum.
 - **EP & Level** (nur im Abenteuer): 10 EP pro Minute Sitzungszeit (laufend gebucht in `sitzungBuchen`), +30 EP pro Rastplatz,
   Wesen: `ziel / 2`, beim ersten Mal `ziel`; Moosriese beim ersten Mal +150 Gebiets-Bonus.
   Level n → n+1 braucht `100 × n` EP (`levelInfo`). Pro Level: +5 % Laune-Wirkung, +5 max. Energie. 7. Slot ab Level 3, 8. ab Level 6.
   Gebiet 2 (gibt es noch nicht) öffnet sich ab Level 5, wenn der Moosriese befreundet ist (`KARTE[0].weiter`, nur als Hinweis).
   Level-ups werden in `AB_LEVELUPS` gesammelt und als Overlay gezeigt (`levelUpZeigen`).
+- **Glühbeeren 🫐** (`AB.beeren`, nur im Abenteuer): 2 pro Minute (laufend in `sitzungBuchen`), pro Wesen `ziel / 10` (gerundet, erstes Mal doppelt),
+  +5 pro Rastplatz (+20 mit Wanderrucksack, `rastBeeren`). Anzeige im Status, auf Sieg-Screen und Sitzungsende (Zähl-Animation), im Verlauf.
+- **Laden** (`renderLaden`, Screen `laden`): Ausrüstung und Items mit SVG-Grafik (`ladenBild`), Kauf mit Bestätigung; zu wenig 🫐 → „Noch X 🫐“.
+  Geschenke ohne Preis, gesperrt bis man sie hat („Geschenk vom …“).
+- **Ausrüstung** (`AUSRUESTUNG`, Plätze `PLAETZE`: kopf, hals, ruecken, hand; Screen `ausruestung` über Tippen auf die Figur):
+  Pilzhut (Geschenk Grummelpilz, +10 % Beine), Blätterkrone (150 🫐, +5 % alle), Igel-Mütze (Geschenk Igel, +10 % Bauch), Nebelschal (Geschenk Schnecke,
+  +10 % Schulter), Federschal (80 🫐, +10 % Rücken), Moosumhang (Geschenk Moosriese, +10 max. Energie), Wanderrucksack (100 🫐, +20 🫐 pro Rastplatz),
+  Pusteblumen-Stab (90 🫐, +10 % Po und Hüfte), Sonnenbrille (40 🫐, nur cool). Die Brummelkrähe schenkt nichts.
+  Bonus (`ausruestungsBonus`): pro angelegtem Teil der höchste passende Kategorie-Bonus (bzw. `alle`), alle Teile addiert → Faktor `1 + Summe`.
+  Geschenke kommen beim ersten Aufheitern (`geschenkGeben`, auf dem Sieg-Screen angezeigt, bei freiem Platz gleich angelegt).
+  Im Kampf zeigt das Laune-Plus mitwirkende Teile („🪶 +10 %“). Figur mit Teilen als SVG-Ebenen: `figurInhalt()`/`figurBild()`/`teilSvg()` (Karte, Kampf, Ausrüstung).
+- **Items** (`ITEMS`, gestapelt in `AB.inventar`): Heil-Smoothie 🥤 (25 🫐, +50 Energie), Kicherkraut 🌿 (20 🫐, nächster Angriff ×1,5),
+  Glückskeks 🥠 (40 🫐, doppelte EP für diesen Kampf: Wesen-EP und Minuten-EP des Kampfs noch einmal). Einsetzen nur in der Pause („🎒 Item“, `itemWaehlen`),
+  Smoothie auch im Reiter. Laufende Wirkungen (`T.ab.kicher`, `T.ab.keks`) gehören zum Kampf und werden nicht gespeichert.
+- **Kräftigere Farben nur im Abenteuer:** Klasse `.abenteuer` überschreibt die CSS-Variablen (satter, mehr Kontrast) auf dem Reiter-Inhalt,
+  `#s-training.abenteuer`, `#s-fertig.abenteuer`, Laden, Ausrüstung und Freundebuch; Wesen, Karte und Figur mit `saturate`. Der Rest der App bleibt unverändert.
 - **Verlauf:** ein Eintrag pro Sitzung (`id` der Sitzung, wird bei jedem Sieg und am Ende aktualisiert), ab 1 Minute, auch bei Abbruch:
-  `art:'abenteuer'`, Titel „🌳 Abenteuer: Grummelpilz, Igel“ (bzw. „Pilzwald“), `dauer`, `uebungen` = Angriffe, `wesen:[ids]`, `ep`, `puste`.
+  `art:'abenteuer'`, Titel „🌳 Abenteuer: Grummelpilz, Igel“ (bzw. „Pilzwald“), `dauer`, `uebungen` = Angriffe, `wesen:[ids]`, `ep`, `beeren`, `puste`.
 - **Speicher:** `flivfit.abenteuer.<Profil>` = `{slots:[id], geraete:[], freunde:{<wesen-id>:{erstesMal, anzahl}}, position, energie, energieDatum,
-  ep, uebernahmeV17}`. Das Level wird immer aus `ep` berechnet. Ein laufender Kampf wird nicht gespeichert.
+  ep, uebernahmeV17, beeren, inventar:{<item-id>:anzahl}, ausruestung:{besitz:[id], angelegt:{kopf, hals, ruecken, hand}}, uebernahmeV18}`.
+  Das Level wird immer aus `ep` berechnet. Ein laufender Kampf wird nicht gespeichert. `abLaden()` steht hinter den Ausrüstungs-Konstanten (Reihenfolge wichtig).
   **Übernahme aus v1.6** (`abUebernahme`, einmalig): EP aus Abenteuer-Minuten im Verlauf und Freundebuch (erstes Mal doppelt, Wiederholungen `ziel / 2`),
   Position = Station nach dem letzten befreundeten Wesen.
+  **Übernahme aus v1.7** (`abUebernahmeV18`, einmalig): Glühbeeren aus Abenteuer-Minuten im Verlauf und Freundebuch, Geschenke bereits befreundeter Wesen.
 - **Grafik:** Platzhalter-SVGs: `wesenSvg(id, stimmung)` (grummelig < 33 %, neutral bis 66 %, fröhlich darüber, strahlend beim Sieg, skeptisch kurz bei
-  Resistenz), Karte `karteSvg()`, Figur `figurSvg()`. Zum Ersetzen durch echte Bilder nur diese Funktionen ändern.
+  Resistenz), Karte `karteSvg()`, Figur `figurSvg()`/`figurBild()` mit `teilSvg()`, Laden `ladenBild()`. Zum Ersetzen durch echte Bilder nur diese Funktionen ändern.
 - **Animationen** (nur CSS/SVG, bei `prefers-reduced-motion` aus bzw. reduziert, `WENIG_BEWEGUNG`): Treffer alle 2–3 s (`treffer`: kichern + Herzchen in
   Kategorie-Farbe; Schwäche: lachen, Funkenregen, „Das mag es!“; Resistenz: skeptischer Blick + graues Wölkchen), Stimmungswechsel „Plopp“ mit Glitzer,
   Grummel-Angriff (Backen aufblasen, Wolke fliegt zum Energie-Balken, Balken wackelt), Sieg mit Blüten-Konfetti, EP-Zähl-Animation, Level-up-Overlay.
-- **Erweiterungspunkte für später:** Items/Equipment (Bonus in `abBonus`/`launeProSek`), Gebiet 2 und weitere Gebiete mit Bossen (`KARTE`),
-  Bedingungen (Felder in `WESEN`/`KARTE`), eigene Grafiken.
+- **Erweiterungspunkte für später:** Begleiter (Bonus in `launeProSek`), Gebiet 2 und weitere Gebiete mit Bossen (`KARTE`),
+  Bedingungen (Felder in `WESEN`/`KARTE`), Tagesaufgaben, Abzeichen, eigene Grafiken.
 
 ## Design
 Warm, pastellig, rund. Farben als CSS-Variablen in `:root` (`--bg`, `--peach`, `--accent` …), Schrift Nunito. Nur fürs Handy (Hochformat) gedacht; Safe-Areas beachten.
