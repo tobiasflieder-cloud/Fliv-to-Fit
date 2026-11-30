@@ -1,6 +1,6 @@
 {
   "app": "FlivFit",
-  "stand": "2026-11-30T10:56:30.030Z",
+  "stand": "2026-11-30T21:48:16.465Z",
   "uebungen": [
     {
       "id": "h-ausfallschritt-rotation",
@@ -28,9 +28,11 @@
         }
       },
       "beschreibung": "Hantel vor der Brust halten, einen großen Schritt nach vorne. Unten den Oberkörper zum vorderen Bein drehen, zurück zur Mitte und hochdrücken. Die Beine wechseln sich ab.",
-      "einseitig": false,
-      "bilder": [],
-      "geaendert": 1795556399071
+      "einseitig": true,
+      "bilder": [
+        "data/bilder/h-ausfallschritt-rotation-1.webm"
+      ],
+      "geaendert": 1796074759218
     },
     {
       "id": "h-ausfallschritt-schwert",
@@ -59,8 +61,10 @@
       },
       "beschreibung": "Im Ausfallschritt die Hantel an der gegenüberliegenden Hüfte halten. Beim Hochkommen die Hantel wie ein Schwert diagonal nach außen oben ziehen, beim Absenken zurück. Erst eine Seite, dann die andere.",
       "einseitig": true,
-      "bilder": [],
-      "geaendert": 1795556399071
+      "bilder": [
+        "data/bilder/h-ausfallschritt-schwert-1.webm"
+      ],
+      "geaendert": 1796074878878
     },
     {
       "id": "band-schwert",
@@ -116,8 +120,10 @@
       },
       "beschreibung": "",
       "einseitig": false,
-      "bilder": [],
-      "geaendert": 1795934367025
+      "bilder": [
+        "data/bilder/umwv2tg7rwzo9-1.webm"
+      ],
+      "geaendert": 1796044136507
     },
     {
       "id": "bizeps-band",
@@ -295,8 +301,8 @@
       "id": "h-front-archer",
       "name": "Front Archer",
       "kategorien": [
-        "Schulter",
-        "Rücken"
+        "Rücken",
+        "Schulter"
       ],
       "geraete": [
         "Hantel"
@@ -318,8 +324,10 @@
       },
       "beschreibung": "Zwei Hanteln mit langen Armen nach vorne ausstrecken. Im Wechsel eine Hantel wie beim Bogenschießen zurückziehen und wieder nach vorne führen. Der Oberkörper bleibt ruhig.",
       "einseitig": false,
-      "bilder": [],
-      "geaendert": 1795556399071
+      "bilder": [
+        "data/bilder/h-front-archer-1.webm"
+      ],
+      "geaendert": 1796074978016
     },
     {
       "id": "kb-front-raise",
@@ -434,8 +442,10 @@
       },
       "beschreibung": "Breiter Stand, je eine Hantel links und rechts am Boden. Mit geradem Rücken in die Hüfte beugen, die linke Hantel greifen und nach rechts umsetzen, dann die rechte nach links. Immer wieder aufrichten und abwechseln.",
       "einseitig": false,
-      "bilder": [],
-      "geaendert": 1795547753393
+      "bilder": [
+        "data/bilder/hantel-links-rechts-1.webm"
+      ],
+      "geaendert": 1796075238518
     },
     {
       "id": "hantel-rudern",
@@ -464,8 +474,10 @@
       },
       "beschreibung": "Mit geradem Rücken nach vorne beugen, Knie leicht gebeugt, Hanteln hängen unter den Schultern. Beide Hanteln gleichzeitig zur Hüfte ziehen, Ellbogen nah am Körper, Schulterblätter zusammen. Kontrolliert absenken.",
       "einseitig": false,
-      "bilder": [],
-      "geaendert": 1795547672201
+      "bilder": [
+        "data/bilder/hantel-rudern-1.webm"
+      ],
+      "geaendert": 1796074198574
     },
     {
       "id": "hantel-ueber-kopf",
@@ -494,8 +506,10 @@
       },
       "beschreibung": "Aufrecht stehen, Hanteln auf Schulterhöhe, Handflächen nach vorne. Hanteln gerade über den Kopf drücken, bis die Arme gestreckt sind, und kontrolliert zurück. Bauch fest, kein Hohlkreuz.",
       "einseitig": false,
-      "bilder": [],
-      "geaendert": 1795547686736
+      "bilder": [
+        "data/bilder/hantel-ueber-kopf-1.webm"
+      ],
+      "geaendert": 1796074270569
     },
     {
       "id": "hip-raise-faedeln",
@@ -811,8 +825,10 @@
       },
       "beschreibung": "",
       "einseitig": false,
-      "bilder": [],
-      "geaendert": 1795934393632
+      "bilder": [
+        "data/bilder/umx0ffza7a5tv-1.webm"
+      ],
+      "geaendert": 1796074344398
     },
     {
       "id": "umwz0o9do3atf",
@@ -977,8 +993,10 @@
       },
       "beschreibung": "",
       "einseitig": false,
-      "bilder": [],
-      "geaendert": 1795587549175
+      "bilder": [
+        "data/bilder/umwvqgs1jjyil-1.webm"
+      ],
+      "geaendert": 1796074406351
     },
     {
       "id": "umwvqhm91f99r",
@@ -1006,8 +1024,10 @@
       },
       "beschreibung": "",
       "einseitig": false,
-      "bilder": [],
-      "geaendert": 1795871599731
+      "bilder": [
+        "data/bilder/umwvqhm91f99r-1.webm"
+      ],
+      "geaendert": 1796074449848
     },
     {
       "id": "umwvqfongkb9v",
@@ -1035,8 +1055,10 @@
       },
       "beschreibung": "",
       "einseitig": false,
-      "bilder": [],
-      "geaendert": 1795587498124
+      "bilder": [
+        "data/bilder/umwvqfongkb9v-1.webm"
+      ],
+      "geaendert": 1796075028140
     },
     {
       "id": "umwvqoujvbvxc",
@@ -1064,8 +1086,10 @@
       },
       "beschreibung": "",
       "einseitig": false,
-      "bilder": [],
-      "geaendert": 1795934418317
+      "bilder": [
+        "data/bilder/umwvqoujvbvxc-1.webm"
+      ],
+      "geaendert": 1796074500403
     },
     {
       "id": "liegestuetz",
@@ -1184,8 +1208,8 @@
       "id": "h-open-and-serve",
       "name": "Open and Serve",
       "kategorien": [
-        "Schulter",
-        "Rücken"
+        "Rücken",
+        "Schulter"
       ],
       "geraete": [
         "Hantel"
@@ -1207,8 +1231,10 @@
       },
       "beschreibung": "Hanteln vor dem Körper, Ellbogen 90 Grad gebeugt auf Schulterhöhe. Die Arme nach außen öffnen, sodass die Unterarme nach oben zeigen, dann wieder nach vorne zusammenführen wie beim Servieren.",
       "einseitig": false,
-      "bilder": [],
-      "geaendert": 1795556399071
+      "bilder": [
+        "data/bilder/h-open-and-serve-1.webm"
+      ],
+      "geaendert": 1796075115280
     },
     {
       "id": "pistol-squat",
@@ -1319,8 +1345,10 @@
       },
       "beschreibung": "Leicht vorgebeugt mit geradem Rücken stehen, Hanteln hängen unter den Schultern. Arme mit leicht gebeugten Ellbogen seitlich bis auf Schulterhöhe heben, Schulterblätter zusammenziehen, langsam absenken.",
       "einseitig": false,
-      "bilder": [],
-      "geaendert": 1795547699890
+      "bilder": [
+        "data/bilder/reverse-fly-1.webm"
+      ],
+      "geaendert": 1796075149332
     },
     {
       "id": "umx0ofyiaor7b",
@@ -1601,9 +1629,9 @@
       "beschreibung": "Aufrecht stehen, Hanteln seitlich am Körper. Arme mit leicht gebeugten Ellbogen seitlich bis auf Schulterhöhe heben und langsam wieder senken. Schultern nicht hochziehen, kein Schwung.",
       "einseitig": false,
       "bilder": [
-        "data/bilder/schulter-seitheben-1.mp4"
+        "data/bilder/schulter-seitheben-1.webm"
       ],
-      "geaendert": 1795624909500
+      "geaendert": 1796075193040
     },
     {
       "id": "shoulder-tap",
@@ -1768,8 +1796,10 @@
       },
       "beschreibung": "",
       "einseitig": false,
-      "bilder": [],
-      "geaendert": 1795587168915
+      "bilder": [
+        "data/bilder/umwvq8mmpaexx-1.webm"
+      ],
+      "geaendert": 1796074559586
     },
     {
       "id": "squats",
@@ -1964,8 +1994,10 @@
       },
       "beschreibung": "Die Hantel mit gestreckten Armen über den Kopf halten. Hinter den Kopf absenken, wieder hochstrecken und dann nach vorne unten zu einem angezogenen Knie führen. Die Knie wechseln sich ab.",
       "einseitig": false,
-      "bilder": [],
-      "geaendert": 1795934424177
+      "bilder": [
+        "data/bilder/h-trizeps-lift-zum-knie-1.webm"
+      ],
+      "geaendert": 1796074701236
     },
     {
       "id": "v-fly",
