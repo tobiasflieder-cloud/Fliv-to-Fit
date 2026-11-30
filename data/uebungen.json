@@ -1,6 +1,6 @@
 {
   "app": "FlivFit",
-  "stand": "2026-11-28T13:30:02.127Z",
+  "stand": "2026-11-30T10:56:30.030Z",
   "uebungen": [
     {
       "id": "h-ausfallschritt-rotation",
@@ -12,6 +12,7 @@
       "geraete": [
         "Hantel"
       ],
+      "staerke": 2,
       "profile": [
         "Fliv",
         "Flivi"
@@ -41,6 +42,7 @@
       "geraete": [
         "Hantel"
       ],
+      "staerke": 2,
       "profile": [
         "Fliv",
         "Flivi"
@@ -69,6 +71,7 @@
       "geraete": [
         "Theraband"
       ],
+      "staerke": 2,
       "profile": [
         "Flivi"
       ],
@@ -96,6 +99,7 @@
       "geraete": [
         "Hantel"
       ],
+      "staerke": 1,
       "profile": [
         "Fliv",
         "Flivi"
@@ -113,7 +117,7 @@
       "beschreibung": "",
       "einseitig": false,
       "bilder": [],
-      "geaendert": 1795871625472
+      "geaendert": 1795934367025
     },
     {
       "id": "bizeps-band",
@@ -124,6 +128,7 @@
       "geraete": [
         "Theraband"
       ],
+      "staerke": 2,
       "profile": [
         "Flivi"
       ],
@@ -150,6 +155,7 @@
         "Schulter"
       ],
       "geraete": [],
+      "staerke": 2,
       "profile": [
         "Fliv",
         "Flivi"
@@ -179,6 +185,7 @@
       "geraete": [
         "Kettlebell"
       ],
+      "staerke": 3,
       "profile": [
         "Fliv",
         "Flivi"
@@ -196,7 +203,7 @@
       "beschreibung": "Kettlebell zur Brust hochbeugen, dann gerade nach vorne wegdrücken, bis die Arme gestreckt sind. Zurück zur Brust holen und absenken.",
       "einseitig": false,
       "bilder": [],
-      "geaendert": 1795595460375
+      "geaendert": 1795934373176
     },
     {
       "id": "kb-curl-up-press",
@@ -208,6 +215,7 @@
       "geraete": [
         "Kettlebell"
       ],
+      "staerke": 2,
       "profile": [
         "Fliv",
         "Flivi"
@@ -228,6 +236,33 @@
       "geaendert": 1795556399071
     },
     {
+      "id": "umx0og94653rr",
+      "name": "Dead Bug",
+      "kategorien": [
+        "Bauch"
+      ],
+      "geraete": [],
+      "staerke": 3,
+      "profile": [
+        "Fliv",
+        "Flivi"
+      ],
+      "werte": {
+        "Fliv": {
+          "modus": "zeit",
+          "wert": null
+        },
+        "Flivi": {
+          "modus": "zeit",
+          "wert": null
+        }
+      },
+      "beschreibung": "",
+      "einseitig": false,
+      "bilder": [],
+      "geaendert": 1795944537237
+    },
+    {
       "id": "kb-ellenbogen-zu-knie",
       "name": "Ellenbogen zu Knie",
       "kategorien": [
@@ -236,6 +271,7 @@
       "geraete": [
         "Kettlebell"
       ],
+      "staerke": 1,
       "profile": [
         "Fliv",
         "Flivi"
@@ -253,7 +289,7 @@
       "beschreibung": "Aufrecht stehen, Kettlebell vor der Brust. Abwechselnd ein Knie hochziehen und den Oberkörper mit der Kettlebell zum Knie drehen. Bauch dabei aktiv anspannen.",
       "einseitig": false,
       "bilder": [],
-      "geaendert": 1795556399071
+      "geaendert": 1795944543595
     },
     {
       "id": "h-front-archer",
@@ -265,6 +301,7 @@
       "geraete": [
         "Hantel"
       ],
+      "staerke": 2,
       "profile": [
         "Fliv",
         "Flivi"
@@ -293,6 +330,7 @@
       "geraete": [
         "Kettlebell"
       ],
+      "staerke": 2,
       "profile": [
         "Fliv",
         "Flivi"
@@ -310,7 +348,7 @@
       "beschreibung": "Kettlebell mit beiden Händen vor den Oberschenkeln. Mit fast gestreckten Armen bis auf Schulterhöhe heben und langsam wieder senken, ohne Schwung.",
       "einseitig": false,
       "bilder": [],
-      "geaendert": 1795556399071
+      "geaendert": 1795944651379
     },
     {
       "id": "kb-up-lift",
@@ -322,6 +360,7 @@
       "geraete": [
         "Kettlebell"
       ],
+      "staerke": 1,
       "profile": [
         "Fliv",
         "Flivi"
@@ -339,7 +378,7 @@
       "beschreibung": "Die Kettlebell steht vor dir. Mit beiden Händen greifen und nach oben vor die Brust ziehen, die Ellbogen führen nach außen oben. Langsam wieder absenken.",
       "einseitig": false,
       "bilder": [],
-      "geaendert": 1795586727693
+      "geaendert": 1795934383267
     },
     {
       "id": "hanging-leg-raise",
@@ -350,6 +389,7 @@
       "geraete": [
         "Klimmzugstange"
       ],
+      "staerke": 2,
       "profile": [
         "Flivi"
       ],
@@ -377,6 +417,7 @@
       "geraete": [
         "Hantel"
       ],
+      "staerke": 2,
       "profile": [
         "Fliv",
         "Flivi"
@@ -406,6 +447,7 @@
       "geraete": [
         "Hantel"
       ],
+      "staerke": 2,
       "profile": [
         "Fliv",
         "Flivi"
@@ -435,6 +477,7 @@
       "geraete": [
         "Hantel"
       ],
+      "staerke": 2,
       "profile": [
         "Fliv",
         "Flivi"
@@ -462,6 +505,7 @@
         "Hüfte"
       ],
       "geraete": [],
+      "staerke": 2,
       "profile": [
         "Fliv",
         "Flivi"
@@ -489,6 +533,7 @@
         "Po"
       ],
       "geraete": [],
+      "staerke": 2,
       "profile": [
         "Fliv",
         "Flivi"
@@ -516,6 +561,7 @@
         "Schulter"
       ],
       "geraete": [],
+      "staerke": 2,
       "profile": [
         "Fliv",
         "Flivi"
@@ -543,6 +589,7 @@
         "Schulter"
       ],
       "geraete": [],
+      "staerke": 3,
       "profile": [
         "Fliv",
         "Flivi"
@@ -560,7 +607,7 @@
       "beschreibung": "",
       "einseitig": false,
       "bilder": [],
-      "geaendert": 1795587267858
+      "geaendert": 1795944552570
     },
     {
       "id": "kettlebell-rundherum",
@@ -571,6 +618,7 @@
       "geraete": [
         "Kettlebell"
       ],
+      "staerke": 3,
       "profile": [
         "Fliv",
         "Flivi"
@@ -588,7 +636,7 @@
       "beschreibung": "Aufrecht stehen, Kettlebell auf Hüfthöhe. Die Kettlebell um den Körper herum von einer Hand in die andere übergeben. Bauch fest, Hüfte ruhig. Zwischendurch die Richtung wechseln.",
       "einseitig": false,
       "bilder": [],
-      "geaendert": 1795587084355
+      "geaendert": 1795944667336
     },
     {
       "id": "kettlebell-ran-hoch",
@@ -599,6 +647,7 @@
       "geraete": [
         "Kettlebell"
       ],
+      "staerke": 2,
       "profile": [
         "Flivi"
       ],
@@ -626,6 +675,7 @@
       "geraete": [
         "Kettlebell"
       ],
+      "staerke": 2,
       "profile": [
         "Fliv",
         "Flivi"
@@ -655,6 +705,7 @@
       "geraete": [
         "Klimmzugstange"
       ],
+      "staerke": 2,
       "profile": [
         "Flivi"
       ],
@@ -683,6 +734,7 @@
       "geraete": [
         "Kettlebell"
       ],
+      "staerke": 3,
       "profile": [
         "Fliv",
         "Flivi"
@@ -700,7 +752,7 @@
       "beschreibung": "Aufrecht knien, Bauch fest. Die Kettlebell nah am Körper um den Kopf kreisen lassen, ohne ins Hohlkreuz zu gehen. Zwischendurch die Richtung wechseln.",
       "einseitig": false,
       "bilder": [],
-      "geaendert": 1795556399071
+      "geaendert": 1795944558936
     },
     {
       "id": "kb-kneeling-cross-chop",
@@ -712,6 +764,7 @@
       "geraete": [
         "Kettlebell"
       ],
+      "staerke": 2,
       "profile": [
         "Fliv",
         "Flivi"
@@ -741,6 +794,7 @@
       "geraete": [
         "Hantel"
       ],
+      "staerke": 3,
       "profile": [
         "Fliv",
         "Flivi"
@@ -758,7 +812,7 @@
       "beschreibung": "",
       "einseitig": false,
       "bilder": [],
-      "geaendert": 1795871367007
+      "geaendert": 1795934393632
     },
     {
       "id": "umwz0o9do3atf",
@@ -770,6 +824,7 @@
       "geraete": [
         "Kettlebell"
       ],
+      "staerke": 3,
       "profile": [
         "Fliv",
         "Flivi"
@@ -787,7 +842,7 @@
       "beschreibung": "",
       "einseitig": false,
       "bilder": [],
-      "geaendert": 1795786092924
+      "geaendert": 1795934409034
     },
     {
       "id": "l-sit",
@@ -796,6 +851,7 @@
         "Bauch"
       ],
       "geraete": [],
+      "staerke": 2,
       "profile": [
         "Flivi"
       ],
@@ -821,6 +877,7 @@
         "Bauch"
       ],
       "geraete": [],
+      "staerke": 2,
       "profile": [
         "Flivi"
       ],
@@ -846,6 +903,7 @@
         "Bauch"
       ],
       "geraete": [],
+      "staerke": 2,
       "profile": [
         "Flivi"
       ],
@@ -873,6 +931,7 @@
       "geraete": [
         "Kettlebell"
       ],
+      "staerke": 2,
       "profile": [
         "Fliv",
         "Flivi"
@@ -901,6 +960,7 @@
       "geraete": [
         "Hantel"
       ],
+      "staerke": 2,
       "profile": [
         "Fliv",
         "Flivi"
@@ -929,6 +989,7 @@
       "geraete": [
         "Hantel"
       ],
+      "staerke": 2,
       "profile": [
         "Fliv",
         "Flivi"
@@ -957,6 +1018,7 @@
       "geraete": [
         "Hantel"
       ],
+      "staerke": 2,
       "profile": [
         "Fliv",
         "Flivi"
@@ -985,6 +1047,7 @@
       "geraete": [
         "Hantel"
       ],
+      "staerke": 3,
       "profile": [
         "Fliv",
         "Flivi"
@@ -1002,7 +1065,7 @@
       "beschreibung": "",
       "einseitig": false,
       "bilder": [],
-      "geaendert": 1795587925675
+      "geaendert": 1795934418317
     },
     {
       "id": "liegestuetz",
@@ -1011,6 +1074,7 @@
         "Arme"
       ],
       "geraete": [],
+      "staerke": 2,
       "profile": [
         "Flivi"
       ],
@@ -1038,6 +1102,7 @@
       "geraete": [
         "Liegestützgriffe"
       ],
+      "staerke": 2,
       "profile": [
         "Flivi"
       ],
@@ -1065,6 +1130,7 @@
       "geraete": [
         "Ringe"
       ],
+      "staerke": 2,
       "profile": [
         "Flivi"
       ],
@@ -1094,6 +1160,7 @@
       "geraete": [
         "Hantel"
       ],
+      "staerke": 2,
       "profile": [
         "Fliv",
         "Flivi"
@@ -1123,6 +1190,7 @@
       "geraete": [
         "Hantel"
       ],
+      "staerke": 2,
       "profile": [
         "Fliv",
         "Flivi"
@@ -1150,6 +1218,7 @@
         "Po"
       ],
       "geraete": [],
+      "staerke": 2,
       "profile": [
         "Flivi"
       ],
@@ -1178,6 +1247,7 @@
       "geraete": [
         "Theraband"
       ],
+      "staerke": 2,
       "profile": [
         "Flivi"
       ],
@@ -1203,6 +1273,7 @@
         "Bauch"
       ],
       "geraete": [],
+      "staerke": 3,
       "profile": [
         "Fliv",
         "Flivi"
@@ -1220,7 +1291,7 @@
       "beschreibung": "Im Unterarmstütz abwechselnd einen Fuß seitlich abtippen und zurück. Der Körper bleibt eine gerade Linie, die Hüfte ruhig.",
       "einseitig": false,
       "bilder": [],
-      "geaendert": 1795556399071
+      "geaendert": 1795944593829
     },
     {
       "id": "reverse-fly",
@@ -1231,6 +1302,7 @@
       "geraete": [
         "Hantel"
       ],
+      "staerke": 2,
       "profile": [
         "Fliv",
         "Flivi"
@@ -1251,6 +1323,34 @@
       "geaendert": 1795547699890
     },
     {
+      "id": "umx0ofyiaor7b",
+      "name": "Reverse Plank",
+      "kategorien": [
+        "Rücken",
+        "Schulter"
+      ],
+      "geraete": [],
+      "staerke": 3,
+      "profile": [
+        "Fliv",
+        "Flivi"
+      ],
+      "werte": {
+        "Fliv": {
+          "modus": "zeit",
+          "wert": null
+        },
+        "Flivi": {
+          "modus": "zeit",
+          "wert": null
+        }
+      },
+      "beschreibung": "",
+      "einseitig": false,
+      "bilder": [],
+      "geaendert": 1795944625467
+    },
+    {
       "id": "ringe-arme-vor",
       "name": "Ringe Arme vor",
       "kategorien": [
@@ -1260,6 +1360,7 @@
       "geraete": [
         "Ringe"
       ],
+      "staerke": 2,
       "profile": [
         "Flivi"
       ],
@@ -1287,6 +1388,7 @@
       "geraete": [
         "Ringe"
       ],
+      "staerke": 2,
       "profile": [
         "Flivi"
       ],
@@ -1315,6 +1417,7 @@
       "geraete": [
         "Hantel"
       ],
+      "staerke": 2,
       "profile": [
         "Flivi"
       ],
@@ -1343,6 +1446,7 @@
       "geraete": [
         "Theraband"
       ],
+      "staerke": 2,
       "profile": [
         "Flivi"
       ],
@@ -1371,6 +1475,7 @@
       "geraete": [
         "Hantel"
       ],
+      "staerke": 2,
       "profile": [
         "Fliv",
         "Flivi"
@@ -1397,6 +1502,7 @@
         "Bauch"
       ],
       "geraete": [],
+      "staerke": 2,
       "profile": [
         "Fliv",
         "Flivi"
@@ -1423,6 +1529,7 @@
         "Schulter"
       ],
       "geraete": [],
+      "staerke": 2,
       "profile": [
         "Flivi"
       ],
@@ -1448,6 +1555,7 @@
         "Schulter"
       ],
       "geraete": [],
+      "staerke": 2,
       "profile": [
         "Flivi"
       ],
@@ -1475,6 +1583,7 @@
       "geraete": [
         "Hantel"
       ],
+      "staerke": 2,
       "profile": [
         "Fliv",
         "Flivi"
@@ -1503,6 +1612,7 @@
         "Bauch"
       ],
       "geraete": [],
+      "staerke": 2,
       "profile": [
         "Flivi"
       ],
@@ -1530,6 +1640,7 @@
       "geraete": [
         "Kettlebell"
       ],
+      "staerke": 1,
       "profile": [
         "Fliv",
         "Flivi"
@@ -1547,7 +1658,7 @@
       "beschreibung": "Aufrecht stehen, Kettlebell seitlich in einer Hand. Den Oberkörper zur Seite der Kettlebell neigen und mit der seitlichen Bauchmuskulatur wieder aufrichten. Nicht nach vorne oder hinten kippen.",
       "einseitig": true,
       "bilder": [],
-      "geaendert": 1795556399071
+      "geaendert": 1795944598718
     },
     {
       "id": "side-plank",
@@ -1556,6 +1667,7 @@
         "Bauch"
       ],
       "geraete": [],
+      "staerke": 2,
       "profile": [
         "Fliv",
         "Flivi"
@@ -1576,12 +1688,40 @@
       "geaendert": 1795547641911
     },
     {
+      "id": "umx0ogph3tj1o",
+      "name": "Side Plank Öffnung",
+      "kategorien": [
+        "Bauch"
+      ],
+      "geraete": [],
+      "staerke": 3,
+      "profile": [
+        "Fliv",
+        "Flivi"
+      ],
+      "werte": {
+        "Fliv": {
+          "modus": "zeit",
+          "wert": null
+        },
+        "Flivi": {
+          "modus": "zeit",
+          "wert": null
+        }
+      },
+      "beschreibung": "",
+      "einseitig": false,
+      "bilder": [],
+      "geaendert": 1795944603812
+    },
+    {
       "id": "slow-mountain-climber",
       "name": "Slow Mountain Climber",
       "kategorien": [
         "Bauch"
       ],
       "geraete": [],
+      "staerke": 3,
       "profile": [
         "Fliv",
         "Flivi"
@@ -1599,7 +1739,7 @@
       "beschreibung": "Im hohen Stütz langsam ein Knie zur Brust ziehen, kurz halten und zurückstellen, dann die andere Seite. Die Hüfte bleibt tief und ruhig.",
       "einseitig": false,
       "bilder": [],
-      "geaendert": 1795556399071
+      "geaendert": 1795944607685
     },
     {
       "id": "umwvq8mmpaexx",
@@ -1611,6 +1751,7 @@
       "geraete": [
         "Hantel"
       ],
+      "staerke": 2,
       "profile": [
         "Fliv",
         "Flivi"
@@ -1638,6 +1779,7 @@
         "Po"
       ],
       "geraete": [],
+      "staerke": 1,
       "profile": [
         "Fliv",
         "Flivi"
@@ -1655,7 +1797,7 @@
       "beschreibung": "Füße etwa schulterbreit, Zehen leicht nach außen. Po nach hinten unten schieben, als würdest du dich setzen, bis die Oberschenkel etwa waagerecht sind. Knie zeigen über die Zehen, Fersen bleiben am Boden. Kräftig hochdrücken.",
       "einseitig": false,
       "bilder": [],
-      "geaendert": 1795547617683
+      "geaendert": 1795944533397
     },
     {
       "id": "kb-stehend-rotation",
@@ -1666,6 +1808,7 @@
       "geraete": [
         "Kettlebell"
       ],
+      "staerke": 1,
       "profile": [
         "Fliv",
         "Flivi"
@@ -1683,7 +1826,7 @@
       "beschreibung": "Hüftbreit stehen, Kettlebell mit beiden Händen vor der Brust. Den Oberkörper kontrolliert nach links und rechts drehen, die Hüfte zeigt dabei nach vorne.",
       "einseitig": false,
       "bilder": [],
-      "geaendert": 1795556399071
+      "geaendert": 1795944611632
     },
     {
       "id": "superman",
@@ -1692,6 +1835,7 @@
         "Rücken"
       ],
       "geraete": [],
+      "staerke": 2,
       "profile": [
         "Fliv",
         "Flivi"
@@ -1719,6 +1863,7 @@
         "Hüfte"
       ],
       "geraete": [],
+      "staerke": 2,
       "profile": [
         "Fliv",
         "Flivi"
@@ -1746,6 +1891,7 @@
         "Ganzkörper"
       ],
       "geraete": [],
+      "staerke": 3,
       "profile": [
         "Fliv",
         "Flivi"
@@ -1763,7 +1909,7 @@
       "beschreibung": "Im Vierfüßlerstand die Knie ein paar Zentimeter vom Boden abheben (Tigerstand). Die Beine nach hinten in den hohen Stütz strecken und wieder zurück in den Tigerstand.",
       "einseitig": false,
       "bilder": [],
-      "geaendert": 1795556399071
+      "geaendert": 1795944620382
     },
     {
       "id": "tip-toe",
@@ -1772,6 +1918,7 @@
         "Beine"
       ],
       "geraete": [],
+      "staerke": 2,
       "profile": [
         "Flivi"
       ],
@@ -1800,6 +1947,7 @@
       "geraete": [
         "Hantel"
       ],
+      "staerke": 3,
       "profile": [
         "Fliv",
         "Flivi"
@@ -1817,7 +1965,7 @@
       "beschreibung": "Die Hantel mit gestreckten Armen über den Kopf halten. Hinter den Kopf absenken, wieder hochstrecken und dann nach vorne unten zu einem angezogenen Knie führen. Die Knie wechseln sich ab.",
       "einseitig": false,
       "bilder": [],
-      "geaendert": 1795556399071
+      "geaendert": 1795934424177
     },
     {
       "id": "v-fly",
@@ -1829,6 +1977,7 @@
       "geraete": [
         "Hantel"
       ],
+      "staerke": 2,
       "profile": [
         "Flivi"
       ],
