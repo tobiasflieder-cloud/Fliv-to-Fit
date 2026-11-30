@@ -32,7 +32,18 @@ Bei jeder Änderung beide Stellen anpassen, sonst laden die Handys das Update ni
   - `bilder[]` enthält Fotos **und Videos** gemischt (Blob lokal, Pfad auf GitHub; erkannt über `istVideo()`).
     Fotos werden auf 1200 px verkleinert. Videos werden beim Hinzufügen komprimiert (`komprimiereVideo()`: Canvas + MediaRecorder,
     720p, ca. 1,5 Mbit/s, ohne Ton, WebM; dauert so lange wie das Video). Ist das Ergebnis nicht kleiner oder klappt es nicht, wird das Original genommen.
-    Limit danach max. 20 MB (`VIDEO_MAX_MB`).
+    Limit danach max. 20 MB (`VIDEO_MAX_MB`, Meldung „… bitte kürzer schneiden“).
+    **Bearbeiten-Ansicht** (`videoBearbeiten()`, Vollbild-Overlay `#video-edit`, v1.9): öffnet sich automatisch für jedes neu hinzugefügte Video
+    (nacheinander, vor der Komprimierung) und nachträglich über ✂️ auf dem Video im Übungs-Editor (Videos vom GitHub-Stand werden per `fetch` als Blob geladen;
+    das Ergebnis ersetzt das Video an derselben Stelle, gespeichert wird wie immer über „Speichern“). Reiter: ✂️ Kürzen (Zeitleiste mit Filmstreifen,
+    Griffe Start/Ende, ±0,5 s, „Ausschnitt abspielen“ in Schleife, Mindestlänge 1 s), 🔄 Drehen (↺/↻ 90°, 0/90/180/270°), ⬚ Zuschneiden
+    (Rahmen mit Ecken und verschiebbarer Fläche, Frei / 3:4 / 1:1 / 4:3, Zurücksetzen; bezieht sich auf das gedrehte Bild, wird beim Drehen mitgedreht).
+    Vorschau als Canvas (zeigt Drehung und Zuschnitt live). Buttons „Ganzes Video“ (nur komprimieren wie bisher) und „Übernehmen“, X bzw. Zurück = abbrechen.
+    Ablauf in `videoVerarbeiten()`. `komprimiereVideo(file, fortschritt, opts)` mit `opts = {start, ende, drehung, zuschnitt:{x, y, b, h}}`
+    (Zuschnitt relativ 0–1 zum gedrehten Bild): springt zu `start` (wartet auf `seeked`), nimmt bis `ende` auf, zeichnet per `zeichneGedreht()` gedreht
+    und nur den Zuschnitt (max. 720p an der langen Seite). Mit Bearbeitung wird immer das Ergebnis genommen (klappt es nicht → Meldung, nichts geändert);
+    „Ganzes Video“ nimmt wie bisher das Original, wenn das Ergebnis nicht kleiner ist. Recorder-Format WebM, sonst MP4 (Safari).
+    WebM-Videos aus MediaRecorder kennen ihre Dauer oft nicht – `videoDauer()` ermittelt sie.
     Pfade vom GitHub-Stand bekommen in `norm()` ein `?v=<geaendert>` angehängt, damit ersetzte Dateien gleichen Namens neu geladen werden.
     Im Training: Fotos wechseln alle 2,5 s, Videos laufen stumm bis zum Ende (einziges Medium: in Schleife), siehe `zeigeMedium()`.
     Der Service Worker lädt Videos immer komplett und cacht sie, damit sie offline laufen.

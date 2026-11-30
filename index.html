@@ -326,6 +326,47 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 .leistung i.best{background:var(--butter)}
 #s-training .tr-pause-btn.fertig{background:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(227,137,106,.35);min-width:200px;padding:14px 18px;font-size:1.05rem}
 .eintrag .details{display:block;font-size:.78rem;color:var(--ink);opacity:.75;font-weight:600;margin-top:2px}
+/* ===== Video bearbeiten (v1.9) ===== */
+.ve{position:fixed;inset:0;z-index:48;background:var(--bg);display:flex;flex-direction:column;padding:calc(var(--st) + 10px) 16px calc(var(--sb) + 14px)}
+.ve-kopf{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ve-kopf b{flex:1;text-align:center;font-size:1.1rem}
+.ve-buehne{flex:1;min-height:140px;display:flex;align-items:center;justify-content:center;position:relative}
+.ve-buehne>video{position:absolute;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none}
+.ve-laden{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:var(--muted)}
+.ve-bild{position:relative;overflow:hidden;border-radius:14px;touch-action:none;line-height:0}
+.ve-bild canvas{display:block;background:#000}
+.ve-play{position:absolute;right:8px;bottom:8px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:var(--shadow);z-index:3}
+.ve-play svg{width:20px;height:20px}
+.ve-crop{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(40,28,22,.55);touch-action:none;cursor:move;z-index:2}
+.ve-crop[hidden]{display:none}
+.ve-ecke{position:absolute;width:40px;height:40px}
+.ve-ecke::after{content:'';position:absolute;width:16px;height:16px;border:4px solid #fff}
+.ve-ecke[data-ecke=lo]{left:-4px;top:-4px}.ve-ecke[data-ecke=lo]::after{left:0;top:0;border-right:0;border-bottom:0;border-radius:6px 0 0 0}
+.ve-ecke[data-ecke=ro]{right:-4px;top:-4px}.ve-ecke[data-ecke=ro]::after{right:0;top:0;border-left:0;border-bottom:0;border-radius:0 6px 0 0}
+.ve-ecke[data-ecke=lu]{left:-4px;bottom:-4px}.ve-ecke[data-ecke=lu]::after{left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 6px}
+.ve-ecke[data-ecke=ru]{right:-4px;bottom:-4px}.ve-ecke[data-ecke=ru]::after{right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 6px 0}
+.ve-tabs{margin:12px auto 10px}
+.ve-panel{min-height:168px}
+.ve-zeit{position:relative;height:52px;margin:8px 18px 4px;border-radius:12px;background:#E9DDD0;touch-action:none}
+.ve-film{position:absolute;inset:0;display:flex;border-radius:12px;overflow:hidden}
+.ve-film canvas{flex:1;min-width:0;height:100%;object-fit:cover}
+.ve-dunkel{position:absolute;top:0;bottom:0;background:rgba(40,28,22,.6)}
+.ve-dunkel.links{left:0;border-radius:12px 0 0 12px}
+.ve-dunkel.rechts{right:0;border-radius:0 12px 12px 0}
+.ve-pos{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:#fff;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.25);pointer-events:none}
+.ve-griff{position:absolute;top:-8px;bottom:-8px;width:40px;margin-left:-20px;display:flex;justify-content:center;touch-action:none;cursor:ew-resize}
+.ve-griff i{width:12px;height:100%;border-radius:6px;background:var(--accent);box-shadow:0 2px 6px rgba(0,0,0,.2);border:2px solid #fff}
+.ve-info{text-align:center;font-weight:800;margin:10px 0 8px}
+.ve-fein{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;font-size:.8rem;font-weight:800;color:var(--muted)}
+.ve-fein .btn.klein{padding:8px 9px;font-size:.82rem}
+.ve-fein span{margin-left:4px}
+.ve-abspielen{display:flex;margin:10px auto 0}
+.ve-dreh{display:flex;align-items:center;justify-content:center;gap:16px;margin:16px 0 8px}
+.ve-dreh .btn{width:auto;padding:14px 20px}
+.ve-dreh span{font-weight:800;font-size:1.2rem;min-width:50px;text-align:center}
+.ve-formate{justify-content:center;margin-top:8px}
+.ve-unten{margin-top:6px}
+.bild .vid.schnitt{font-size:.85rem;padding:4px 8px;border:0;cursor:pointer;z-index:2}
 /* ===== Abenteuer ===== */
 .wesen{display:block;width:100%;height:100%;overflow:visible}
 .wesen .koerper{animation:wipp 2.8s ease-in-out infinite;transform-origin:60px 108px}
@@ -569,7 +610,7 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 
 <script>
 'use strict';
-const APP_VERSION = '1.8.0';
+const APP_VERSION = '1.9.0';
 const $ = s => document.querySelector(s);
 
 /* ---------- Icons ---------- */
@@ -838,6 +879,7 @@ function zeige(name, arg){
   window.scrollTo(0, 0);
 }
 window.addEventListener('popstate', e => {
+  if(VE){ history.pushState(VE.zustand, ''); VE.abbrechen(); return; }   // Zurück schließt die Video-Bearbeitung
   if(document.body.dataset.screen === 'training' && T){
     history.pushState({s:'training'}, '');
     beendenFragen();
@@ -2721,12 +2763,26 @@ function renderWerte(){
 function renderBilder(){
   const box = $('#e-bilder');
   box.innerHTML = EDIT.bilder.map((b, i) => `
-    <div class="bild">${istVideo(b) ? videoTag(b) + '<span class="vid">🎬</span><span class="kaputt">Video lässt sich hier nicht abspielen</span>' : `<img src="${esc(bildUrl(b))}" alt="">`}<span class="nr">${i+1}</span>
+    <div class="bild">${istVideo(b) ? videoTag(b) + `<button class="vid schnitt" data-schnitt="${i}" aria-label="Video bearbeiten">✂️</button><span class="kaputt">Video lässt sich hier nicht abspielen</span>` : `<img src="${esc(bildUrl(b))}" alt="">`}<span class="nr">${i+1}</span>
       <div class="akt"><button data-l="${i}" ${i===0?'style="visibility:hidden"':''}>◀</button><button data-x="${i}">✕</button><button data-r="${i}" ${i===EDIT.bilder.length-1?'style="visibility:hidden"':''}>▶</button></div></div>`).join('') +
     `<button class="bild-neu" id="e-bild-neu">${I.kamera}Foto/Video hinzufügen</button>`;
   box.querySelectorAll('video').forEach(v => v.onerror = () => v.closest('.bild').classList.add('fehler'));
   box.querySelector('#e-bild-neu').onclick = () => { const f = $('#datei'); f.value = ''; f.click(); };
   box.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { EDIT.bilder.splice(+b.dataset.x, 1); renderBilder(); });
+  // Vorhandenes Video nachträglich bearbeiten (auch vom GitHub-Stand: Pfad → Blob laden); ersetzt das Video an derselben Stelle
+  box.querySelectorAll('[data-schnitt]').forEach(b => b.onclick = async () => {
+    const i = +b.dataset.schnitt, alt = EDIT.bilder[i], ed = EDIT;
+    let blob = alt;
+    if(typeof alt === 'string'){
+      toast('Video wird geladen …');
+      try{ const r = await fetch(bildUrl(alt)); if(!r.ok) throw new Error(r.status); blob = await r.blob(); }
+      catch(err){ toast('Das Video konnte nicht geladen werden'); return; }
+    }
+    const neu = await videoVerarbeiten(blob);
+    if(!neu || EDIT !== ed || EDIT.bilder[i] !== alt) return;
+    EDIT.bilder[i] = neu; renderBilder();
+    toast('Video ersetzt – zum Übernehmen „Speichern“ tippen');
+  });
   box.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { const i = +b.dataset.l; [EDIT.bilder[i-1], EDIT.bilder[i]] = [EDIT.bilder[i], EDIT.bilder[i-1]]; renderBilder(); });
   box.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { const i = +b.dataset.r; [EDIT.bilder[i+1], EDIT.bilder[i]] = [EDIT.bilder[i], EDIT.bilder[i+1]]; renderBilder(); });
 }
@@ -2741,61 +2797,355 @@ async function verkleinere(file){
     return await new Promise(r => c.toBlob(r, 'image/jpeg', 0.82));
   } finally { URL.revokeObjectURL(url); }
 }
-/* Video verkleinern: im Hintergrund abspielen, Bild für Bild auf ein Canvas zeichnen und mit MediaRecorder
-   neu aufnehmen (720p, ca. 1,5 Mbit/s, ohne Ton, WebM). Dauert so lange wie das Video. Gibt null zurück, wenn es nicht geht. */
+/* ---------- Video bearbeiten (v1.9): Kürzen, Drehen, Zuschneiden ----------
+   videoBearbeiten(blob) öffnet ein Vollbild-Overlay und liefert {opts} (Bearbeitung), {opts:null} („Ganzes Video“) oder null (abgebrochen).
+   opts = {start, ende, drehung, zuschnitt:{x, y, b, h}} – Zuschnitt relativ (0–1) zum gedrehten Bild. Umgesetzt in komprimiereVideo(). */
+// Größe des gedrehten Bilds
+const gedrehteGroesse = (vw, vh, d) => d % 180 ? {rw:vh, rh:vw} : {rw:vw, rh:vh};
+// Zeichnet das Video gedreht (Uhrzeigersinn) in ein Koordinatensystem der Größe rw × rh (Transformation vorher setzen)
+function zeichneGedreht(ctx, v, d, rw, rh){
+  ctx.save();
+  if(d === 90){ ctx.translate(rw, 0); ctx.rotate(Math.PI / 2); }
+  else if(d === 180){ ctx.translate(rw, rh); ctx.rotate(Math.PI); }
+  else if(d === 270){ ctx.translate(0, rh); ctx.rotate(-Math.PI / 2); }
+  ctx.drawImage(v, 0, 0, v.videoWidth, v.videoHeight);
+  ctx.restore();
+}
+// Wartet auf ein Video-Ereignis (mit Zeitgrenze)
+const videoWarten = (v, ereignis, ms = 8000) => new Promise(res => {
+  let fertig = false;
+  const ende = ok => { if(fertig) return; fertig = true; v.removeEventListener(ereignis, an); res(ok); };
+  const an = () => ende(true);
+  v.addEventListener(ereignis, an); setTimeout(() => ende(false), ms);
+});
+async function springeZu(v, t){
+  if(Math.abs(v.currentTime - t) < 0.01) return true;
+  const w = videoWarten(v, 'seeked'); v.currentTime = t; return w;
+}
+// Mit MediaRecorder aufgenommene WebM-Videos kennen ihre Dauer oft nicht (Infinity) – einmal ans Ende springen, dann ist sie bekannt
+async function videoDauer(v){
+  if(isFinite(v.duration) && v.duration > 0) return v.duration;
+  const w = videoWarten(v, 'durationchange', 5000);
+  v.currentTime = 1e9; await w;
+  await springeZu(v, 0);
+  return isFinite(v.duration) && v.duration > 0 ? v.duration : 0;
+}
+
+let VE = null;   // offene Bearbeiten-Ansicht
+function videoBearbeiten(blob){
+  return new Promise(async res => {
+    const url = URL.createObjectURL(blob);
+    const el = document.createElement('div'); el.className = 've'; el.id = 'video-edit';
+    el.innerHTML = `
+      <div class="ve-kopf"><button class="icon-btn" data-ve="x" aria-label="Abbrechen">${I.x}</button><b>Video bearbeiten</b><span style="width:44px"></span></div>
+      <div class="ve-buehne"><div class="ve-bild" id="ve-bild"><canvas id="ve-canvas"></canvas><div class="ve-crop" id="ve-crop" hidden>
+          <div class="ve-ecke" data-ecke="lo"></div><div class="ve-ecke" data-ecke="ro"></div><div class="ve-ecke" data-ecke="lu"></div><div class="ve-ecke" data-ecke="ru"></div></div>
+        <button class="ve-play" id="ve-play" aria-label="Abspielen">${I.play}</button></div>
+        <video id="ve-video" muted playsinline preload="auto"></video><div class="ve-laden" id="ve-laden">Video wird geladen …</div></div>
+      <div class="segment ve-tabs">${[['kuerzen','✂️ Kürzen'],['drehen','🔄 Drehen'],['zuschnitt','⬚ Zuschneiden']].map(([k, t]) => `<button data-tab="${k}">${t}</button>`).join('')}</div>
+      <div class="ve-panel" id="ve-panel"></div>
+      <div class="reihe ve-unten"><button class="btn zweit" data-ve="ganz">Ganzes Video</button><button class="btn" data-ve="ok">${I.check} Übernehmen</button></div>`;
+    document.body.appendChild(el);
+    const v = el.querySelector('#ve-video'), cv = el.querySelector('#ve-canvas'), ctx = cv.getContext('2d');
+    const z = {tab:'kuerzen', start:0, ende:0, dauer:0, drehung:0, crop:null, verhaeltnis:null, laeuft:false, raf:0, film:[]};
+    VE = {zustand:history.state, abbrechen:() => schliessen(null)};
+    let geschlossen = false;
+    function schliessen(ergebnis){
+      if(geschlossen) return; geschlossen = true;
+      cancelAnimationFrame(z.raf); v.pause(); v.removeAttribute('src'); v.load(); URL.revokeObjectURL(url);
+      el.remove(); VE = null; res(ergebnis);
+    }
+    el.querySelectorAll('[data-ve]').forEach(b => b.onclick = () => {
+      const a = b.dataset.ve;
+      if(a === 'x') return schliessen(null);
+      if(a === 'ganz') return schliessen({opts:null});
+      const {rw, rh} = gedrehteGroesse(v.videoWidth, v.videoHeight, z.drehung), c = z.crop;
+      const zuschnitt = {x:c.x / rw, y:c.y / rh, b:c.w / rw, h:c.h / rh};
+      const unveraendert = z.start < 0.05 && z.ende > z.dauer - 0.05 && !z.drehung && zuschnitt.b > 0.995 && zuschnitt.h > 0.995;
+      schliessen({opts: unveraendert ? null : {start:z.start, ende:z.ende, drehung:z.drehung, zuschnitt}});
+    });
+    v.src = url;
+    if(!await videoWarten(v, 'loadedmetadata', 15000) || !v.videoWidth){ toast('Das Video lässt sich hier nicht öffnen'); return schliessen(null); }
+    z.dauer = await videoDauer(v);
+    if(!z.dauer){ toast('Die Länge des Videos ist unbekannt – es wird ganz übernommen'); return schliessen({opts:null}); }
+    z.ende = z.dauer;
+    cropVoll();
+    el.querySelector('#ve-laden').remove();
+    await springeZu(v, 0);
+
+    /* Vorschau: Canvas zeigt im Reiter „Zuschneiden“ das ganze gedrehte Bild mit Rahmen, sonst schon das Ergebnis */
+    function bereich(){
+      const {rw, rh} = gedrehteGroesse(v.videoWidth, v.videoHeight, z.drehung);
+      return z.tab === 'zuschnitt' ? {x:0, y:0, w:rw, h:rh, rw, rh} : Object.assign({rw, rh}, z.crop);
+    }
+    function groesseAnpassen(){
+      const r = bereich(), buehne = el.querySelector('.ve-buehne');
+      const maxB = buehne.clientWidth, maxH = buehne.clientHeight;
+      const s = Math.min(maxB / r.w, maxH / r.h);
+      const bw = Math.max(40, Math.floor(r.w * s)), bh = Math.max(40, Math.floor(r.h * s)), dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.style.width = bw + 'px'; cv.style.height = bh + 'px'; cv.width = Math.round(bw * dpr); cv.height = Math.round(bh * dpr);
+      cropAnzeigen(); zeichnen();
+    }
+    function zeichnen(){
+      const r = bereich(), k = cv.width / r.w;
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.setTransform(k, 0, 0, k, -r.x * k, -r.y * k);
+      zeichneGedreht(ctx, v, z.drehung, r.rw, r.rh);
+    }
+    function schleife(){
+      if(geschlossen) return;
+      if(z.laeuft && (v.currentTime >= z.ende - 0.03 || v.ended)){ v.currentTime = z.start; if(v.paused) v.play().catch(() => {}); }   // nur den Ausschnitt in Schleife
+      zeichnen(); zeitAnzeigen();
+      z.raf = requestAnimationFrame(schleife);
+    }
+    async function abspielen(an){
+      z.laeuft = an;
+      if(an){ if(v.currentTime < z.start || v.currentTime >= z.ende - 0.05) await springeZu(v, z.start); v.play().catch(() => {}); }
+      else v.pause();
+      el.querySelector('#ve-play').innerHTML = an ? I.pause : I.play;
+      const ab = el.querySelector('#ve-ausschnitt'); if(ab) ab.innerHTML = an ? `${I.pause} Stopp` : `${I.play} Ausschnitt abspielen`;
+    }
+    el.querySelector('#ve-play').onclick = e => { e.stopPropagation(); abspielen(!z.laeuft); };
+    cv.onclick = () => { if(z.tab !== 'zuschnitt') abspielen(!z.laeuft); };
+
+    /* Kürzen */
+    const sText = t => t.toFixed(1).replace('.', ',') + ' s';
+    function zeitAnzeigen(){
+      const zl = el.querySelector('#ve-zeit'); if(!zl) return;
+      const p = t => (100 * t / z.dauer).toFixed(2) + '%';
+      zl.querySelector('.ve-dunkel.links').style.width = p(z.start);
+      zl.querySelector('.ve-dunkel.rechts').style.left = p(z.ende);
+      zl.querySelector('[data-griff="start"]').style.left = p(z.start);
+      zl.querySelector('[data-griff="ende"]').style.left = p(z.ende);
+      zl.querySelector('.ve-pos').style.left = p(Math.min(z.dauer, v.currentTime));
+      el.querySelector('#ve-info').textContent = `${sText(z.start)} – ${sText(z.ende)} · Länge ${sText(z.ende - z.start)}`;
+    }
+    function setze(art, t){
+      const MIN = Math.min(1, z.dauer);
+      if(art === 'start') z.start = Math.max(0, Math.min(t, z.ende - MIN));
+      else z.ende = Math.min(z.dauer, Math.max(t, z.start + MIN));
+      if(!z.laeuft) springeZu(v, art === 'start' ? z.start : Math.max(z.start, z.ende - 0.05));
+      zeitAnzeigen();
+    }
+    function panelKuerzen(){
+      return `<div class="ve-zeit" id="ve-zeit"><div class="ve-film" id="ve-film"></div>
+          <div class="ve-dunkel links"></div><div class="ve-dunkel rechts"></div><div class="ve-pos"></div>
+          <div class="ve-griff" data-griff="start" aria-label="Start"><i></i></div><div class="ve-griff" data-griff="ende" aria-label="Ende"><i></i></div></div>
+        <p class="ve-info" id="ve-info"></p>
+        <div class="ve-fein"><span>Start</span><button class="btn klein zweit" data-fein="start:-0.5">−0,5 s</button><button class="btn klein zweit" data-fein="start:0.5">+0,5 s</button>
+          <span>Ende</span><button class="btn klein zweit" data-fein="ende:-0.5">−0,5 s</button><button class="btn klein zweit" data-fein="ende:0.5">+0,5 s</button></div>
+        <button class="btn zweit klein ve-abspielen" id="ve-ausschnitt">${z.laeuft ? `${I.pause} Stopp` : `${I.play} Ausschnitt abspielen`}</button>`;
+    }
+    function bindeKuerzen(){
+      const zl = el.querySelector('#ve-zeit');
+      const film = el.querySelector('#ve-film'); z.film.forEach(c => film.appendChild(c));
+      zl.querySelectorAll('[data-griff]').forEach(g => {
+        g.onpointerdown = e => {
+          e.preventDefault(); g.setPointerCapture(e.pointerId); if(z.laeuft) abspielen(false);
+          const bewegen = ev => { const r = zl.getBoundingClientRect(); setze(g.dataset.griff, (ev.clientX - r.left) / r.width * z.dauer); };
+          g.onpointermove = bewegen; g.onpointerup = g.onpointercancel = () => { g.onpointermove = null; };
+        };
+      });
+      el.querySelectorAll('[data-fein]').forEach(b => b.onclick = () => { const [art, d] = b.dataset.fein.split(':'); setze(art, z[art] + +d); });
+      el.querySelector('#ve-ausschnitt').onclick = () => abspielen(!z.laeuft);
+      zeitAnzeigen();
+    }
+    // Filmstreifen: ein paar Vorschaubilder über die Länge verteilt (zweites Video-Element, im Hintergrund)
+    (async () => {
+      const v2 = document.createElement('video'); v2.muted = true; v2.playsInline = true; v2.preload = 'auto'; v2.src = url;
+      if(!await videoWarten(v2, 'loadedmetadata', 8000)) return;
+      for(let i = 0; i < 8 && !geschlossen; i++){
+        if(!await springeZu(v2, (i + 0.5) * z.dauer / 8)) break;
+        const c = document.createElement('canvas'); c.width = 60; c.height = 60;
+        const g = c.getContext('2d'), s = Math.max(60 / v2.videoWidth, 60 / v2.videoHeight);
+        g.drawImage(v2, (60 - v2.videoWidth * s) / 2, (60 - v2.videoHeight * s) / 2, v2.videoWidth * s, v2.videoHeight * s);
+        z.film.push(c);
+        const film = el.querySelector('#ve-film'); if(film) film.appendChild(c);
+      }
+      v2.removeAttribute('src'); v2.load();
+    })();
+
+    /* Drehen */
+    function panelDrehen(){
+      return `<div class="ve-dreh"><button class="btn zweit" data-dreh="-90">↺ 90°</button><span id="ve-grad">${z.drehung}°</span><button class="btn zweit" data-dreh="90">↻ 90°</button></div>
+        <p class="info-text" style="text-align:center">Die Vorschau zeigt das gedrehte Video.</p>`;
+    }
+    function bindeDrehen(){
+      el.querySelectorAll('[data-dreh]').forEach(b => b.onclick = () => {
+        const d = +b.dataset.dreh, {rw, rh} = gedrehteGroesse(v.videoWidth, v.videoHeight, z.drehung), c = z.crop;
+        // Zuschnitt mitdrehen (bezieht sich auf das gedrehte Bild)
+        z.crop = d > 0 ? {x:rh - (c.y + c.h), y:c.x, w:c.h, h:c.w} : {x:c.y, y:rw - (c.x + c.w), w:c.h, h:c.w};
+        z.drehung = (z.drehung + d + 360) % 360;
+        if(z.verhaeltnis) verhaeltnisAnwenden(z.verhaeltnis);
+        el.querySelector('#ve-grad').textContent = z.drehung + '°';
+        groesseAnpassen();
+      });
+    }
+
+    /* Zuschneiden (Rahmen in Pixeln des gedrehten Bilds) */
+    function cropVoll(){ const {rw, rh} = gedrehteGroesse(v.videoWidth, v.videoHeight, z.drehung); z.crop = {x:0, y:0, w:rw, h:rh}; }
+    function verhaeltnisAnwenden(q){
+      const {rw, rh} = gedrehteGroesse(v.videoWidth, v.videoHeight, z.drehung);
+      let w = Math.min(rw, rh * q), h = w / q;
+      z.crop = {x:(rw - w) / 2, y:(rh - h) / 2, w, h};
+    }
+    function cropAnzeigen(){
+      const box = el.querySelector('#ve-crop');
+      box.hidden = z.tab !== 'zuschnitt'; if(box.hidden) return;
+      const {rw, rh} = gedrehteGroesse(v.videoWidth, v.videoHeight, z.drehung), c = z.crop;
+      Object.assign(box.style, {left:100 * c.x / rw + '%', top:100 * c.y / rh + '%', width:100 * c.w / rw + '%', height:100 * c.h / rh + '%'});
+    }
+    function panelZuschnitt(){
+      return `<div class="chips ve-formate">${[['frei','Frei'],['0.75','Hochkant 3:4'],['1','Quadrat 1:1'],['1.3333','Quer 4:3']].map(([k, t]) =>
+          `<button class="chip ${String(z.verhaeltnis || 'frei') === k ? 'an' : ''}" data-format="${k}">${t}</button>`).join('')}</div>
+        <button class="btn zweit klein ve-abspielen" data-reset>↺ Zurücksetzen</button>
+        <p class="info-text" style="text-align:center;margin-top:8px">Ecken ziehen oder den Rahmen verschieben.</p>`;
+    }
+    function bindeZuschnitt(){
+      el.querySelectorAll('[data-format]').forEach(b => b.onclick = () => {
+        z.verhaeltnis = b.dataset.format === 'frei' ? null : +b.dataset.format;
+        if(z.verhaeltnis) verhaeltnisAnwenden(z.verhaeltnis);
+        el.querySelectorAll('[data-format]').forEach(x => x.classList.toggle('an', x === b)); cropAnzeigen();
+      });
+      el.querySelector('[data-reset]').onclick = () => { z.verhaeltnis = null; cropVoll(); el.querySelectorAll('[data-format]').forEach(x => x.classList.toggle('an', x.dataset.format === 'frei')); cropAnzeigen(); };
+    }
+    // Ziehen: Ecken ändern die Größe (gegenüberliegende Ecke bleibt), die Fläche verschiebt den Rahmen
+    const cropBox = el.querySelector('#ve-crop');
+    cropBox.onpointerdown = e => {
+      e.preventDefault(); cropBox.setPointerCapture(e.pointerId);
+      const ecke = e.target.dataset && e.target.dataset.ecke;
+      const {rw, rh} = gedrehteGroesse(v.videoWidth, v.videoHeight, z.drehung);
+      const r = cv.getBoundingClientRect(), px = ev => ({x:(ev.clientX - r.left) / r.width * rw, y:(ev.clientY - r.top) / r.height * rh});
+      const c0 = Object.assign({}, z.crop), p0 = px(e), MIN = Math.min(rw, rh) * 0.12;
+      cropBox.onpointermove = ev => {
+        const p = px(ev);
+        if(!ecke){
+          z.crop.x = Math.max(0, Math.min(rw - c0.w, c0.x + p.x - p0.x));
+          z.crop.y = Math.max(0, Math.min(rh - c0.h, c0.y + p.y - p0.y));
+        } else {
+          const ax = ecke[0] === 'l' ? c0.x + c0.w : c0.x, ay = ecke[1] === 'o' ? c0.y + c0.h : c0.y;   // feste Ecke
+          const qx = Math.max(0, Math.min(rw, p.x)), qy = Math.max(0, Math.min(rh, p.y));
+          let w = Math.max(MIN, Math.abs(qx - ax)), h = Math.max(MIN, Math.abs(qy - ay));
+          if(z.verhaeltnis){
+            h = w / z.verhaeltnis;
+            const maxW = ecke[0] === 'l' ? ax : rw - ax, maxH = ecke[1] === 'o' ? ay : rh - ay;
+            const f = Math.min(1, maxW / w, maxH / h); w *= f; h *= f;
+          } else {
+            w = Math.min(w, ecke[0] === 'l' ? ax : rw - ax); h = Math.min(h, ecke[1] === 'o' ? ay : rh - ay);
+          }
+          z.crop = {x: ecke[0] === 'l' ? ax - w : ax, y: ecke[1] === 'o' ? ay - h : ay, w, h};
+        }
+        cropAnzeigen();
+      };
+      cropBox.onpointerup = cropBox.onpointercancel = () => { cropBox.onpointermove = null; };
+    };
+
+    /* Reiter */
+    function reiter(tab){
+      z.tab = tab;
+      el.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('an', b.dataset.tab === tab));
+      const panel = el.querySelector('#ve-panel');
+      panel.innerHTML = tab === 'kuerzen' ? panelKuerzen() : tab === 'drehen' ? panelDrehen() : panelZuschnitt();
+      if(tab === 'kuerzen') bindeKuerzen(); else if(tab === 'drehen') bindeDrehen(); else bindeZuschnitt();
+      groesseAnpassen();
+    }
+    el.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => reiter(b.dataset.tab));
+    reiter('kuerzen');
+    schleife();
+  });
+}
+
+/* Video verkleinern (und ggf. bearbeiten): im Hintergrund abspielen, Bild für Bild gedreht und zugeschnitten auf ein Canvas zeichnen
+   und mit MediaRecorder neu aufnehmen (max. 720p an der langen Seite, ca. 1,5 Mbit/s, ohne Ton). Dauert so lange wie der Ausschnitt.
+   opts: null (ganzes Video) oder {start, ende, drehung, zuschnitt:{x, y, b, h}} (relativ zum gedrehten Bild). Gibt null zurück, wenn es nicht geht. */
 const VIDEO_KANTE = 1280, VIDEO_BITRATE = 1500000;
-async function komprimiereVideo(file, fortschritt){
+async function komprimiereVideo(file, fortschritt, opts){
   if(!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) return null;
-  const typ = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t));
+  const typ = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4;codecs=avc1', 'video/mp4'].find(t => MediaRecorder.isTypeSupported(t));
   if(!typ) return null;
   const url = URL.createObjectURL(file);
   const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = url;
+  v.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none';
+  document.body.appendChild(v);   // im DOM, damit mobile Browser zuverlässig dekodieren
   let stream = null, laeuft = false;
   try{
-    await new Promise((res, rej) => { v.onloadedmetadata = res; v.onerror = () => rej(v.error); });
-    if(!v.videoWidth) return null;
-    const f = Math.min(1, VIDEO_KANTE / Math.max(v.videoWidth, v.videoHeight));
-    const w = Math.round(v.videoWidth*f/2)*2, h = Math.round(v.videoHeight*f/2)*2;
+    if(!await videoWarten(v, 'loadedmetadata', 15000) || !v.videoWidth) return null;
+    const dauer = await videoDauer(v);
+    const d = opts ? opts.drehung || 0 : 0;
+    const {rw, rh} = gedrehteGroesse(v.videoWidth, v.videoHeight, d);
+    const zs = opts && opts.zuschnitt ? opts.zuschnitt : {x:0, y:0, b:1, h:1};
+    const cx = zs.x * rw, cy = zs.y * rh, cw = Math.max(2, zs.b * rw), ch = Math.max(2, zs.h * rh);
+    const f = Math.min(1, VIDEO_KANTE / Math.max(cw, ch));
+    const w = Math.max(2, Math.round(cw*f/2)*2), h = Math.max(2, Math.round(ch*f/2)*2);
+    const start = opts ? Math.max(0, opts.start || 0) : 0;
+    const ende = opts && opts.ende ? Math.min(opts.ende, dauer || opts.ende) : (dauer || 0);
+    const laenge = ende > start ? ende - start : 0;
     const c = document.createElement('canvas'); c.width = w; c.height = h;
     const ctx = c.getContext('2d');
+    const zeichneBild = () => {
+      ctx.setTransform(w / cw, 0, 0, h / ch, -cx * w / cw, -cy * h / ch);
+      zeichneGedreht(ctx, v, d, rw, rh);
+    };
+    // Erst zum Start springen und auf „seeked“ warten, dann Recorder und Wiedergabe starten
+    if(!await springeZu(v, start) && start > 0) return null;
     stream = c.captureStream(30);
     const rec = new MediaRecorder(stream, {mimeType:typ, videoBitsPerSecond:VIDEO_BITRATE});
     const teile = []; rec.ondataavailable = e => { if(e.data && e.data.size) teile.push(e.data); };
     const gestoppt = new Promise(res => rec.onstop = res);
-    const dauer = isFinite(v.duration) && v.duration > 0 ? v.duration : 0;
+    let fertig = null;
+    const amEnde = new Promise(res => fertig = res);
     const zeichne = () => {
       if(!laeuft) return;
-      ctx.drawImage(v, 0, 0, w, h);
-      if(dauer) fortschritt(Math.min(1, v.currentTime / dauer));
+      zeichneBild();
+      if(laenge) fortschritt(Math.min(1, (v.currentTime - start) / laenge));
+      if(opts && laenge && v.currentTime >= ende){ fertig(true); return; }
       v.requestVideoFrameCallback ? v.requestVideoFrameCallback(zeichne) : requestAnimationFrame(zeichne);
     };
-    ctx.drawImage(v, 0, 0, w, h);
+    zeichneBild();
     rec.start(1000); laeuft = true;
     await v.play();
     zeichne();
-    // Ende abwarten; Sicherheitsgrenze, falls das Video hängen bleibt
-    const ok = await new Promise(res => {
-      v.onended = () => res(true); v.onerror = () => res(false);
-      setTimeout(() => res(false), ((dauer || 60) * 2 + 15) * 1000);
-    });
-    laeuft = false; rec.stop(); await gestoppt;
+    v.onended = () => fertig(true); v.onerror = () => fertig(false);
+    if(opts && laenge) v.ontimeupdate = () => { if(v.currentTime >= ende) fertig(true); };
+    setTimeout(() => fertig(false), ((laenge || 60) * 2 + 15) * 1000);   // Sicherheitsgrenze, falls das Video hängen bleibt
+    const ok = await amEnde;
+    laeuft = false; v.pause(); rec.stop(); await gestoppt;
     if(!ok || !teile.length) return null;
-    return new Blob(teile, {type:'video/webm'});
+    return new Blob(teile, {type: typ.split(';')[0]});
   }catch(err){ console.warn('Komprimierung fehlgeschlagen', err); return null; }
   finally{
-    laeuft = false; v.pause(); v.removeAttribute('src'); v.load();
+    laeuft = false; v.pause(); v.removeAttribute('src'); v.load(); v.remove();
     if(stream) stream.getTracks().forEach(t => t.stop());
     URL.revokeObjectURL(url);
   }
 }
 // Fortschrittsanzeige während der Komprimierung (lässt sich nicht wegtippen)
-function fortschrittModal(titel){
-  modal(`<h2>🎬 ${titel}</h2><p>Das Video wird verkleinert, das dauert so lange wie das Video. Bitte die App offen lassen.</p>
+function fortschrittModal(titel, text = 'Das Video wird verkleinert, das dauert so lange wie das Video. Bitte die App offen lassen.'){
+  modal(`<h2>🎬 ${titel}</h2><p>${text}</p>
     <div class="fortschritt"><div id="komp-balken"></div></div><p id="komp-text" style="text-align:center;margin:0">0 %</p>`, () => {});
   return {
     setze: x => { const b = $('#komp-balken'), t = $('#komp-text'); if(b) b.style.width = Math.round(x*100) + '%'; if(t) t.textContent = Math.round(x*100) + ' %'; },
     zu: () => { const m = $('#modal'); m.classList.remove('offen'); m.onclick = null; },
   };
+}
+// Ein Video bearbeiten (Ansicht) und verkleinern. Gibt den neuen Blob zurück oder null (abgebrochen / nicht möglich).
+async function videoVerarbeiten(f, titel){
+  const wahl = await videoBearbeiten(f);
+  if(!wahl) return null;
+  const opts = wahl.opts;
+  const fm = fortschrittModal(titel || (opts ? 'Video wird bearbeitet' : 'Video wird verkleinert'),
+    opts ? 'Das Video wird gekürzt, gedreht bzw. zugeschnitten und verkleinert. Das dauert so lange wie der Ausschnitt. Bitte die App offen lassen.' : undefined);
+  await wachHalten();
+  const klein = await komprimiereVideo(f, fm.setze, opts);
+  if(!T) wachLoslassen();
+  fm.zu();
+  if(opts && !klein){ toast('Das Bearbeiten hat leider nicht geklappt – bitte noch einmal versuchen oder „Ganzes Video“ wählen'); return null; }
+  // Bearbeitet: immer das Ergebnis; ganzes Video: kleineres Ergebnis nehmen, sonst das Original
+  const b = opts ? klein : (klein && klein.size < f.size ? klein : new Blob([f], {type:f.type || 'video/mp4'}));
+  // Limit wegen GitHub-Upload über die Website (max. 25 MB pro Datei)
+  if(b.size > VIDEO_MAX_MB * 1024 * 1024){ toast(`Video zu groß (${Math.round(b.size/1048576)} MB, max. ${VIDEO_MAX_MB} MB) – bitte kürzer schneiden`); return null; }
+  toast(opts ? `Video bearbeitet: ${(b.size/1048576).toFixed(1)} MB` : b === klein ? `Video verkleinert: ${(f.size/1048576).toFixed(1)} → ${(b.size/1048576).toFixed(1)} MB` : 'Video übernommen (nicht verkleinert)');
+  return b;
 }
 $('#datei').onchange = async e => {
   const files = [...e.target.files]; if(!files.length || !EDIT) return;
@@ -2803,19 +3153,10 @@ $('#datei').onchange = async e => {
   if(files.length > videos) toast(files.length - videos > 1 ? `${files.length - videos} Bilder werden geladen …` : 'Bild wird geladen …');
   let vNr = 0;
   for(const f of files){
-    if(f.type.startsWith('video/')){
+    if(f.type.startsWith('video/')){   // jedes Video öffnet nacheinander die Bearbeiten-Ansicht
       vNr++;
-      const fm = fortschrittModal(videos > 1 ? `Video ${vNr} von ${videos}` : 'Video wird verkleinert');
-      await wachHalten();
-      const klein = await komprimiereVideo(f, fm.setze);
-      if(!T) wachLoslassen();
-      fm.zu();
-      // Kleineres Ergebnis nehmen, sonst das Original
-      const b = klein && klein.size < f.size ? klein : new Blob([f], {type:f.type});
-      // Limit wegen GitHub-Upload über die Website (max. 25 MB pro Datei)
-      if(b.size > VIDEO_MAX_MB * 1024 * 1024){ toast(`Video zu groß (${Math.round(b.size/1048576)} MB, max. ${VIDEO_MAX_MB} MB) – bitte kürzer aufnehmen`); continue; }
-      EDIT.bilder.push(b);
-      toast(b === klein ? `Video verkleinert: ${(f.size/1048576).toFixed(1)} → ${(b.size/1048576).toFixed(1)} MB` : 'Video übernommen (nicht verkleinert)');
+      const b = await videoVerarbeiten(f, videos > 1 ? `Video ${vNr} von ${videos}` : null);
+      if(b) EDIT.bilder.push(b);
       continue;
     }
     try{ const b = await verkleinere(f); if(b) EDIT.bilder.push(b); }catch(err){ toast('Ein Bild konnte nicht geladen werden'); }
