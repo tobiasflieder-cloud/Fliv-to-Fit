@@ -298,6 +298,16 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 .frei-karte .meta{font-size:.8rem;color:var(--muted);font-weight:600}
 .frei-karte .saetze{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
 .frei-karte .saetze i{font-style:normal;padding:3px 9px;border-radius:999px;background:var(--sage);font-weight:800;font-size:.8rem;color:#3F6139}
+.frei-karte.erledigt{background:#F1F7EE}
+.frei-karte .saetze i.offen{background:#fff;color:var(--muted);border:2px dashed #E3CDBE;font-weight:700}
+.frei-plan{padding:6px 8px 6px 6px}
+.frei-plan .fp-start{display:flex;align-items:center;gap:12px;flex:1;min-width:0;text-align:left;padding:8px}
+.frei-plan .fp-start b{display:block}
+.frei-plan .icon-btn.klein{width:38px;height:38px;box-shadow:none;background:#F6EDE4}
+.frei-plan .icon-btn.klein svg{width:18px;height:18px}
+.saetze-stepper{margin-top:6px;width:max-content}
+.saetze-stepper button{width:30px;height:30px;font-size:1rem}
+.saetze-stepper span{min-width:64px;font-size:.88rem}
 .frei-karte .plus{width:42px;height:42px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 4px 10px rgba(227,137,106,.35)}
 .frei-karte .plus svg{width:22px;height:22px}
 /* Zähler im Modal */
@@ -610,7 +620,7 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 
 <script>
 'use strict';
-const APP_VERSION = '1.9.0';
+const APP_VERSION = '1.10.0';
 const $ = s => document.querySelector(s);
 
 /* ---------- Icons ---------- */
@@ -798,7 +808,8 @@ function norm(ex){
   return ex;
 }
 const poolAktiv = () => POOL.filter(u => u.profile.includes(PROFIL));
-const plaeneAktiv = () => PLAENE.filter(p => p.profil === PROFIL);
+const plaeneAktiv = () => PLAENE.filter(p => p.profil === PROFIL && p.art !== 'frei');          // Timer-Pläne (Reiter „Pläne“)
+const freiPlaeneAktiv = () => PLAENE.filter(p => p.profil === PROFIL && p.art === 'frei');     // Frei-Pläne (Reiter „Frei“)
 const hatKat = (ex, k) => ex.kategorien.includes(k);
 const exById = id => POOL.find(u => u.id === id);
 
@@ -1067,7 +1078,14 @@ function renderHome(){
     <div class="card"><h3>✍️ Freies Training</h3>
       <p class="info-text">Ohne Zeitvorgabe: Übungen auswählen, in deinem Tempo trainieren und nach jedem Durchgang die geschafften Wiederholungen eintragen. Eine Pausen-Uhr ist mit dabei.</p>
       <button class="btn" id="h-frei">${I.plus} Übungen auswählen</button>
-    </div>`;
+    </div>
+    <h3 style="margin:4px 4px 10px">📋 Deine Frei-Pläne</h3>
+    ${freiPlaeneAktiv().map(p => {
+      const n = (p.items || []).filter(it => exById(it.id)).length, saetze = (p.items || []).reduce((s, it) => s + (exById(it.id) ? it.saetze || 3 : 0), 0);
+      return `<div class="plan-karte frei-plan"><button class="fp-start" data-freiplan="${esc(p.id)}"><span class="em">✍️</span><div><b>${esc(p.name)}</b><span>${n} Übungen · ${saetze} Sätze</span></div></button>
+        <button class="icon-btn klein" data-freiplanedit="${esc(p.id)}" aria-label="Plan bearbeiten">${I.stift}</button></div>`;
+    }).join('') || '<div class="card"><p class="info-text" style="margin:0">Noch keine Frei-Pläne. Lege deine Übungen in fester Reihenfolge an, mit der Anzahl Sätze pro Übung. Die Wiederholungen trägst du beim Training selbst ein.</p></div>'}
+    <button class="btn zweit" id="h-neufreiplan" style="margin-top:6px">${I.plus} Neuer Frei-Plan</button>`;
   }
   el.innerHTML = `
     <div class="kopf" style="margin-bottom:10px">
@@ -1116,6 +1134,9 @@ function renderHome(){
       if(FREI){ navigiere('frei'); return; }
       navigiere('auswahl', true, {zweck:'frei'});
     };
+    el.querySelector('#h-neufreiplan').onclick = () => navigiere('planedit', true, {neu:true, art:'frei'});
+    el.querySelectorAll('[data-freiplanedit]').forEach(b => b.onclick = () => navigiere('planedit', true, {id:b.dataset.freiplanedit}));
+    el.querySelectorAll('[data-freiplan]').forEach(b => b.onclick = () => freiPlanStarten(b.dataset.freiplan));
   }
 }
 function merkeAuswahl(){ S.letzteZeit = AUSWAHL.zeit; S.letzteKats = [...AUSWAHL.kats]; S.letzteGeraete = [...AUSWAHL.geraete]; sSpeichern(); }
@@ -2412,16 +2433,20 @@ function renderFrei(){
   const karten = FREI.ids.map(id => exById(id)).filter(Boolean).map(ex => {
     const w = wertVon(ex), li = leistungInfo(ex.id);
     const heute = FREI.eintraege.filter(e => e.id === ex.id);
-    return `<button class="frei-karte" data-ex="${esc(ex.id)}">${thumb(ex)}
-      <div class="info"><b>${esc(ex.name)}</b>
-        <div class="meta">Ziel ${ex.einseitig ? '2 × ' : ''}${wertText(w)}${li ? ` · Letztes Mal ${lText(li.letzte.m, li.letzte.w)} · Best ${lText(li.letzte.m, li.best)}` : ''}</div>
-        ${heute.length ? `<div class="saetze">${heute.map(e => `<i>${e.m === 'zeit' ? e.w + ' s' : e.w}</i>`).join('')}</div>` : ''}
+    const soll = FREI.plan && FREI.plan.saetze[ex.id], fertig = soll && heute.length >= soll;
+    // Mit Frei-Plan: feste Satz-Plätze (Satz 1 … n), eingetragene Werte darin, offene als „Satz x“
+    const saetze = soll ? Array.from({length:Math.max(soll, heute.length)}, (_, k) => heute[k] ? `<i>${heute[k].m === 'zeit' ? heute[k].w + ' s' : heute[k].w}</i>` : `<i class="offen">Satz ${k + 1}</i>`).join('')
+                        : heute.map(e => `<i>${e.m === 'zeit' ? e.w + ' s' : e.w}</i>`).join('');
+    return `<button class="frei-karte ${fertig ? 'erledigt' : ''}" data-ex="${esc(ex.id)}">${thumb(ex)}
+      <div class="info"><b>${fertig ? '✓ ' : ''}${esc(ex.name)}</b>
+        <div class="meta">${soll ? `${soll} ${soll === 1 ? 'Satz' : 'Sätze'} · ` : ''}Ziel ${ex.einseitig ? '2 × ' : ''}${wertText(w)}${li ? ` · Letztes Mal ${lText(li.letzte.m, li.letzte.w)} · Best ${lText(li.letzte.m, li.best)}` : ''}</div>
+        ${saetze ? `<div class="saetze">${saetze}</div>` : ''}
       </div><span class="plus">${I.plus}</span></button>`;
   }).join('');
   el.innerHTML = `
     <div class="frei-kopf">
       <button class="icon-btn" id="f-x" aria-label="Beenden">${I.x}</button>
-      <div class="mitte"><small>✍️ Freies Training</small><div class="uhr" id="frei-uhr">0:00</div></div>
+      <div class="mitte"><small>✍️ ${FREI.plan ? esc(FREI.plan.name) : 'Freies Training'}</small><div class="uhr" id="frei-uhr">0:00</div></div>
       <button class="icon-btn" id="f-ton" aria-label="Ton">${S.toene ? I.ton : I.tonAus}</button>
     </div>
     <p class="info-text" style="text-align:center;margin-bottom:12px">Tippe nach jedem Durchgang auf die Übung und trage ein, was du geschafft hast.</p>
@@ -2440,13 +2465,24 @@ function renderFrei(){
   el.querySelector('#f-pause').onclick = freiPauseStart;
   el.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => freiEintragen(b.dataset.ex));
 }
+// Freies Training mit einem Frei-Plan starten: Übungen in Plan-Reihenfolge, pro Übung die geplanten Sätze
+function freiPlanStarten(planId){
+  const p = PLAENE.find(x => x.id === planId); if(!p) return;
+  if(FREI){ toast('Es läuft schon ein freies Training – erst beenden'); navigiere('frei'); return; }
+  const items = (p.items || []).filter(it => exById(it.id));
+  if(!items.length){ toast('Der Plan hat noch keine Übungen'); navigiere('planedit', true, {id:p.id}); return; }
+  audioInit();
+  FREI = {start:Date.now(), ids:items.map(it => it.id), eintraege:[], plan:{id:p.id, name:p.name, saetze:Object.fromEntries(items.map(it => [it.id, it.saetze || 3]))}};
+  freiSpeichern(); navigiere('frei');
+}
 async function freiEintragen(id){
   audioInit();
   const ex = exById(id); if(!ex) return;
   const w = wertVon(ex), li = leistungInfo(id);
   const heute = FREI.eintraege.filter(e => e.id === id);
   const start = heute.length ? heute[heute.length-1].w : (li && li.letzte.m === w.modus ? li.letzte.w : w.wert);
-  const v = await zaehler({titel: esc(ex.name), text: `Ziel: ${wertText(w)}${li ? ` · Bestwert: ${lText(li.letzte.m, li.best)}` : ''}`,
+  const soll = FREI.plan && FREI.plan.saetze[id];   // geplante Sätze (Frei-Plan)
+  const v = await zaehler({titel: esc(ex.name) + (soll ? ` · Satz ${heute.length + 1}${heute.length < soll ? ` von ${soll}` : ''}` : ''), text: `Ziel: ${wertText(w)}${li ? ` · Bestwert: ${lText(li.letzte.m, li.best)}` : ''}`,
                            wert:start, min:0, max: w.modus === 'zeit' ? 3600 : 500, step: w.modus === 'zeit' ? 5 : 1,
                            einheit: w.modus === 'zeit' ? 'Sekunden geschafft' : 'Wiederholungen geschafft'});
   if(v === null || !v || !FREI) return;
@@ -2465,7 +2501,7 @@ async function freiBeendenFragen(){
   const f = FREI; FREI = null; freiSpeichern(); clearInterval(FREI_UHR);
   if(!n){ history.replaceState({s:'home'}, ''); zeige('home'); return; }
   const kats = [...new Set(exs.flatMap(x => x.kategorien))];
-  const e = {datum:new Date().toISOString(), art:'frei', titel:'Freies Training', dauer:sek, kats, uebungen:ids.length, vollstaendig:true,
+  const e = {datum:new Date().toISOString(), art:'frei', titel: f.plan ? f.plan.name : 'Freies Training', dauer:sek, kats, uebungen:ids.length, vollstaendig:true,
              details: detailText(f.eintraege.map(x => ({name:(exById(x.id) || {name:'?'}).name, m:x.m, w:x.w})))};
   VERLAUF.unshift(e); vSpeichern();
   fanfare();
@@ -2546,7 +2582,7 @@ function renderAuswahl(arg){
     } else if(zweck === 'frei-add'){
       ids.forEach(id => { if(!FREI.ids.includes(id)) FREI.ids.push(id); }); freiSpeichern(); zurueck();
     } else if(zweck === 'plan'){
-      if(PEDIT) ids.forEach(id => PEDIT.items.push({id})); zurueck();
+      if(PEDIT) ids.forEach(id => PEDIT.items.push(PEDIT.art === 'frei' ? {id, saetze:3} : {id})); zurueck();
     } else if(zweck === 'slots'){
       AB.slots = ids; abSpeichern(); zurueck();
     }
@@ -2558,10 +2594,11 @@ let PEDIT = null;
 function renderPlanEdit(arg){
   if(arg && (!PEDIT || PEDIT.token !== arg.token)){
     const p = arg.id ? PLAENE.find(x => x.id === arg.id) : null;
-    PEDIT = p ? {id:p.id, name:p.name, runden:p.runden || 1, pause:p.pause || S.pause, items:(p.items || []).map(x => Object.assign({}, x)), neu:false, quelle:p.quelle, token:arg.token}
-              : {id:null, name:'', runden:3, pause:S.pause, items:[], neu:true, token:arg.token};
+    PEDIT = p ? {id:p.id, name:p.name, runden:p.runden || 1, pause:p.pause || S.pause, items:(p.items || []).map(x => Object.assign({}, x)), neu:false, quelle:p.quelle, art:p.art, token:arg.token}
+              : {id:null, name:'', runden:3, pause:S.pause, items:[], neu:true, art:arg.art, token:arg.token};
   }
   if(!PEDIT) return;
+  if(PEDIT.art === 'frei') return renderFreiPlanEdit();
   const el = $('#s-planedit');
   const P = planAusGespeichert(Object.assign({}, PEDIT, {name:PEDIT.name || 'Plan'})), info = planInfo(P);
   el.innerHTML = `
@@ -2610,6 +2647,52 @@ function renderPlanEdit(arg){
     planLokalSpeichern(p); await bauePool();
     if(PLAN && PLAN.planId === p.id) PLAN = planAusGespeichert(p);
     toast(PEDIT.neu ? 'Plan angelegt' : 'Plan gespeichert');
+    PEDIT = null; zurueck();
+  };
+  const del = el.querySelector('#pe-del'); if(del) del.onclick = async () => {
+    if(!await frage('Plan löschen?', `„${esc(PEDIT.name)}“ wird gelöscht. Die Übungen bleiben erhalten.`, 'Löschen', 'Abbrechen', true)) return;
+    const lp = laden('plaene.lokal', {});
+    if(REPO.plaene.some(x => x.id === PEDIT.id)) lp[PEDIT.id] = {id:PEDIT.id, geloescht:true, geaendert:Date.now()};
+    else delete lp[PEDIT.id];
+    speichern('plaene.lokal', lp); await bauePool();
+    PEDIT = null; toast('Plan gelöscht');
+    history.replaceState({s:'home'}, ''); zeige('home');
+  };
+}
+
+// Frei-Plan bearbeiten: Name, Übungen in fester Reihenfolge, pro Übung die Anzahl Sätze (Wiederholungen trägt man beim Training ein)
+function renderFreiPlanEdit(){
+  const el = $('#s-planedit');
+  const saetzeGesamt = PEDIT.items.reduce((s, it) => s + (exById(it.id) ? it.saetze || 3 : 0), 0);
+  el.innerHTML = `
+    <div class="kopf"><button class="icon-btn" id="pe-zur">${I.zurueck}</button><div style="flex:1"><h1>${PEDIT.neu ? 'Neuer Frei-Plan' : 'Frei-Plan bearbeiten'}</h1><div class="sub">Ohne Timer · Wiederholungen trägst du selbst ein</div></div></div>
+    <div class="feld"><label>Name</label><input type="text" id="pe-name" value="${esc(PEDIT.name)}" placeholder="z. B. Kraft Oberkörper" autocomplete="off"></div>
+    <div class="card"><h3>Übungen <span class="muted" style="font-weight:700">· ${PEDIT.items.length}${PEDIT.items.length ? ` · ${saetzeGesamt} Sätze` : ''}</span></h3>
+      ${PEDIT.items.map((it, i) => {
+        const ex = exById(it.id); if(!ex) return '';
+        const n = it.saetze || 3;
+        return `<div class="pe-item">${thumb(ex)}<div class="mitte"><b>${i+1}. ${esc(ex.name)}</b>
+          <div class="stepper saetze-stepper"><button data-saetze="${i}" data-d="-1">−</button><span>${n} ${n === 1 ? 'Satz' : 'Sätze'}</span><button data-saetze="${i}" data-d="1">+</button></div></div>
+          <div class="akt"><button data-hoch="${i}" ${i===0?'style="visibility:hidden"':''}>${I.hoch}</button><button data-runter="${i}" ${i===PEDIT.items.length-1?'style="visibility:hidden"':''}>${I.runter}</button><button data-weg="${i}">${I.x}</button></div></div>`;
+      }).join('') || '<p class="info-text" style="margin:0 0 10px">Noch keine Übungen. Füge welche hinzu und lege die Reihenfolge und die Sätze fest.</p>'}
+      <button class="btn zweit" id="pe-add" style="margin-top:10px">${I.plus} Übungen hinzufügen</button>
+    </div>
+    <button class="btn" id="pe-save">Speichern</button>
+    ${PEDIT.neu ? '' : `<button class="btn gefahr" id="pe-del" style="margin-top:10px">${I.muell} Plan löschen</button>`}`;
+  el.querySelector('#pe-zur').onclick = zurueck;
+  el.querySelector('#pe-name').oninput = e => PEDIT.name = e.target.value;
+  el.querySelectorAll('[data-saetze]').forEach(b => b.onclick = () => { const it = PEDIT.items[+b.dataset.saetze]; it.saetze = Math.min(10, Math.max(1, (it.saetze || 3) + (+b.dataset.d))); renderFreiPlanEdit(); });
+  el.querySelectorAll('[data-hoch]').forEach(b => b.onclick = () => { const i = +b.dataset.hoch; [PEDIT.items[i-1], PEDIT.items[i]] = [PEDIT.items[i], PEDIT.items[i-1]]; renderFreiPlanEdit(); });
+  el.querySelectorAll('[data-runter]').forEach(b => b.onclick = () => { const i = +b.dataset.runter; [PEDIT.items[i+1], PEDIT.items[i]] = [PEDIT.items[i], PEDIT.items[i+1]]; renderFreiPlanEdit(); });
+  el.querySelectorAll('[data-weg]').forEach(b => b.onclick = () => { PEDIT.items.splice(+b.dataset.weg, 1); renderFreiPlanEdit(); });
+  el.querySelector('#pe-add').onclick = () => navigiere('auswahl', true, {zweck:'plan'});
+  el.querySelector('#pe-save').onclick = async () => {
+    if(!PEDIT.name.trim()){ toast('Bitte einen Namen eingeben'); el.querySelector('#pe-name').focus(); return; }
+    if(!PEDIT.items.length){ toast('Bitte mindestens eine Übung hinzufügen'); return; }
+    const p = {id:PEDIT.id || neueId('p'), name:PEDIT.name.trim(), profil:PROFIL, art:'frei', items:PEDIT.items.map(it => ({id:it.id, saetze:it.saetze || 3})), geaendert:Date.now()};
+    planLokalSpeichern(p); await bauePool();
+    if(FREI && FREI.plan && FREI.plan.id === p.id) FREI.plan.name = p.name;
+    toast(PEDIT.neu ? 'Frei-Plan angelegt' : 'Frei-Plan gespeichert');
     PEDIT = null; zurueck();
   };
   const del = el.querySelector('#pe-del'); if(del) del.onclick = async () => {
@@ -3224,7 +3307,7 @@ async function exportieren(){
     }
     liste.push({id:ex.id, name:ex.name, kategorien:ex.kategorien, geraete:ex.geraete, staerke:ex.staerke, profile:ex.profile, werte:ex.werte, beschreibung:ex.beschreibung||'', einseitig:!!ex.einseitig, bilder:pfade, geaendert:ex.geaendert||0});
   }
-  const plaene = PLAENE.map(p => ({id:p.id, name:p.name, profil:p.profil, runden:p.runden, pause:p.pause, items:p.items, geaendert:p.geaendert||0}));
+  const plaene = PLAENE.map(p => Object.assign({id:p.id, name:p.name, profil:p.profil}, p.art === 'frei' ? {art:'frei'} : {runden:p.runden, pause:p.pause}, {items:p.items, geaendert:p.geaendert||0}));
   const json = {app:'FlivFit', stand:new Date().toISOString(), uebungen:liste, plaene};
   files.unshift({name:'data/uebungen.json', data:new TextEncoder().encode(JSON.stringify(json, null, 2))});
   const blob = zip(files);

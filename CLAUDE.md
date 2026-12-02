@@ -52,6 +52,8 @@ Bei jeder Änderung beide Stellen anpassen, sonst laden die Handys das Update ni
   - `geraete`: Liste aus `GERAETE` (Hantel, Kettlebell, Theraband, Ringe, Klimmzugstange, Liegestützgriffe); leeres Array = „Ohne Gerät“.
     Fehlt das Feld (z. B. ältere lokale Kopien am Handy), setzt `norm()` den Standard aus `STD_GERAETE`, sonst `[]`.
 - **Pläne** (`plaene[]`): `{id, name, profil, runden, pause, items:[{id, modus?, wert?}], geaendert}`.
+  **Frei-Pläne** (v1.10) liegen im selben Speicher/Export mit `art:'frei'`: `{id, name, profil, art:'frei', items:[{id, saetze}], geaendert}`.
+  `plaeneAktiv()` liefert nur Timer-Pläne (Reiter „Pläne“), `freiPlaeneAktiv()` nur Frei-Pläne (Reiter „Frei“).
 - **Lokale Änderungen** am Handy: Übungen in IndexedDB (`flivfit` / `uebungen`, Bilder als Blob), Pläne in `localStorage` `flivfit.plaene.lokal`.
   Beim Start wird zusammengeführt (`bauePool()`): Wer das neuere `geaendert` hat, gewinnt. Ist der GitHub-Stand neuer oder gleich, wird die lokale Kopie gelöscht.
   → **Beim Ändern bestehender Übungen in `uebungen.json` das `geaendert` nur dann erhöhen, wenn die Änderung lokale Bearbeitungen am Handy überschreiben soll.** Neue Übungen bekommen den aktuellen Zeitstempel (ms).
@@ -65,6 +67,9 @@ Arme, Beine, Bauch, Rücken, Po, Schulter, Hüfte, Beckenboden, Ganzkörper (9 H
 - **Zufall**: Zeit + Kategorien + Geräte („Womit?“) wählen → `erstellePlan()` füllt die Zeit reihum aus den Kategorien (Wiederholungen erlaubt, nie zweimal direkt hintereinander). Wdh.-Übungen werden mit 3 s pro Wiederholung geschätzt.
 - **Plan**: fester Zirkel mit Runden und eigener Pause, optional eigene Werte pro Übung.
 - **Frei**: ohne Timer, Wiederholungen/Sekunden pro Durchgang eintragen, Pausen-Uhr.
+  Frei-Pläne: im Reiter Frei anlegen (`renderFreiPlanEdit`: Name, Übungen in fester Reihenfolge, Sätze pro Übung 1–10), starten (`freiPlanStarten`).
+  Das laufende Training merkt sich den Plan in `FREI.plan = {id, name, saetze:{<übungs-id>:n}}`; die Karten zeigen Satz-Plätze („Satz 1 … n“),
+  der Eintrag-Dialog „Satz 2 von 3“, alle Sätze geschafft → ✓. Weitere Sätze darüber hinaus sind möglich. Verlauf-Titel = Planname.
 - **Abenteuer**: Spielmodus mit Wesen, die man aufheitert (siehe unten).
 - Timer-Ablauf in `bauePhasen()` (Phasen: bereit, uebung, wechsel, pause; im Abenteuer zusätzlich wandern, rast, ladenfrage, grummel, abwehr, puste). Countdown-Töne in den letzten 5 s (`countdownTon`), Wdh.-Phasen ohne Countdown mit „Fertig – eintragen“.
 

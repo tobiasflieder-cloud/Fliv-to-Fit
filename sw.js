@@ -1,6 +1,6 @@
 // FlivFit Service Worker
 // Bei jeder neuen Version die Versionsnummer hochzählen, damit Handys das Update laden.
-const VERSION = 'flivfit-1.9.0';
+const VERSION = 'flivfit-1.10.0';
 
 const SHELL = [
   './',
