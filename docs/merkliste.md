@@ -2,6 +2,11 @@
 
 Geplante Änderungen, die noch nicht umgesetzt sind. Erledigte Punkte werden hier gelöscht.
 
+## Freies Training
+- **Eingetragene Werte nachträglich ändern:** Im freien Training sollen bereits eingetragene Durchgänge (Wdh. bzw. Sekunden, die Bubbles wie „8 · 7 · 6“)
+  durch Antippen wieder geändert oder gelöscht werden können (z. B. bei Vertippen). Die Änderung soll auch in den gespeicherten Leistungen
+  (`flivfit.leistung.<Profil>`) und im späteren Verlauf-Eintrag ankommen.
+
 ## Abenteuer-Modus: nächste Teile
 Teil 1 (Kampf-Kern, v1.6.0), Teil 2 (Karte, Level & EP, Animationen, v1.7.0) und Teil 3 (Glühbeeren, Laden, Ausrüstung, Items, kräftigere Farben, v1.8.0)
 sind umgesetzt, siehe Abschnitt „Abenteuer“ in `CLAUDE.md`.
