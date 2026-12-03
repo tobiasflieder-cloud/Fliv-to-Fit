@@ -7,6 +7,11 @@ Geplante Änderungen, die noch nicht umgesetzt sind. Erledigte Punkte werden hie
   durch Antippen wieder geändert oder gelöscht werden können (z. B. bei Vertippen). Die Änderung soll auch in den gespeicherten Leistungen
   (`flivfit.leistung.<Profil>`) und im späteren Verlauf-Eintrag ankommen.
 
+## Statistiken
+- **Mehr Statistiken, auch zu einzelnen Übungen.** Details noch im Chat zu klären. Ideen: pro Übung Verlauf der Wdh./Sekunden über die Zeit (Diagramm),
+  Bestwert, wie oft und wann zuletzt trainiert; allgemein z. B. Monatsübersicht, Verteilung nach Kategorien, meistgemachte Übungen.
+  Datenbasis: `flivfit.leistung.<Profil>` und `flivfit.verlauf.<Profil>`.
+
 ## Abenteuer-Modus: nächste Teile
 Teil 1 (Kampf-Kern, v1.6.0), Teil 2 (Karte, Level & EP, Animationen, v1.7.0) und Teil 3 (Glühbeeren, Laden, Ausrüstung, Items, kräftigere Farben, v1.8.0)
 sind umgesetzt, siehe Abschnitt „Abenteuer“ in `CLAUDE.md`.
