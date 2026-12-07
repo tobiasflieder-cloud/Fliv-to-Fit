@@ -1,7 +1,39 @@
 {
   "app": "FlivFit",
-  "stand": "2026-11-30T21:48:16.465Z",
+  "stand": "2026-12-07T14:01:46.029Z",
   "uebungen": [
+    {
+      "id": "umxd681qd4nmm",
+      "name": "Ausfallschritt kettelbell Tausch",
+      "kategorien": [
+        "Beine",
+        "Ganzkörper"
+      ],
+      "geraete": [
+        "Kettlebell"
+      ],
+      "staerke": 2,
+      "profile": [
+        "Fliv",
+        "Flivi"
+      ],
+      "werte": {
+        "Fliv": {
+          "modus": "zeit",
+          "wert": null
+        },
+        "Flivi": {
+          "modus": "zeit",
+          "wert": null
+        }
+      },
+      "beschreibung": "",
+      "einseitig": false,
+      "bilder": [
+        "data/bilder/umxd681qd4nmm-1.webm"
+      ],
+      "geaendert": 1796641940677
+    },
     {
       "id": "h-ausfallschritt-rotation",
       "name": "Ausfallschritt Rotation",
@@ -208,8 +240,10 @@
       },
       "beschreibung": "Kettlebell zur Brust hochbeugen, dann gerade nach vorne wegdrücken, bis die Arme gestreckt sind. Zurück zur Brust holen und absenken.",
       "einseitig": false,
-      "bilder": [],
-      "geaendert": 1795934373176
+      "bilder": [
+        "data/bilder/kb-curl-front-push-1.webm"
+      ],
+      "geaendert": 1796636821215
     },
     {
       "id": "kb-curl-up-press",
@@ -238,8 +272,10 @@
       },
       "beschreibung": "Kettlebell mit beiden Händen vor den Oberschenkeln. Zur Brust hochbeugen (Curl) und anschließend über den Kopf drücken. Auf demselben Weg kontrolliert zurück.",
       "einseitig": false,
-      "bilder": [],
-      "geaendert": 1795556399071
+      "bilder": [
+        "data/bilder/kb-curl-up-press-1.webm"
+      ],
+      "geaendert": 1796636888596
     },
     {
       "id": "umx0og94653rr",
@@ -294,8 +330,10 @@
       },
       "beschreibung": "Aufrecht stehen, Kettlebell vor der Brust. Abwechselnd ein Knie hochziehen und den Oberkörper mit der Kettlebell zum Knie drehen. Bauch dabei aktiv anspannen.",
       "einseitig": false,
-      "bilder": [],
-      "geaendert": 1795944543595
+      "bilder": [
+        "data/bilder/kb-ellenbogen-zu-knie-1.webm"
+      ],
+      "geaendert": 1796637722079
     },
     {
       "id": "h-front-archer",
@@ -330,35 +368,6 @@
       "geaendert": 1796074978016
     },
     {
-      "id": "kb-front-raise",
-      "name": "Front Raise",
-      "kategorien": [
-        "Schulter"
-      ],
-      "geraete": [
-        "Kettlebell"
-      ],
-      "staerke": 2,
-      "profile": [
-        "Fliv",
-        "Flivi"
-      ],
-      "werte": {
-        "Fliv": {
-          "modus": "zeit",
-          "wert": null
-        },
-        "Flivi": {
-          "modus": "zeit",
-          "wert": null
-        }
-      },
-      "beschreibung": "Kettlebell mit beiden Händen vor den Oberschenkeln. Mit fast gestreckten Armen bis auf Schulterhöhe heben und langsam wieder senken, ohne Schwung.",
-      "einseitig": false,
-      "bilder": [],
-      "geaendert": 1795944651379
-    },
-    {
       "id": "kb-up-lift",
       "name": "Front Up Lift",
       "kategorien": [
@@ -385,8 +394,10 @@
       },
       "beschreibung": "Die Kettlebell steht vor dir. Mit beiden Händen greifen und nach oben vor die Brust ziehen, die Ellbogen führen nach außen oben. Langsam wieder absenken.",
       "einseitig": false,
-      "bilder": [],
-      "geaendert": 1795934383267
+      "bilder": [
+        "data/bilder/kb-up-lift-1.webm"
+      ],
+      "geaendert": 1796636931584
     },
     {
       "id": "hanging-leg-raise",
@@ -558,14 +569,14 @@
           "wert": null
         },
         "Flivi": {
-          "modus": "zeit",
-          "wert": null
+          "modus": "wdh",
+          "wert": 10
         }
       },
       "beschreibung": "Mit dem oberen Rücken an eine Bank oder ein Sofa lehnen, Füße hüftbreit aufgestellt. Hüfte kraftvoll nach oben drücken, bis Oberkörper und Oberschenkel eine Linie bilden. Po oben fest anspannen, langsam absenken.",
       "einseitig": false,
       "bilder": [],
-      "geaendert": 1795547681758
+      "geaendert": 1796228823796
     },
     {
       "id": "umwvqa5sbxt7q",
@@ -614,14 +625,14 @@
           "wert": null
         },
         "Flivi": {
-          "modus": "zeit",
-          "wert": null
+          "modus": "wdh",
+          "wert": 10
         }
       },
       "beschreibung": "",
       "einseitig": false,
       "bilder": [],
-      "geaendert": 1795944552570
+      "geaendert": 1796228837627
     },
     {
       "id": "kettlebell-rundherum",
@@ -643,20 +654,23 @@
           "wert": null
         },
         "Flivi": {
-          "modus": "zeit",
-          "wert": null
+          "modus": "wdh",
+          "wert": 10
         }
       },
       "beschreibung": "Aufrecht stehen, Kettlebell auf Hüfthöhe. Die Kettlebell um den Körper herum von einer Hand in die andere übergeben. Bauch fest, Hüfte ruhig. Zwischendurch die Richtung wechseln.",
       "einseitig": false,
-      "bilder": [],
-      "geaendert": 1795944667336
+      "bilder": [
+        "data/bilder/kettlebell-rundherum-1.webm"
+      ],
+      "geaendert": 1796639297496
     },
     {
       "id": "kettlebell-ran-hoch",
       "name": "Kettlebell ran hoch",
       "kategorien": [
-        "Schulter"
+        "Schulter",
+        "Ganzkörper"
       ],
       "geraete": [
         "Kettlebell"
@@ -677,8 +691,10 @@
       },
       "beschreibung": "Hüftbreit stehen, Kettlebell mit beiden Händen vor dem Körper. Die Kettlebell nah am Körper bis unter das Kinn hochziehen, Ellbogen führen nach oben außen. Langsam wieder absenken.",
       "einseitig": false,
-      "bilder": [],
-      "geaendert": 1795543195620
+      "bilder": [
+        "data/bilder/kettlebell-ran-hoch-1.webm"
+      ],
+      "geaendert": 1796639236186
     },
     {
       "id": "kettlebell-swing",
@@ -700,14 +716,16 @@
           "wert": null
         },
         "Flivi": {
-          "modus": "zeit",
-          "wert": null
+          "modus": "wdh",
+          "wert": 10
         }
       },
       "beschreibung": "Breiter Stand, Kettlebell mit beiden Händen. Aus der Hüfte nach hinten zwischen die Beine schwingen, dann die Hüfte explosiv nach vorne strecken, sodass die Kettlebell bis auf Brusthöhe schwingt. Rücken gerade, die Kraft kommt aus Po und Beinen.",
       "einseitig": false,
-      "bilder": [],
-      "geaendert": 1795547724902
+      "bilder": [
+        "data/bilder/kettlebell-swing-1.webm"
+      ],
+      "geaendert": 1796638657897
     },
     {
       "id": "klimmzuege",
@@ -765,38 +783,10 @@
       },
       "beschreibung": "Aufrecht knien, Bauch fest. Die Kettlebell nah am Körper um den Kopf kreisen lassen, ohne ins Hohlkreuz zu gehen. Zwischendurch die Richtung wechseln.",
       "einseitig": false,
-      "bilder": [],
-      "geaendert": 1795944558936
-    },
-    {
-      "id": "kb-kneeling-cross-chop",
-      "name": "Kneeling Cross Chop",
-      "kategorien": [
-        "Bauch",
-        "Schulter"
+      "bilder": [
+        "data/bilder/kb-kneeling-around-the-world-1.webm"
       ],
-      "geraete": [
-        "Kettlebell"
-      ],
-      "staerke": 2,
-      "profile": [
-        "Fliv",
-        "Flivi"
-      ],
-      "werte": {
-        "Fliv": {
-          "modus": "zeit",
-          "wert": null
-        },
-        "Flivi": {
-          "modus": "zeit",
-          "wert": null
-        }
-      },
-      "beschreibung": "Im Halbkniestand die Kettlebell mit beiden Händen seitlich neben der Hüfte halten. Diagonal nach oben über die gegenüberliegende Schulter ziehen und dabei den Oberkörper mitdrehen, kontrolliert zurück. Die Hüfte bleibt stabil.",
-      "einseitig": true,
-      "bilder": [],
-      "geaendert": 1795556399071
+      "geaendert": 1796637756602
     },
     {
       "id": "umx0ffza7a5tv",
@@ -857,8 +847,10 @@
       },
       "beschreibung": "",
       "einseitig": false,
-      "bilder": [],
-      "geaendert": 1795934409034
+      "bilder": [
+        "data/bilder/umwz0o9do3atf-1.webm"
+      ],
+      "geaendert": 1796637491154
     },
     {
       "id": "l-sit",
@@ -964,8 +956,10 @@
       },
       "beschreibung": "Auf den Rücken legen, die Kettlebell steht seitlich neben der Hüfte. Die Beine anheben und über die Kettlebell auf die andere Seite führen, ohne sie abzulegen. Unterer Rücken bleibt am Boden.",
       "einseitig": false,
-      "bilder": [],
-      "geaendert": 1795556399071
+      "bilder": [
+        "data/bilder/kb-leg-raise-ueber-bell-1.webm"
+      ],
+      "geaendert": 1796637896019
     },
     {
       "id": "umwvqgs1jjyil",
@@ -1254,14 +1248,14 @@
           "wert": null
         },
         "Flivi": {
-          "modus": "zeit",
-          "wert": null
+          "modus": "wdh",
+          "wert": 10
         }
       },
       "beschreibung": "Auf einem Bein stehen, das andere Bein gestreckt nach vorne halten. Auf dem Standbein so tief wie möglich in die Kniebeuge gehen und wieder hochdrücken. Zum Üben an einem Türrahmen festhalten.",
       "einseitig": true,
       "bilder": [],
-      "geaendert": 1795543195620
+      "geaendert": 1796228831494
     },
     {
       "id": "plank-band-ziehen",
@@ -1376,7 +1370,7 @@
       "beschreibung": "",
       "einseitig": false,
       "bilder": [],
-      "geaendert": 1795944625467
+      "geaendert": 1796228852157
     },
     {
       "id": "ringe-arme-vor",
@@ -1529,7 +1523,9 @@
       "kategorien": [
         "Bauch"
       ],
-      "geraete": [],
+      "geraete": [
+        "Kettlebell"
+      ],
       "staerke": 2,
       "profile": [
         "Fliv",
@@ -1541,14 +1537,16 @@
           "wert": null
         },
         "Flivi": {
-          "modus": "zeit",
-          "wert": null
+          "modus": "wdh",
+          "wert": 10
         }
       },
       "beschreibung": "Auf den Po setzen, Knie angewinkelt, Oberkörper leicht nach hinten lehnen. Hände vor der Brust zusammen und den Oberkörper abwechselnd nach links und rechts drehen. Für mehr Schwierigkeit die Füße vom Boden heben.",
       "einseitig": false,
-      "bilder": [],
-      "geaendert": 1795543195620
+      "bilder": [
+        "data/bilder/russian-twist-1.webm"
+      ],
+      "geaendert": 1796641748784
     },
     {
       "id": "schulter-90-90",
@@ -1685,8 +1683,10 @@
       },
       "beschreibung": "Aufrecht stehen, Kettlebell seitlich in einer Hand. Den Oberkörper zur Seite der Kettlebell neigen und mit der seitlichen Bauchmuskulatur wieder aufrichten. Nicht nach vorne oder hinten kippen.",
       "einseitig": true,
-      "bilder": [],
-      "geaendert": 1795944598718
+      "bilder": [
+        "data/bilder/kb-side-bend-1.webm"
+      ],
+      "geaendert": 1796638519227
     },
     {
       "id": "side-plank",
@@ -1802,6 +1802,38 @@
       "geaendert": 1796074559586
     },
     {
+      "id": "umxbtdc7t9i3j",
+      "name": "Squat über Kopf Trizeps",
+      "kategorien": [
+        "Arme",
+        "Beine"
+      ],
+      "geraete": [
+        "Kettlebell"
+      ],
+      "staerke": 2,
+      "profile": [
+        "Fliv",
+        "Flivi"
+      ],
+      "werte": {
+        "Fliv": {
+          "modus": "zeit",
+          "wert": null
+        },
+        "Flivi": {
+          "modus": "zeit",
+          "wert": null
+        }
+      },
+      "beschreibung": "",
+      "einseitig": false,
+      "bilder": [
+        "data/bilder/umxbtdc7t9i3j-1.webm"
+      ],
+      "geaendert": 1796642040023
+    },
+    {
       "id": "squats",
       "name": "Squats",
       "kategorien": [
@@ -1855,8 +1887,10 @@
       },
       "beschreibung": "Hüftbreit stehen, Kettlebell mit beiden Händen vor der Brust. Den Oberkörper kontrolliert nach links und rechts drehen, die Hüfte zeigt dabei nach vorne.",
       "einseitig": false,
-      "bilder": [],
-      "geaendert": 1795944611632
+      "bilder": [
+        "data/bilder/kb-stehend-rotation-1.webm"
+      ],
+      "geaendert": 1796638591128
     },
     {
       "id": "superman",
@@ -1876,14 +1910,14 @@
           "wert": null
         },
         "Flivi": {
-          "modus": "zeit",
-          "wert": null
+          "modus": "wdh",
+          "wert": 10
         }
       },
       "beschreibung": "Auf den Bauch legen, Arme nach vorne gestreckt. Arme, Brust und Beine gleichzeitig leicht vom Boden abheben, kurz halten und wieder ablegen. Blick zum Boden, Nacken lang.",
       "einseitig": false,
       "bilder": [],
-      "geaendert": 1795547677339
+      "geaendert": 1796228856849
     },
     {
       "id": "tigerstand-side-swing",
@@ -2003,14 +2037,15 @@
       "id": "v-fly",
       "name": "V Fly",
       "kategorien": [
-        "Schulter",
-        "Rücken"
+        "Rücken",
+        "Schulter"
       ],
       "geraete": [
         "Hantel"
       ],
       "staerke": 2,
       "profile": [
+        "Fliv",
         "Flivi"
       ],
       "werte": {
@@ -2026,8 +2061,82 @@
       "beschreibung": "Vorgebeugt mit geradem Rücken stehen, Gewichte hängen nach unten. Arme nicht zur Seite, sondern schräg nach hinten oben ziehen, sodass sie ein V bilden. Schulterblätter zusammen, kontrolliert absenken.",
       "einseitig": false,
       "bilder": [],
-      "geaendert": 1795545946095
+      "geaendert": 1796642088868
+    },
+    {
+      "id": "umxd66fxjc0rl",
+      "name": "V-raise",
+      "kategorien": [
+        "Arme",
+        "Bauch"
+      ],
+      "geraete": [
+        "Kettlebell"
+      ],
+      "staerke": 3,
+      "profile": [
+        "Fliv",
+        "Flivi"
+      ],
+      "werte": {
+        "Fliv": {
+          "modus": "zeit",
+          "wert": null
+        },
+        "Flivi": {
+          "modus": "zeit",
+          "wert": null
+        }
+      },
+      "beschreibung": "",
+      "einseitig": false,
+      "bilder": [
+        "data/bilder/umxd66fxjc0rl-1.webm"
+      ],
+      "geaendert": 1796641865768
     }
   ],
-  "plaene": []
+  "plaene": [
+    {
+      "id": "pmx5yjzii89vo",
+      "name": "Bonn 1",
+      "profil": "Flivi",
+      "art": "frei",
+      "items": [
+        {
+          "id": "hip-thrust",
+          "saetze": 3
+        },
+        {
+          "id": "kettlebell-rundherum",
+          "saetze": 3
+        },
+        {
+          "id": "umwvqaqz6yiqn",
+          "saetze": 3
+        },
+        {
+          "id": "kettlebell-swing",
+          "saetze": 3
+        },
+        {
+          "id": "umx0ofyiaor7b",
+          "saetze": 3
+        },
+        {
+          "id": "pistol-squat",
+          "saetze": 3
+        },
+        {
+          "id": "russian-twist",
+          "saetze": 3
+        },
+        {
+          "id": "superman",
+          "saetze": 3
+        }
+      ],
+      "geaendert": 1796228773475
+    }
+  ]
 }
