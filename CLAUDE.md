@@ -58,18 +58,30 @@ Bei jeder Änderung beide Stellen anpassen, sonst laden die Handys das Update ni
   Beim Start wird zusammengeführt (`bauePool()`): Wer das neuere `geaendert` hat, gewinnt. Ist der GitHub-Stand neuer oder gleich, wird die lokale Kopie gelöscht.
   → **Beim Ändern bestehender Übungen in `uebungen.json` das `geaendert` nur dann erhöhen, wenn die Änderung lokale Bearbeitungen am Handy überschreiben soll.** Neue Übungen bekommen den aktuellen Zeitstempel (ms).
 - **Pro Profil in `localStorage`**: `flivfit.einstellungen.<Profil>` (u. a. `letzteZeit`, `letzteKats`, `letzteGeraete`), `flivfit.verlauf.<Profil>`, `flivfit.leistung.<Profil>` (eingetragene Wdh./Sekunden), `flivfit.frei.<Profil>` (laufendes freies Training), `flivfit.abenteuer.<Profil>` (siehe Abenteuer). Aktives Profil: `flivfit.profil`.
+- **Verlauf-Einträge** speichern seit v1.11 zusätzlich `uebungIds`, `kategorien`, `geraete` (`trainingsDaten()`), für Abzeichen. Ältere Einträge ohne diese
+  Felder werden aus `kats` (nur echte Kategorien) ausgewertet; fehlende Felder führen nicht zu Fehlern.
+- **Abzeichen** (`flivfit.abzeichen.<Profil>` = `{<reihe-id>:{stufe, datum}, _start:true}`), siehe Abschnitt „Abzeichen & Avatar“.
 - Export (`exportieren()`) erzeugt eine ZIP mit `data/uebungen.json` + `data/bilder/` (inkl. Videos), die Tobi ins Repo hochlädt.
 
 ## Kategorien
 Arme, Beine, Bauch, Rücken, Po, Schulter, Hüfte, Beckenboden, Ganzkörper (9 Haupt, Startseite als 3 × 3-Grid) sowie Aufwärmen und Abwärmen (werden im Zufallstraining automatisch an Anfang/Ende gesetzt). Eine Übung kann mehrere Kategorien haben.
 
 ## Trainingsarten
-- **Zufall**: Zeit + Kategorien + Geräte („Womit?“) wählen → `erstellePlan()` füllt die Zeit reihum aus den Kategorien (Wiederholungen erlaubt, nie zweimal direkt hintereinander). Wdh.-Übungen werden mit 3 s pro Wiederholung geschätzt.
+- **Zufall**: Zeit + Kategorien + Geräte („Womit?“) wählen → `erstellePlan()`. Wdh.-Übungen werden mit 3 s pro Wiederholung geschätzt.
+  **Verteilung in Runden** (`fuelle()` mit `rundenFolge()`/`rundeBauen()`, v1.11): Jede passende Übung kommt einmal dran (Kategorien abwechselnd,
+  Übungen in mehreren Kategorien nur einmal pro Runde), erst dann die nächste Runde → Häufigkeit unterscheidet sich höchstens um 1. Jede neue Runde
+  wird neu gemischt (beste von 16 Varianten nach Abstand zu den Wiederholungen), nie dieselbe Übung am Rundenübergang. Reicht die Zeit nicht für eine
+  Runde, bleibt die Auswahl über alle Kategorien verteilt. Gilt auch für Auf-/Abwärmen.
+  **„Geräte nacheinander“** (`S.geraeteNacheinander`, Schalter in „Womit?“ ab 2 gewählten Geräten, `'ohne'` zählt nicht): Hauptteil nach Gerät gruppiert
+  (Blöcke mit `geraet`, Reihenfolge zufällig, Übung mit mehreren Geräten → erstes gewähltes passendes Gerät), Übungen ohne Gerät gleichmäßig eingestreut,
+  Zeit anteilig nach Anzahl der Übungen je Gruppe; Plan-Vorschau zeigt die Gruppen als Überschriften („🏋️ Hantel“).
 - **Plan**: fester Zirkel mit Runden und eigener Pause, optional eigene Werte pro Übung.
 - **Frei**: ohne Timer, Wiederholungen/Sekunden pro Durchgang eintragen, Pausen-Uhr.
   Frei-Pläne: im Reiter Frei anlegen (`renderFreiPlanEdit`: Name, Übungen in fester Reihenfolge, Sätze pro Übung 1–10), starten (`freiPlanStarten`).
   Das laufende Training merkt sich den Plan in `FREI.plan = {id, name, saetze:{<übungs-id>:n}}`; die Karten zeigen Satz-Plätze („Satz 1 … n“),
   der Eintrag-Dialog „Satz 2 von 3“, alle Sätze geschafft → ✓. Weitere Sätze darüber hinaus sind möglich. Verlauf-Titel = Planname.
+  Einträge ändern/löschen (v1.11): Bubble antippen → `freiEintragAendern()` (Zähler-Dialog mit „Eintrag löschen“); ändert auch den passenden Eintrag in
+  `flivfit.leistung.<Profil>` (gleiche Zeitmarke `d`, für ältere Einträge der zeitlich nächste mit gleichem Wert).
 - **Abenteuer**: Spielmodus mit Wesen, die man aufheitert (siehe unten).
 - Timer-Ablauf in `bauePhasen()` (Phasen: bereit, uebung, wechsel, pause; im Abenteuer zusätzlich wandern, rast, ladenfrage, grummel, abwehr, puste). Countdown-Töne in den letzten 5 s (`countdownTon`), Wdh.-Phasen ohne Countdown mit „Fertig – eintragen“.
 
@@ -111,7 +123,7 @@ Grundsätze: für jeden allein, cozy, sanft – man kann nicht verlieren, keine 
   +5 pro Rastplatz (+20 mit Wanderrucksack, `rastBeeren`). Anzeige im Status, auf Sieg-Screen und Sitzungsende (Zähl-Animation), im Verlauf.
 - **Laden** (`renderLaden`, Screen `laden`): Ausrüstung und Items mit SVG-Grafik (`ladenBild`), Kauf mit Bestätigung; zu wenig 🫐 → „Noch X 🫐“.
   Geschenke ohne Preis, gesperrt bis man sie hat („Geschenk vom …“).
-- **Ausrüstung** (`AUSRUESTUNG`, Plätze `PLAETZE`: kopf, hals, ruecken, hand; Screen `ausruestung` über Tippen auf die Figur):
+- **Ausrüstung** (`AUSRUESTUNG`, Plätze siehe „Abzeichen & Avatar“; Screen `ausruestung` = Garderobe, über Tippen auf die Figur):
   Pilzhut (Geschenk Grummelpilz, +10 % Beine), Blätterkrone (150 🫐, +5 % alle), Igel-Mütze (Geschenk Igel, +10 % Bauch), Nebelschal (Geschenk Schnecke,
   +10 % Schulter), Federschal (80 🫐, +10 % Rücken), Moosumhang (Geschenk Moosriese, +10 max. Energie), Wanderrucksack (100 🫐, +20 🫐 pro Rastplatz),
   Pusteblumen-Stab (90 🫐, +10 % Po und Hüfte), Sonnenbrille (40 🫐, nur cool). Die Brummelkrähe schenkt nichts.
@@ -138,6 +150,27 @@ Grundsätze: für jeden allein, cozy, sanft – man kann nicht verlieren, keine 
   Grummel-Angriff (Backen aufblasen, Wolke fliegt zum Energie-Balken, Balken wackelt), Sieg mit Blüten-Konfetti, EP-Zähl-Animation, Level-up-Overlay.
 - **Erweiterungspunkte für später:** Begleiter (Bonus in `launeProSek`), Gebiet 2 und weitere Gebiete mit Bossen (`KARTE`),
   Bedingungen (Felder in `WESEN`/`KARTE`), Tagesaufgaben, Abzeichen, eigene Grafiken.
+
+## Abzeichen & Avatar (v1.11)
+- **Abzeichen** (`AZ_REIHEN`, Code im Abschnitt `/* ---------- Abzeichen` in `index.html`): pro Profil, für alle Trainings inkl. Abenteuer (jeder Verlauf-Eintrag).
+  Reihen: Dranbleiber (Trainings 1·5·10·25·50·100·250, +250), Serie (Wochen in Folge 2·4·8·16·26, +13), Ausdauer (Stunden 1·5·12·24·50, +50),
+  Wiederholungs-Sammler (Wdh. aus `leistung` 500·1000·2500·5000·10000, +10000), Entdecker (verschiedene Übungen 10·20·30·45·60, +15),
+  je Hauptkategorie „…-Meister“ und je Gerät „…-Fan“ (Trainings 10·25·50·100·200, +200), Frühaufsteher (Start vor 8 Uhr), Nachteule (Start ab 21 Uhr),
+  Wochenend-Held (Sa/So) (je 5·15·30·60·100, +50). Einzel: Allrounder (alle Hauptkategorien), Glückspilz (Zufall), Planer (Timer-Plan), Freigeist (Frei).
+  Start eines Trainings = `datum − dauer` (Abenteuer: `datum`). Werte in `azStatistik()`/`azWert()`, Stufe in `azStufe()` (nach der letzten Grenze je `plus` eine Stufe).
+- **Optik** (`abzeichenSvg(reihe, optik, sterne)`, `azOptik()`): Sechseck mit Symbol und Reihenfarbe; Optik 0 Umriss · 1 blass · 2 farbig · 3 Rahmen ·
+  4 Band · 5 Lorbeer · 6 Krone mit Edelsteinen, danach je Stufe ★ (ab ★★★ Glitzern, bei `prefers-reduced-motion` aus). Rahmenfarbe Silber → Bronze → Gold → Rosé.
+  Dranbleiber nutzt alle Optiken (Stufe 1 = Umriss), andere Reihen beginnen bei „farbig“ (Stufe 1 = Optik 2), Einzel-Abzeichen = Optik 2.
+- **Abzeichen-Wand** (Screen `abzeichen`, über Verlauf und Garderobe): Raster nach Gruppen, Fortschritt „17 / 25“, Tippen = Details.
+- **Freischalten** (`abzeichenFeiern()` im Fertig-Screen bzw. am Sitzungsende im Abenteuer): Overlay mit neuen Stufen und neuen Outfits.
+  **Übernahme** (`azLaden()` nach `bauePool()`, weil der Übungspool gebraucht wird): erster Start berechnet alles still, dann einmalig „Du hast schon X Abzeichen gesammelt!“.
+  Abzeichen geben keine EP oder Glühbeeren.
+- **Avatar = Abenteuer-Figur** mit gemeinsamer Garderobe; kleiner Avatar auf der Startseite (öffnet die Garderobe). Plätze (`PLAETZE`): kopf, hals,
+  oberteil, hose, schuhe, ruecken, hand. Figur mit Körper (`figurInhalt()`, Grundkleidung `GRUND`, Teile über `teilSvg()`; Karte/Kampf/Garderobe/Startseite).
+- **Garderobe** (Screen `ausruestung`, `renderAusruestung(arg)`; aus dem Abenteuer mit `{abenteuer:true}` in Abenteuer-Farben): Abenteuer-Teile (Boni nur
+  im Abenteuer) und Abzeichen-Outfits (`OUTFITS`, in `AUSRUESTUNG` mit `outfit:true`, kein Bonus, nicht im Laden). Gesperrte Outfits blass mit
+  „Freischalten: … Stufe X“. Basis-Shirt in 3 Farben (`AB.ausruestung.farben.basisshirt`). Neue Outfits werden bei freiem Platz gleich angelegt.
+  Besitz/Angelegt weiter in `flivfit.abenteuer.<Profil>` → `ausruestung`; `ausruestungsBonus` wirkt nur über Teile mit Boni.
 
 ## Design
 Warm, pastellig, rund. Farben als CSS-Variablen in `:root` (`--bg`, `--peach`, `--accent` …), Schrift Nunito. Nur fürs Handy (Hochformat) gedacht; Safe-Areas beachten.

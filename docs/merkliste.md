@@ -2,11 +2,6 @@
 
 Geplante Änderungen, die noch nicht umgesetzt sind. Erledigte Punkte werden hier gelöscht.
 
-## Freies Training
-- **Eingetragene Werte nachträglich ändern:** Im freien Training sollen bereits eingetragene Durchgänge (Wdh. bzw. Sekunden, die Bubbles wie „8 · 7 · 6“)
-  durch Antippen wieder geändert oder gelöscht werden können (z. B. bei Vertippen). Die Änderung soll auch in den gespeicherten Leistungen
-  (`flivfit.leistung.<Profil>`) und im späteren Verlauf-Eintrag ankommen.
-
 ## Statistiken
 - **Mehr Statistiken, auch zu einzelnen Übungen.** Details noch im Chat zu klären. Ideen: pro Übung Verlauf der Wdh./Sekunden über die Zeit (Diagramm),
   Bestwert, wie oft und wann zuletzt trainiert; allgemein z. B. Monatsübersicht, Verteilung nach Kategorien, meistgemachte Übungen.

@@ -299,6 +299,7 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 .frei-karte .saetze{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
 .frei-karte .saetze i{font-style:normal;padding:3px 9px;border-radius:999px;background:var(--sage);font-weight:800;font-size:.8rem;color:#3F6139}
 .frei-karte.erledigt{background:#F1F7EE}
+.frei-karte .saetze i.aenderbar{cursor:pointer}
 .frei-karte .saetze i.offen{background:#fff;color:var(--muted);border:2px dashed #E3CDBE;font-weight:700}
 .frei-plan{padding:6px 8px 6px 6px}
 .frei-plan .fp-start{display:flex;align-items:center;gap:12px;flex:1;min-width:0;text-align:left;padding:8px}
@@ -336,6 +337,38 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 .leistung i.best{background:var(--butter)}
 #s-training .tr-pause-btn.fertig{background:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(227,137,106,.35);min-width:200px;padding:14px 18px;font-size:1.05rem}
 .eintrag .details{display:block;font-size:.78rem;color:var(--ink);opacity:.75;font-weight:600;margin-top:2px}
+/* ===== v1.11: Avatar, Garderobe, Abzeichen ===== */
+.home-gruss{display:flex;align-items:center;gap:10px;margin:0 2px 16px}
+.home-avatar{flex:none;width:56px;height:72px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);padding:4px}
+.home-avatar .figur-bild{width:100%;height:100%}
+.figur-bild.gross{width:150px;height:214px}
+.ab-avatar .figur-bild{width:54px;height:76px}
+.figur-bild.mini{width:20px;height:28px}
+.farbwahl{display:flex;gap:6px;margin-top:5px}
+.farbwahl i{width:20px;height:20px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line)}
+.farbwahl i.an{box-shadow:0 0 0 2.5px var(--accent)}
+.az-titel{margin:18px 4px 10px;font-size:1rem}
+.az-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.az{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 10px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);text-align:center}
+.az .abzeichen{width:70px;height:94px}
+.az b{font-size:.78rem;line-height:1.15}
+.az span{font-size:.7rem;color:var(--muted);font-weight:700}
+.az.offen .abzeichen{filter:grayscale(1);opacity:.35}
+.abzeichen .az-glitzer path{animation:glitzern 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.abzeichen .az-glitzer path:nth-child(2){animation-delay:.6s}
+.abzeichen .az-glitzer path:nth-child(3){animation-delay:1.2s}
+@keyframes glitzern{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+.az-detail{text-align:center}
+.az-detail .abzeichen{width:120px;height:160px}
+.az-neu{text-align:center}
+.az-neu .lu-stern{font-size:2.6rem;animation:hops 1s ease}
+.az-neu-liste{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:6px 0 10px}
+.az-neu-zeile{display:flex;flex-direction:column;align-items:center;width:120px;animation:hops .8s ease both}
+.az-neu-zeile .abzeichen{width:70px;height:94px}
+.az-neu-zeile b{font-size:.85rem}
+.az-outfit{display:flex;align-items:center;gap:10px;justify-content:center;font-weight:700;margin:6px 0}
+.az-outfit .figur-bild{width:38px;height:54px;flex:none}
+@media (prefers-reduced-motion: reduce){ .abzeichen .az-glitzer path,.az-neu .lu-stern,.az-neu-zeile{animation:none !important} }
 /* ===== Video bearbeiten (v1.9) ===== */
 .ve{position:fixed;inset:0;z-index:48;background:var(--bg);display:flex;flex-direction:column;padding:calc(var(--st) + 10px) 16px calc(var(--sb) + 14px)}
 .ve-kopf{display:flex;align-items:center;gap:10px;margin-bottom:10px}
@@ -544,7 +577,7 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 .angebot{display:flex;align-items:center;gap:10px;padding:8px;border-radius:16px;background:#FBF3EA;text-align:left;width:100%;border:2px solid transparent}
 .angebot.wahl.an{border-color:var(--accent);background:#FFF0E8}
 .angebot.zu{opacity:.6}
-.angebot .laden-bild{width:46px;height:50px;flex:none;background:#fff;border-radius:14px;padding:3px}
+.angebot .laden-bild{width:46px;height:58px;flex:none;background:#fff;border-radius:14px;padding:3px}
 .angebot .mitte{flex:1;min-width:0}
 .angebot b{display:block;font-size:.95rem}
 .angebot span{font-size:.78rem;color:var(--muted);font-weight:600}
@@ -606,6 +639,7 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 <section class="screen abenteuer" id="s-freundebuch"></section>
 <section class="screen abenteuer" id="s-laden"></section>
 <section class="screen abenteuer" id="s-ausruestung"></section>
+<section class="screen" id="s-abzeichen"></section>
 
 <nav class="nav">
   <button data-nav="home"></button>
@@ -620,7 +654,7 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 
 <script>
 'use strict';
-const APP_VERSION = '1.10.0';
+const APP_VERSION = '1.11.0';
 const $ = s => document.querySelector(s);
 
 /* ---------- Icons ---------- */
@@ -716,7 +750,7 @@ const profilInfo = id => PROFILE.find(p => p.id === id) || PROFILE[0];
 let PROFIL = laden('profil', 'Fliv');
 if(!PROFILE.some(p => p.id === PROFIL)) PROFIL = 'Fliv';
 
-const DEFAULTS = {uebungDauer:30, pause:15, wechsel:5, freiPause:60, aufwaermen:true, abwaermen:true, toene:true, lautstaerke:'laut', vibration:true, letzteZeit:15, letzteKats:[], letzteGeraete:[], modus:'zufall'};
+const DEFAULTS = {uebungDauer:30, pause:15, wechsel:5, freiPause:60, aufwaermen:true, abwaermen:true, toene:true, lautstaerke:'laut', vibration:true, letzteZeit:15, letzteKats:[], letzteGeraete:[], geraeteNacheinander:false, modus:'zufall'};
 let S, VERLAUF, LEISTUNG;
 function profilLaden(){
   S = Object.assign({}, DEFAULTS, laden('einstellungen.'+PROFIL, {}));
@@ -833,9 +867,9 @@ const medienText = ex => {
 const geraetEmojis = ex => ex.geraete.length ? ' · ' + ex.geraete.map(g => geraet(g).emoji).join(' ') : '';
 
 /* Leistungen (geschaffte Wiederholungen / Sekunden) */
-function leistungEintragen(exId, modus, wert, seite){
+function leistungEintragen(exId, modus, wert, seite, d){
   const l = LEISTUNG[exId] || (LEISTUNG[exId] = []);
-  l.push({d:Date.now(), m:modus, w:wert, s:seite || undefined});
+  l.push({d:d || Date.now(), m:modus, w:wert, s:seite || undefined});
   if(l.length > 80) l.splice(0, l.length - 80);
   lSpeichern();
 }
@@ -936,17 +970,17 @@ function eingabe(titel, text, wert=''){
   });
 }
 // Zahl eintragen (geschaffte Wiederholungen / Sekunden)
-function zaehler({titel, text='', wert, min=0, max=999, step=1, einheit=''}){
+function zaehler({titel, text='', wert, min=0, max=999, step=1, einheit='', loeschen=false}){
   return new Promise(res => {
     modal(`<h2>${titel}</h2>${text ? `<p>${text}</p>` : ''}
       <div class="zaehler"><button data-d="-${step}">−</button><div><input type="number" inputmode="numeric" id="z-wert" value="${wert}"><small>${einheit}</small></div><button data-d="${step}">+</button></div>
-      <div class="reihe"><button class="btn" data-a="ok">${I.check} Speichern</button><button class="btn zweit" data-a="x">Abbrechen</button></div>`,
+      <div class="reihe"><button class="btn" data-a="ok">${I.check} Speichern</button>${loeschen ? `<button class="btn gefahr" data-a="del">${I.muell} Eintrag löschen</button>` : ''}<button class="btn zweit" data-a="x">Abbrechen</button></div>`,
       (e, zu, m) => {
         const inp = m.querySelector('#z-wert');
         const d = e.target.closest('[data-d]');
         if(d){ inp.value = Math.min(max, Math.max(min, (+inp.value || 0) + (+d.dataset.d))); return; }
         const a = e.target.closest('[data-a]');
-        if(a || e.target === m){ zu(); res(a && a.dataset.a === 'ok' ? Math.min(max, Math.max(min, Math.round(+inp.value || 0))) : null); }
+        if(a || e.target === m){ zu(); res(a && a.dataset.a === 'ok' ? Math.min(max, Math.max(min, Math.round(+inp.value || 0))) : a && a.dataset.a === 'del' ? 'loeschen' : null); }
       });
   });
 }
@@ -1033,7 +1067,7 @@ function profilWechseln(id){
   AUSWAHL.zeit = S.letzteZeit; AUSWAHL.kats = new Set(S.letzteKats); AUSWAHL.geraete = new Set(S.letzteGeraete);
   FILTER_PROFIL = PROFIL;
   FREI = laden('frei.'+PROFIL, null);
-  abLaden();
+  abLaden(); azLaden();
   renderHome();
 }
 function planInfo(p){
@@ -1061,6 +1095,7 @@ function renderHome(){
     </div>
     <div class="card"><h3>Womit? <span class="muted" style="font-weight:600;font-size:.88rem">· ${AUSWAHL.geraete.size ? 'mehrere möglich' : 'Alle Geräte'}</span></h3>
       <div class="chips">${['ohne', ...GERAETE.map(g => g.id)].map(g => `<button class="chip ${AUSWAHL.geraete.has(g)?'an':''}" data-geraet="${g}">${geraet(g).emoji} ${geraetName(g)}</button>`).join('')}</div>
+      ${gewaehlteGeraete().length >= 2 ? `<button class="schalter" id="h-nacheinander" style="margin-top:12px"><div>Geräte nacheinander<small>Erst alle Übungen mit einem Gerät, dann das nächste</small></div><span class="toggle ${S.geraeteNacheinander?'an':''}"></span></button>` : ''}
     </div>
     <button class="btn" id="h-los">${I.play} Training zusammenstellen</button>`;
   } else if(modus === 'plaene'){
@@ -1093,7 +1128,8 @@ function renderHome(){
       <span style="flex:1"></span>
       <button class="icon-btn" id="h-einst" aria-label="Einstellungen">${I.zahnrad}</button>
     </div>
-    <div style="margin:0 2px 16px"><h1 style="font-size:1.6rem">${tageszeitGruss()}, ${esc(PROFIL)} ${profilInfo(PROFIL).emoji}</h1><div class="sub muted" style="font-weight:600">Worauf hast du heute Lust?</div></div>
+    <div class="home-gruss"><div style="flex:1"><h1 style="font-size:1.6rem">${tageszeitGruss()}, ${esc(PROFIL)} ${profilInfo(PROFIL).emoji}</h1><div class="sub muted" style="font-weight:600">Worauf hast du heute Lust?</div></div>
+      <button class="home-avatar" id="h-avatar" aria-label="Garderobe">${figurBild()}</button></div>
     ${FREI ? `<div class="hinweis"><span class="em">✍️</span><div>Freies Training läuft seit ${Math.max(1, Math.round((Date.now()-FREI.start)/60000))} Min</div><button class="btn klein" id="h-weiter">Fortsetzen</button></div>` : ''}
     <div class="woche-mini"><span class="em">${w.anzahl ? '🌱' : '☕'}</span>
       <div>${w.anzahl ? `Diese Woche: ${w.anzahl} ${w.anzahl===1?'Training':'Trainings'} · ${w.min} Min` : 'Diese Woche noch kein Training'}
@@ -1101,6 +1137,14 @@ function renderHome(){
     <div class="modus-tabs">${[['zufall','🎲 Zufall'],['plaene','📋 Pläne'],['frei','✍️ Frei'],['abenteuer','🌳 Abenteuer']].map(([k, t]) => `<button class="${modus===k?'an':''}" data-modus="${k}">${t}</button>`).join('')}</div>
     ${inhalt}`;
   el.querySelector('#h-einst').onclick = () => navigiere('einstellungen');
+  el.querySelector('#h-avatar').onclick = () => navigiere('ausruestung', true, {});
+  if(AZ_HINWEIS){   // einmalig nach der Übernahme aus dem Verlauf
+    const n = AZ_HINWEIS; AZ_HINWEIS = 0;
+    wennModalFrei(() => modal(`<div class="az-neu"><div class="lu-stern">🏅</div><h2>Du hast schon ${n} ${n === 1 ? 'Abzeichen' : 'Abzeichen'} gesammelt!</h2>
+      <p>Neu in FlivFit: Abzeichen für deine Trainings. Schau sie dir an – manche schalten auch Outfits für deinen Avatar frei.</p></div>
+      <div class="reihe"><button class="btn" data-a="wand">🏅 Zur Abzeichen-Wand</button><button class="btn zweit" data-a="ok">Später</button></div>`,
+      (e, zu, m) => { const b = e.target.closest('[data-a]'); if(!b && e.target !== m) return; zu(); if(b && b.dataset.a === 'wand') navigiere('abzeichen'); }), 600);
+  }
   el.querySelectorAll('[data-profil]').forEach(b => b.onclick = () => { profilWechseln(b.dataset.profil); toast(`Profil ${PROFIL} ${profilInfo(PROFIL).emoji}`); });
   el.querySelectorAll('[data-modus]').forEach(b => b.onclick = () => { S.modus = b.dataset.modus; sSpeichern(); renderHome(); });
   const weiter = el.querySelector('#h-weiter'); if(weiter) weiter.onclick = () => navigiere('frei');
@@ -1115,6 +1159,7 @@ function renderHome(){
       const g = b.dataset.geraet; AUSWAHL.geraete.has(g) ? AUSWAHL.geraete.delete(g) : AUSWAHL.geraete.add(g);
       merkeAuswahl(); renderHome();
     });
+    const na = el.querySelector('#h-nacheinander'); if(na) na.onclick = () => { S.geraeteNacheinander = !S.geraeteNacheinander; sSpeichern(); renderHome(); };
     el.querySelector('#h-los').onclick = () => {
       const p = erstellePlan();
       if(!p){ toast(AUSWAHL.geraete.size ? 'Keine Übungen für diese Auswahl' : AUSWAHL.kats.size ? 'In diesen Kategorien gibt es noch keine Übungen' : 'Lege zuerst ein paar Übungen an'); return; }
@@ -1144,27 +1189,53 @@ function merkeAuswahl(){ S.letzteZeit = AUSWAHL.zeit; S.letzteKats = [...AUSWAHL
 /* ---------- Zufallsplan ---------- */
 let PLAN = null;
 function mischen(a){ a = a.slice(); for(let i = a.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function fuelle(gruppen, budget){
-  gruppen = mischen(gruppen.filter(g => g.length));
-  if(!gruppen.length || budget <= 0) return [];
-  const stapel = gruppen.map(g => mischen(g));
-  const res = []; let t = 0, gi = 0, last = null, schutz = 0;
-  while(schutz++ < 500){
-    const g = gi++ % gruppen.length;
-    if(!stapel[g].length) stapel[g] = mischen(gruppen[g]);
-    let c = stapel[g].shift();
-    if(last && c.id === last.id && stapel[g].length){ stapel[g].push(c); c = stapel[g].shift(); }
-    else if(last && c.id === last.id && gruppen[g].length > 1){
-      stapel[g] = mischen(gruppen[g]).filter(x => x.id !== last.id);
-      stapel[g].push(c); c = stapel[g].shift();
+/* Verteilung in Runden: Jede passende Übung kommt einmal dran, erst dann beginnt die nächste Runde (Häufigkeit unterscheidet sich höchstens um 1).
+   Innerhalb einer Runde wechseln sich die Kategorien ab; jede neue Runde wird neu gemischt, mit möglichst großem Abstand zu den Wiederholungen. */
+function rundeBauen(gruppen){
+  const gs = mischen(gruppen.filter(g => g.length)).map(g => mischen(g));
+  const runde = [], drin = new Set();
+  for(let weiter = true; weiter;){
+    weiter = false;
+    for(const g of gs){
+      while(g.length && drin.has(g[0].id)) g.shift();   // Übungen in mehreren Kategorien nur einmal pro Runde
+      if(g.length){ const ex = g.shift(); drin.add(ex.id); runde.push(ex); weiter = true; }
     }
+  }
+  return runde;
+}
+function* rundenFolge(gruppen){
+  let vorher = null;
+  for(let r = 0; r < 60; r++){
+    let beste = null, besterAbstand = -1;
+    for(let v = 0; v < (vorher ? 16 : 1); v++){
+      const kand = rundeBauen(gruppen);
+      if(!vorher){ beste = kand; break; }
+      // kleinster Abstand zwischen einer Übung in der alten und der neuen Runde
+      const pos = new Map(vorher.map((ex, i) => [ex.id, i]));
+      let min = Infinity;
+      kand.forEach((ex, i) => { const p = pos.get(ex.id); if(p != null) min = Math.min(min, vorher.length - p + i); });
+      if(min > besterAbstand){ besterAbstand = min; beste = kand; }
+    }
+    if(!beste || !beste.length) return;
+    if(vorher && beste.length > 1 && beste[0].id === vorher[vorher.length - 1].id) [beste[0], beste[1]] = [beste[1], beste[0]];   // nie direkt hintereinander
+    vorher = beste;
+    yield* beste;
+  }
+}
+function fuelle(gruppen, budget){
+  if(budget <= 0) return [];
+  const res = []; let t = 0;
+  for(const c of rundenFolge(gruppen)){
     const kosten = eintragZeit(eintrag(c)) + S.pause;
     if(res.length && t + kosten - budget > kosten/2) break;
-    res.push(c); t += kosten; last = c;
-    if(t >= budget) break;
+    res.push(c); t += kosten;
+    if(t >= budget || res.length >= 300) break;
   }
   return res.map(ex => eintrag(ex));
 }
+// Option „Geräte nacheinander“: nur wenn mindestens 2 Geräte gewählt sind („Ohne Gerät“ zählt nicht)
+const gewaehlteGeraete = () => GERAETE.map(g => g.id).filter(g => AUSWAHL.geraete.has(g));
+const geraeteNacheinanderAktiv = () => S.geraeteNacheinander && gewaehlteGeraete().length >= 2;
 function erstellePlan(){
   const gesamt = AUSWAHL.zeit * 60;
   const pool = poolAktiv().filter(u => geraetErlaubt(u, AUSWAHL.geraete));   // Gerätefilter gilt auch für Auf-/Abwärmen
@@ -1178,11 +1249,24 @@ function erstellePlan(){
   const abB = ab.length ? Math.max(60, Math.round(gesamt*0.12)) : 0;
   const bloecke = [];
   if(awB) bloecke.push({titel:'Aufwärmen', items:fuelle([aw], awB)});
-  bloecke.push({titel:'Training', items:fuelle(haupt, gesamt - awB - abB)});
+  const hauptB = gesamt - awB - abB;
+  if(geraeteNacheinanderAktiv()){
+    // Hauptteil nach Gerät gruppiert (Reihenfolge der Gruppen zufällig); Übungen ohne Gerät gleichmäßig eingestreut
+    const gew = gewaehlteGeraete(), alle = [...new Map(haupt.flat().map(u => [u.id, u])).values()];
+    const gruppen = mischen(gew).map(g => ({g, ex:[]}));
+    const gruppeVon = g => gruppen.find(x => x.g === g);
+    alle.filter(u => u.geraete.length).forEach(u => { const g = gew.find(x => u.geraete.includes(x)); if(g) gruppeVon(g).ex.push(u); });
+    mischen(alle.filter(u => !u.geraete.length)).forEach((u, i) => gruppen[i % gruppen.length].ex.push(u));
+    const voll = gruppen.filter(x => x.ex.length), anzahl = voll.reduce((n, x) => n + x.ex.length, 0);
+    voll.forEach(x => {
+      const kg = kats.map(k => x.ex.filter(u => hatKat(u, k))).filter(g => g.length);
+      bloecke.push({titel:`${geraet(x.g).emoji} ${x.g}`, geraet:x.g, items:fuelle(kg, hauptB * x.ex.length / anzahl)});
+    });
+  } else bloecke.push({titel:'Training', items:fuelle(haupt, hauptB)});
   if(abB) bloecke.push({titel:'Abwärmen', items:fuelle([ab], abB)});
   const geraete = GERAETE.map(g => g.id).filter(g => AUSWAHL.geraete.has(g));
   if(AUSWAHL.geraete.has('ohne')) geraete.unshift('ohne');
-  return {art:'zufall', bloecke, kats: AUSWAHL.kats.size ? [...AUSWAHL.kats] : ['Mischung'], geraete, zeit: AUSWAHL.zeit, pause: S.pause};
+  return {art:'zufall', bloecke, kats: AUSWAHL.kats.size ? [...AUSWAHL.kats] : ['Mischung'], geraete, nacheinander: geraeteNacheinanderAktiv(), zeit: AUSWAHL.zeit, pause: S.pause};
 }
 function planAusGespeichert(p){
   const items = (p.items || []).map(it => { const ex = exById(it.id); return ex ? eintrag(ex, it) : null; }).filter(Boolean);
@@ -1201,7 +1285,7 @@ function renderPlan(){
     liste = `<div class="card"><h3>🔁 Zirkel · ${PLAN.runden} ${PLAN.runden===1?'Runde':'Runden'}</h3>${PLAN.items.map((e, i) => zeile(e, i+1)).join('')}</div>`;
   } else {
     let nr = 0;
-    liste = PLAN.bloecke.filter(b => b.items.length).map(b => `<div class="card"><h3>${b.titel === 'Aufwärmen' ? '☀️ ' : b.titel === 'Abwärmen' ? '🌙 ' : '💪 '}${b.titel}</h3>${b.items.map(e => zeile(e, ++nr)).join('')}</div>`).join('');
+    liste = PLAN.bloecke.filter(b => b.items.length).map(b => `<div class="card"><h3>${b.geraet ? '' : b.titel === 'Aufwärmen' ? '☀️ ' : b.titel === 'Abwärmen' ? '🌙 ' : '💪 '}${b.titel}</h3>${b.items.map(e => zeile(e, ++nr)).join('')}</div>`).join('');
   }
   el.innerHTML = `
     <div class="kopf"><button class="icon-btn" id="p-zur">${I.zurueck}</button><div style="flex:1"><h1>${PLAN.art === 'plan' ? esc(PLAN.name) : 'Dein Training'}</h1><div class="sub">${PLAN.art === 'plan' ? 'Fester Plan' : esc(PLAN.kats.join(' · ')) + ((PLAN.geraete || []).length ? ' · ' + PLAN.geraete.map(g => geraet(g).emoji + ' ' + geraetName(g)).join(', ') : '')}</div></div></div>
@@ -1356,8 +1440,9 @@ function trainingFertig(abgebrochen){
   const jetzt = Date.now();
   const sek = Math.round((jetzt - T.start - T.pausenSumme - (T.pausiert ? jetzt - T.pauseStart : 0))/1000);
   const erledigt = new Set(T.ph.slice(0, abgebrochen ? T.i : T.ph.length).filter(p => p.typ === 'uebung').map(p => p.nr)).size;
+  const gemacht = trainingsDaten(T.ph.slice(0, abgebrochen ? T.i : T.ph.length).filter(p => p.typ === 'uebung').map(p => p.ex.id));   // für Abzeichen
   const e = {datum:new Date().toISOString(), art:T.plan.art, titel: T.plan.art === 'plan' ? T.plan.name : null, dauer:sek, geplant:T.plan.zeit,
-             kats:T.plan.kats, uebungen:erledigt, vollstaendig:!abgebrochen, details: detailText(T.logs) || undefined};
+             kats:T.plan.kats, uebungen:erledigt, vollstaendig:!abgebrochen, details: detailText(T.logs) || undefined, ...gemacht};
   if(!abgebrochen || sek >= 60){ VERLAUF.unshift(e); vSpeichern(); }
   T = null;
   if(abgebrochen){ history.replaceState({s:'home'}, ''); zeige('home'); toast(sek >= 60 ? 'Training gespeichert' : 'Training beendet'); return; }
@@ -1520,7 +1605,7 @@ function abLaden(){
   AB = Object.assign({slots:[], geraete:[], freunde:{}, position:0, energie:null, energieDatum:null, ep:0, uebernahmeV17:false,
                       beeren:0, inventar:{}, ausruestung:null, uebernahmeV18:false}, laden('abenteuer.'+PROFIL, {}));
   AB.ausruestung = Object.assign({besitz:[]}, AB.ausruestung || {});
-  AB.ausruestung.angelegt = Object.assign({kopf:null, hals:null, ruecken:null, hand:null}, AB.ausruestung.angelegt || {});
+  AB.ausruestung.angelegt = Object.assign({kopf:null, hals:null, oberteil:null, hose:null, schuhe:null, ruecken:null, hand:null}, AB.ausruestung.angelegt || {});
   AB_LEVELUPS = []; SITZUNG = null;
   if(!AB.uebernahmeV17) abUebernahme();
   if(!AB.uebernahmeV18) abUebernahmeV18();
@@ -1721,7 +1806,7 @@ function karteDeko(){
   }).join('');
   return KARTE_DEKO;
 }
-const figurSvg = (x, y, id = 'figur', gr = 1) => `<g id="${id}" transform="translate(${x} ${y})"><g transform="scale(${gr})"><ellipse cx="0" cy="17" rx="11" ry="3" fill="#4A3B36" opacity=".12"/>
+const figurSvg = (x, y, id = 'figur', gr = 1) => `<g id="${id}" transform="translate(${x} ${y})"><g transform="scale(${gr})"><ellipse cx="0" cy="41" rx="11" ry="3" fill="#4A3B36" opacity=".12"/>
   <g class="figur-bob">${figurInhalt()}</g></g></g>`;
 // opts: {mini, von, nach} – mini zeigt nur den Ausschnitt eines Wegstücks (für das Wandern im Trainings-Screen)
 function karteSvg(opts = {}){
@@ -1745,10 +1830,10 @@ function karteSvg(opts = {}){
     const a = stationPunkt(opts.von), b = stationPunkt(opts.nach), mitte = (a.y + b.y) / 2;
     viewBox = `-85 ${Math.round(mitte - 85)} ${KARTE_W + 170} 170`;   // breiter Ausschnitt, damit beide Stationen ganz sichtbar sind
     extra = `<path id="mk-weg" d="${wegStueck(opts.von, opts.nach)}" fill="none" stroke="none"/>`;
-    figur = figurSvg(a.x, a.y - 18, 'mk-figur', 1.35);
+    figur = figurSvg(a.x, a.y - 36, 'mk-figur', 1);
   } else {
     const p = stationPunkt(pos);
-    figur = figurSvg(p.x, p.y - 42);
+    figur = figurSvg(p.x, p.y - 62, 'figur', .85);
   }
   return `<svg class="karte-svg" viewBox="${viewBox}" preserveAspectRatio="xMidYMid ${opts.mini ? 'meet' : 'slice'}" aria-hidden="true">
     <defs><linearGradient id="wiese${opts.mini ? 'm' : ''}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4EEDA"/><stop offset="1" stop-color="#F3EEDC"/></linearGradient></defs>
@@ -1766,7 +1851,7 @@ function figurBewegen(anteil){
   const weg = document.getElementById('mk-weg'), fig = document.getElementById('mk-figur');
   if(!weg || !fig || !weg.getTotalLength) return;
   const pt = weg.getPointAtLength(weg.getTotalLength() * Math.max(0, Math.min(1, anteil)));
-  fig.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${(pt.y - 18).toFixed(1)})`);
+  fig.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${(pt.y - 36).toFixed(1)})`);
 }
 
 /* Startseite, Reiter „Abenteuer“ */
@@ -1806,7 +1891,7 @@ function abenteuerInhalt(){
   }).join('');
   return `
     <div class="card ab-status ab-status-reihe">
-      <button class="ab-avatar" id="ab-figur-btn" aria-label="Ausrüstung">${figurBild()}<span>Ausrüstung</span></button>
+      <button class="ab-avatar" id="ab-figur-btn" aria-label="Ausrüstung">${figurBild()}<span>Garderobe</span></button>
       <div class="ab-status-werte">
         <div class="ab-zeile"><b class="ab-lvl">Level ${li.level}</b><span>${li.rest} / ${li.bedarf} EP</span></div>
         <div class="ab-bar ep"><i style="width:${(100 * li.rest / li.bedarf).toFixed(1)}%"></i></div>
@@ -1839,8 +1924,8 @@ function abenteuerBinden(el){
   const los = el.querySelector('#ab-los'); if(los) los.onclick = () => abenteuerStarten({});
   el.querySelector('#ab-buch').onclick = () => navigiere('freundebuch');
   el.querySelector('#ab-laden').onclick = () => navigiere('laden', true, {});
-  el.querySelector('#ab-figur-btn').onclick = () => navigiere('ausruestung');
-  const fig = el.querySelector('#figur'); if(fig){ fig.style.cursor = 'pointer'; fig.addEventListener('click', () => navigiere('ausruestung')); }
+  el.querySelector('#ab-figur-btn').onclick = () => navigiere('ausruestung', true, {abenteuer:true});
+  const fig = el.querySelector('#figur'); if(fig){ fig.style.cursor = 'pointer'; fig.addEventListener('click', () => navigiere('ausruestung', true, {abenteuer:true})); }
   const sm = el.querySelector('#ab-smoothie'); if(sm) sm.onclick = () => { if(itemEinsetzen('smoothie')) renderHome(); };
   // Karte so scrollen, dass die Figur sichtbar ist
   const box = el.querySelector('#karte-box');
@@ -1852,7 +1937,7 @@ function abenteuerBinden(el){
 }
 
 /* Ausrüstung, Items & Laden (v1.8) */
-const PLAETZE = [{id:'kopf', name:'Kopf'}, {id:'hals', name:'Hals'}, {id:'ruecken', name:'Rücken'}, {id:'hand', name:'Hand'}];
+const PLAETZE = [{id:'kopf', name:'Kopf'}, {id:'hals', name:'Hals'}, {id:'oberteil', name:'Oberteil'}, {id:'hose', name:'Hose'}, {id:'schuhe', name:'Schuhe'}, {id:'ruecken', name:'Rücken'}, {id:'hand', name:'Hand'}];
 // boni: Laune-Bonus je Kategorie, alle: Bonus für alle Angriffe, energie: + max. Energie, rastBeeren: + 🫐 pro Rastplatz
 const AUSRUESTUNG = [
   {id:'pilzhut', name:'Pilzhut', emoji:'🍄', platz:'kopf', boni:{Beine:.1}, text:'+10 % Laune bei Beine-Angriffen', geschenk:'pilz', geschenkText:'Der Grummelpilz schenkt dir seinen Pilzhut!'},
@@ -1895,28 +1980,63 @@ function geschenkGeben(wesenId){
 }
 function beerenDazu(n){ n = Math.round(n); if(n > 0){ AB.beeren += n; abSpeichern(); } return n; }
 
-/* Figur mit Ausrüstung als Ebenen (SVG-Platzhalter, Mittelpunkt 0/0, Radius 15). Später durch Bilder ersetzbar. */
-function teilSvg(id){
+/* Figur mit Ausrüstung als Ebenen (SVG-Platzhalter). Kopf: Kreis um 0/0 (Radius 15), darunter Körper bis zu den Schuhen (y ≈ 41).
+   teilSvg(id) zeichnet ein Teil; Oberteil, Hose und Schuhe ersetzen die schlichte Grundkleidung. Später durch Bilder ersetzbar. */
+let SVG_ID = 0;   // eindeutige IDs für Verläufe in mehrfach eingebetteten SVGs
+const HAUT = '#F5D7C0';
+const SHIRT_FARBEN = ['#8FB8E0', '#F39A9A', '#9CCB8E'];   // Basis-Shirt: drei Farben wählbar
+const rumpf = (fill, extra = '', stroke = 'none') => `<path d="M-11 28 L-11 17 Q-11 11 -5 11 L5 11 Q11 11 11 17 L11 28 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.4"/>${extra}`;
+const arme = (farbe, haut = HAUT) => `<path d="M-10 15 L-16 25 M10 15 L16 25" stroke="${farbe}" stroke-width="5.5" stroke-linecap="round"/><circle cx="-16.5" cy="26.5" r="2.7" fill="${haut}"/><circle cx="16.5" cy="26.5" r="2.7" fill="${haut}"/>`;
+const beine = (fill, extra = '') => `<rect x="-9" y="26" width="8" height="12" rx="3.5" fill="${fill}"/><rect x="1" y="26" width="8" height="12" rx="3.5" fill="${fill}"/>${extra}`;
+const schuhe = (fill, extra = '') => `<ellipse cx="-5" cy="38.5" rx="5.8" ry="3.2" fill="${fill}"/><ellipse cx="5" cy="38.5" rx="5.8" ry="3.2" fill="${fill}"/>${extra}`;
+const GRUND = {oberteil: () => arme('#FFFFFF') + rumpf('#FFFFFF', '', '#E3D5C8'), hose: () => beine('#D9CCC0'), schuhe: () => schuhe('#B9A89A')};
+function teilSvg(id, farbe){
   switch(id){
-    case 'moosumhang': return '<path d="M-13 -4 Q-21 14 -14 21 L14 21 Q21 14 13 -4 Z" fill="#6FA866"/><circle cx="-9" cy="16" r="2.5" fill="#4F8A48"/><circle cx="8" cy="18" r="2" fill="#4F8A48"/>';
-    case 'wanderrucksack': return '<rect x="7" y="-8" width="13" height="18" rx="5" fill="#C98552"/><rect x="9" y="-2" width="9" height="6" rx="2" fill="#E0A46F"/>';
-    case 'nebelschal': return '<path d="M-12 8 Q0 16 12 8" stroke="#A58BD6" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M6 12 L9 21" stroke="#A58BD6" stroke-width="4.5" stroke-linecap="round"/>';
-    case 'federschal': return '<path d="M-12 8 Q0 16 12 8" stroke="#7FB0DA" stroke-width="5.5" fill="none" stroke-linecap="round"/><ellipse cx="-5" cy="16" rx="2.4" ry="5" fill="#5E95C6" transform="rotate(20 -5 16)"/><ellipse cx="2" cy="17" rx="2.4" ry="5" fill="#9CC3E6" transform="rotate(-12 2 17)"/>';
+    // Abenteuer-Teile
+    case 'moosumhang': return '<path d="M-10 11 L-17 37 Q0 41 17 37 L10 11 Z" fill="#6FA866"/><circle cx="-11" cy="31" r="2.5" fill="#4F8A48"/><circle cx="10" cy="33" r="2" fill="#4F8A48"/>';
+    case 'wanderrucksack': return '<rect x="7" y="12" width="13" height="17" rx="5" fill="#C98552"/><rect x="9" y="18" width="9" height="6" rx="2" fill="#E0A46F"/>';
+    case 'nebelschal': return '<path d="M-12 9 Q0 17 12 9" stroke="#A58BD6" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M6 13 L9 22" stroke="#A58BD6" stroke-width="4.5" stroke-linecap="round"/>';
+    case 'federschal': return '<path d="M-12 9 Q0 17 12 9" stroke="#7FB0DA" stroke-width="5.5" fill="none" stroke-linecap="round"/><ellipse cx="-5" cy="17" rx="2.4" ry="5" fill="#5E95C6" transform="rotate(20 -5 17)"/><ellipse cx="2" cy="18" rx="2.4" ry="5" fill="#9CC3E6" transform="rotate(-12 2 18)"/>';
     case 'pilzhut': return '<path d="M-17 -9 Q-15 -30 0 -30 Q15 -30 17 -9 Q0 -4 -17 -9 Z" fill="#E8775A"/><circle cx="-7" cy="-19" r="3" fill="#FFF4E8"/><circle cx="5" cy="-24" r="2.4" fill="#FFF4E8"/><circle cx="9" cy="-14" r="2.2" fill="#FFF4E8"/>';
     case 'blaetterkrone': return '<ellipse cx="-9" cy="-17" rx="4" ry="8" fill="#6FB062" transform="rotate(-28 -9 -17)"/><ellipse cx="0" cy="-21" rx="4" ry="9" fill="#5A9E50"/><ellipse cx="9" cy="-17" rx="4" ry="8" fill="#6FB062" transform="rotate(28 9 -17)"/><path d="M-13 -11 Q0 -15 13 -11" stroke="#8C6A3E" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
     case 'igelmuetze': return '<path d="M-15 -8 Q-14 -27 0 -27 Q14 -27 15 -8 Z" fill="#F0C85A"/><path d="M-13 -16 l-4 -6 6 2 M-5 -24 l-2 -7 5 4 M5 -24 l2 -7 -5 4 M13 -16 l4 -6 -6 2" stroke="#C99A2A" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="-16" y="-10" width="32" height="5" rx="2.5" fill="#D9A93A"/>';
-    case 'pusteblumenstab': return '<path d="M15 10 L22 -16" stroke="#6FA866" stroke-width="2.6" stroke-linecap="round"/><circle cx="22.5" cy="-19" r="6.5" fill="#fff" stroke="#E6D9CD" stroke-width="1.4"/><circle cx="22.5" cy="-19" r="2" fill="#F4D77E"/>';
+    case 'pusteblumenstab': return '<path d="M17 27 L23 0" stroke="#6FA866" stroke-width="2.6" stroke-linecap="round"/><circle cx="23.5" cy="-4" r="6.5" fill="#fff" stroke="#E6D9CD" stroke-width="1.4"/><circle cx="23.5" cy="-4" r="2" fill="#F4D77E"/>';
     case 'sonnenbrille': return '<rect x="-12" y="-5" width="10" height="7" rx="3" fill="#3B3230"/><rect x="2" y="-5" width="10" height="7" rx="3" fill="#3B3230"/><path d="M-2 -2 L2 -2" stroke="#3B3230" stroke-width="2"/>';
+    // Outfits (Abzeichen)
+    case 'basisshirt': { const c = farbe || SHIRT_FARBEN[0]; return arme(c) + rumpf(c); }
+    case 'hoodie': return '<circle cx="0" cy="3" r="17" fill="#9F8BC9"/>' + arme('#B6A3D9') + rumpf('#B6A3D9', '<rect x="-6" y="20" width="12" height="6" rx="2.5" fill="#9F8BC9"/><path d="M-3 12 L-3 18 M3 12 L3 18" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>');
+    case 'regenbogenshirt': { const g = 'rb' + (++SVG_ID);
+      return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F39A9A"/><stop offset=".2" stop-color="#F39A9A"/><stop offset=".2" stop-color="#F6C27A"/><stop offset=".4" stop-color="#F6C27A"/><stop offset=".4" stop-color="#F4E08A"/><stop offset=".6" stop-color="#F4E08A"/><stop offset=".6" stop-color="#9CCB8E"/><stop offset=".8" stop-color="#9CCB8E"/><stop offset=".8" stop-color="#8FB8E0"/><stop offset="1" stop-color="#8FB8E0"/></linearGradient></defs>`
+        + arme('#F6C27A') + rumpf(`url(#${g})`); }
+    case 'muskelshirt': return arme(HAUT) + '<ellipse cx="-14.5" cy="19" rx="3.6" ry="2.8" fill="#EFC3A6"/><ellipse cx="14.5" cy="19" rx="3.6" ry="2.8" fill="#EFC3A6"/>' + rumpf('#F08A6A', '<path d="M-5 11 Q0 16 5 11" fill="#F5D7C0"/>');
+    case 'jogginghose': return beine('#A9A39D', '<path d="M-7.5 27 L-7.5 36 M7.5 27 L7.5 36" stroke="#fff" stroke-width="1.4"/>');
+    case 'leggings': return beine('#C792C9', '<circle cx="-5" cy="29" r="1.2" fill="#fff"/><circle cx="-6.5" cy="34" r="1.2" fill="#fff"/><circle cx="4" cy="31" r="1.2" fill="#fff"/><circle cx="6.5" cy="35.5" r="1.2" fill="#fff"/>');
+    case 'mondpyjama': return beine('#4A5A8C', '<path d="M-6 28.5 a2.2 2.2 0 1 0 2 3 a1.7 1.7 0 1 1 -2 -3 Z" fill="#F4D77E"/><circle cx="5.5" cy="33" r="1.1" fill="#F4D77E"/><circle cx="3" cy="29" r=".8" fill="#fff"/>');
+    case 'glitzersneaker': return schuhe('#F29BB8', '<circle cx="-6" cy="37.5" r="1" fill="#fff"/><circle cx="-3" cy="39" r=".8" fill="#F6E3A9"/><circle cx="6" cy="37.5" r="1" fill="#fff"/><circle cx="3.5" cy="39" r=".8" fill="#F6E3A9"/>');
+    case 'kuschelsocken': return schuhe('#F6E3A9', '<circle cx="-9" cy="37" r="1.8" fill="#F9EDC4"/><circle cx="-1.5" cy="37" r="1.8" fill="#F9EDC4"/><circle cx="1.5" cy="37" r="1.8" fill="#F9EDC4"/><circle cx="9" cy="37" r="1.8" fill="#F9EDC4"/>');
+    case 'stirnband': return '<rect x="-15.5" y="-11" width="31" height="5.5" rx="2.5" fill="#5FB0E0"/><path d="M-15 -8.2 L15 -8.2" stroke="#fff" stroke-width="1.2"/>';
+    case 'kroenchen': return '<path d="M-9 -13 L-9 -23 L-4.5 -18 L0 -26 L4.5 -18 L9 -23 L9 -13 Z" fill="#E6B84A" stroke="#C9962E" stroke-width="1.2" stroke-linejoin="round"/><circle cx="0" cy="-16" r="1.8" fill="#E86F8A"/>';
+    case 'sonnenhut': return '<ellipse cx="0" cy="-11" rx="23" ry="4.5" fill="#E9CF8B"/><path d="M-12 -11 Q-11 -27 0 -27 Q11 -27 12 -11 Z" fill="#F0DBA0"/><rect x="-12" y="-15" width="24" height="3.5" fill="#F39A9A"/>';
+    case 'wuerfelcap': return '<path d="M-15 -9 Q-14 -27 0 -27 Q14 -27 15 -9 Z" fill="#F39A9A"/><path d="M8 -10 Q20 -11 24 -7 L12 -7 Z" fill="#E07A7A"/><rect x="-5" y="-23" width="10" height="10" rx="2" fill="#fff"/><circle cx="-2" cy="-20" r="1" fill="#3B3230"/><circle cx="2" cy="-16" r="1" fill="#3B3230"/><circle cx="0" cy="-18" r="1" fill="#3B3230"/>';
+    case 'schlafmuetze': return '<path d="M-15 -9 Q-12 -26 4 -28 Q16 -27 22 -16 L14 -12 Q0 -6 -15 -9 Z" fill="#8FB8E0"/><circle cx="23" cy="-15" r="4" fill="#fff"/><rect x="-16" y="-12" width="30" height="5" rx="2.5" fill="#fff"/>';
+    case 'heldenumhang': return '<path d="M-10 11 L-19 38 Q0 43 19 38 L10 11 Z" fill="#E0605A"/><path d="M-10 11 L10 11" stroke="#C94A45" stroke-width="2"/>';
+    case 'turnbeutel': return '<path d="M-21 14 L-9 14 L-8 30 L-22 30 Z" fill="#F2C46B"/><path d="M-20 14 L-10 12 M-10 14 L-20 12" stroke="#C99A2A" stroke-width="1.2"/>';
+    case 'armband': return '<rect x="-19" y="22.5" width="6" height="3" rx="1.5" fill="#E86F8A" transform="rotate(-30 -16 24)"/>';
+    case 'schweissband': return '<rect x="-19.5" y="21.5" width="7" height="4.5" rx="2" fill="#5FB0E0" transform="rotate(-30 -16 24)"/><rect x="12.5" y="21.5" width="7" height="4.5" rx="2" fill="#5FB0E0" transform="rotate(30 16 24)"/>';
+    case 'brille': return '<circle cx="-6.5" cy="-1.5" r="4.5" fill="#fff" fill-opacity=".35" stroke="#6B5A52" stroke-width="1.6"/><circle cx="6.5" cy="-1.5" r="4.5" fill="#fff" fill-opacity=".35" stroke="#6B5A52" stroke-width="1.6"/><path d="M-2 -1.5 L2 -1.5" stroke="#6B5A52" stroke-width="1.6"/>';
+    case 'hantelkette': return '<path d="M-10 9 Q0 19 10 9" stroke="#D9B454" stroke-width="1.5" fill="none"/><rect x="-4" y="16" width="8" height="2" rx="1" fill="#6B5A52"/><rect x="-5.5" y="14.5" width="2.5" height="5" rx="1" fill="#6B5A52"/><rect x="3" y="14.5" width="2.5" height="5" rx="1" fill="#6B5A52"/>';
+    case 'bandana': return '<path d="M-12 9 L12 9 L0 22 Z" fill="#E0605A"/><circle cx="-4" cy="12" r="1.1" fill="#fff"/><circle cx="4" cy="12" r="1.1" fill="#fff"/><circle cx="0" cy="16" r="1.1" fill="#fff"/>';
   }
   return '';
 }
-// Inhalt der Figur (ohne Position): hinten Rücken-Teile, dann Figur, Hals, Kopf, Hand
+// Inhalt der Figur (ohne Position): hinten Rücken-Teile, dann Körper (Hose, Schuhe, Oberteil), Kopf, Hals, Kopfbedeckung, Hand
 function figurInhalt(angelegt = AB.ausruestung.angelegt){
-  const t = platz => angelegt[platz] ? teilSvg(angelegt[platz]) : '';
-  return `${t('ruecken')}<circle r="15" fill="#FFFCF8" stroke="#E07650" stroke-width="3"/><text y="5.5" text-anchor="middle" font-size="15">${profilInfo(PROFIL).emoji}</text>${t('hals')}${t('kopf')}${t('hand')}`;
+  const t = platz => angelegt[platz] ? teilSvg(angelegt[platz], angelegt[platz] === 'basisshirt' ? SHIRT_FARBEN[(AB.ausruestung.farben || {}).basisshirt || 0] : null) : '';
+  const grund = platz => angelegt[platz] ? t(platz) : GRUND[platz]();
+  return `${t('ruecken')}${grund('hose')}${grund('schuhe')}${grund('oberteil')}<circle r="15" fill="#FFFCF8" stroke="#E07650" stroke-width="3"/><text y="5.5" text-anchor="middle" font-size="15">${profilInfo(PROFIL).emoji}</text>${t('hals')}${t('kopf')}${t('hand')}`;
 }
-// Figur als eigenständiges SVG (Status, Ausrüstung, Kampf)
-const figurBild = (angelegt, cls = '') => `<svg class="figur-bild ${cls}" viewBox="-26 -34 52 58" aria-hidden="true"><g class="figur-bob">${figurInhalt(angelegt)}</g></svg>`;
+// Figur als eigenständiges SVG (Startseite, Status, Garderobe, Kampf)
+const figurBild = (angelegt, cls = '') => `<svg class="figur-bild ${cls}" viewBox="-28 -36 56 80" aria-hidden="true"><g class="figur-bob">${figurInhalt(angelegt)}</g></svg>`;
 // Grafiken für den Laden
 function ladenBild(art, id){
   if(art === 'teil'){ const angelegt = {}; angelegt[teilById(id).platz] = id; return figurBild(angelegt, 'laden-bild'); }
@@ -1934,7 +2054,7 @@ function renderLaden(arg){
   if(arg) LADEN_ARG = arg;
   const el = $('#s-laden'), rast = !!(LADEN_ARG && LADEN_ARG.rast && T && T.ab);
   const knopf = preis => AB.beeren >= preis ? `<button class="btn klein" data-kauf>${preis} 🫐 kaufen</button>` : `<button class="btn klein zweit" disabled style="opacity:.55">Noch ${preis - AB.beeren} 🫐</button>`;
-  const teile = AUSRUESTUNG.map(t => {
+  const teile = AUSRUESTUNG.filter(t => !t.outfit).map(t => {
     const hat = hatTeil(t.id);
     const rechts = hat ? `<span class="gekauft">✓ ${t.geschenk ? 'Geschenk' : 'Gekauft'}</span>`
       : t.geschenk ? `<span class="gesperrt-text">🔒 Geschenk ${esc(geschenkVon(t.geschenk))}</span>`
@@ -1962,23 +2082,37 @@ function renderLaden(arg){
   });
 }
 
-/* Ausrüstung-Screen: Figur groß, darunter pro Platz die besessenen Teile */
-function renderAusruestung(){
+/* Garderobe (früher Ausrüstung): alle Plätze, Abenteuer-Teile (Boni nur im Abenteuer) und Abzeichen-Outfits (nur schick).
+   arg.abenteuer: aus dem Abenteuer geöffnet → kräftigere Abenteuer-Farben */
+function renderAusruestung(arg){
   const el = $('#s-ausruestung'), an = AB.ausruestung.angelegt;
+  if(arg) el.classList.toggle('abenteuer', !!arg.abenteuer);
+  const farbe = (AB.ausruestung.farben || {}).basisshirt || 0;
   el.innerHTML = `
-    <div class="kopf"><button class="icon-btn" id="au-zur">${I.zurueck}</button><div style="flex:1"><h1>🎽 Ausrüstung</h1><div class="sub">Tippe ein Teil an, um es anzulegen</div></div></div>
+    <div class="kopf"><button class="icon-btn" id="au-zur">${I.zurueck}</button><div style="flex:1"><h1>👗 Garderobe</h1><div class="sub">Tippe ein Teil an, um es anzulegen</div></div></div>
     <div class="card au-figur">${figurBild(an, 'gross')}
-      <p class="muted" style="font-weight:700;margin:4px 0 0">${angelegteTeile().length ? angelegteTeile().map(t => `${t.emoji} ${esc(t.text)}`).join('<br>') : 'Noch nichts angelegt'}</p></div>
+      ${angelegteTeile().some(t => !t.outfit) ? `<p class="muted" style="font-weight:700;margin:4px 0 0">${angelegteTeile().filter(t => !t.outfit && (t.boni || t.alle || t.energie || t.rastBeeren)).map(t => `${t.emoji} ${esc(t.text)}`).join('<br>')}</p>
+        <p class="info-text" style="margin:4px 0 0;font-size:.8rem">Boni wirken nur im Abenteuer.</p>` : ''}
+      <button class="btn zweit klein" id="au-abzeichen" style="margin:12px auto 0">🏅 Abzeichen-Wand</button></div>
     ${PLAETZE.map(p => {
-      const teile = AUSRUESTUNG.filter(t => t.platz === p.id && hatTeil(t.id));
-      return `<div class="card"><h3>${p.name}</h3>${teile.length ? `<div class="angebote">${teile.map(t => `<button class="angebot wahl ${an[p.id] === t.id ? 'an' : ''}" data-teil="${t.id}">${ladenBild('teil', t.id)}
-          <div class="mitte"><b>${esc(t.name)}</b><span>${esc(t.text)}</span></div><div class="rechts"><span class="${an[p.id] === t.id ? 'gekauft' : 'muted'}">${an[p.id] === t.id ? '✓ Angelegt' : 'Anlegen'}</span></div></button>`).join('')}</div>`
-        : '<p class="info-text" style="margin:0">Noch nichts für diesen Platz. Schau im Laden vorbei oder heitere Wesen auf.</p>'}</div>`;
+      const teile = AUSRUESTUNG.filter(t => t.platz === p.id && (hatTeil(t.id) || t.outfit));
+      return `<div class="card"><h3>${p.name}</h3>${teile.length ? `<div class="angebote">${teile.map(t => {
+          const hat = hatTeil(t.id), aktiv = an[p.id] === t.id;
+          if(!hat) return `<div class="angebot zu">${ladenBild('teil', t.id)}<div class="mitte"><b>${esc(t.name)}</b><span>🔒 ${esc(t.freiText)}</span></div></div>`;
+          return `<button class="angebot wahl ${aktiv ? 'an' : ''}" data-teil="${t.id}">${ladenBild('teil', t.id)}
+            <div class="mitte"><b>${esc(t.name)}</b><span>${esc(t.outfit ? t.text : t.text + ' (im Abenteuer)')}</span>
+            ${t.id === 'basisshirt' ? `<span class="farbwahl">${SHIRT_FARBEN.map((c, i) => `<i data-farbe="${i}" style="background:${c}" class="${i === farbe ? 'an' : ''}"></i>`).join('')}</span>` : ''}</div>
+            <div class="rechts"><span class="${aktiv ? 'gekauft' : 'muted'}">${aktiv ? '✓ Angelegt' : 'Anlegen'}</span></div></button>`;
+        }).join('')}</div>`
+        : '<p class="info-text" style="margin:0">Noch nichts für diesen Platz.</p>'}</div>`;
     }).join('')}`;
   el.querySelector('#au-zur').onclick = zurueck;
-  el.querySelectorAll('[data-teil]').forEach(b => b.onclick = () => {
-    const t = teilById(b.dataset.teil);
-    an[t.platz] = an[t.platz] === t.id ? null : t.id;   // erneut tippen = ablegen
+  el.querySelector('#au-abzeichen').onclick = () => navigiere('abzeichen');
+  el.querySelectorAll('[data-teil]').forEach(b => b.onclick = e => {
+    const t = teilById(b.dataset.teil), f = e.target.closest('[data-farbe]');
+    if(f){   // Shirt-Farbe wählen (und anlegen)
+      AB.ausruestung.farben = Object.assign({}, AB.ausruestung.farben, {basisshirt:+f.dataset.farbe}); an[t.platz] = t.id;
+    } else an[t.platz] = an[t.platz] === t.id ? null : t.id;   // erneut tippen = ablegen
     AB.energie = Math.min(AB.energie, maxEnergie()); abSpeichern(); renderAusruestung();
   });
 }
@@ -2012,7 +2146,228 @@ function itemWaehlen(nachher){
     });
 }
 
+/* ---------- Abzeichen (v1.11) ----------
+   Pro Profil, für alle Trainings (inkl. Abenteuer). Reihen mit offenen Stufen; die Optik wird mit jeder Stufe prunkvoller:
+   0 Umriss · 1 schlicht blass · 2 schlicht farbig · 3 Rahmen · 4 Band · 5 Lorbeer · 6 Krone mit Edelsteinen, danach je Stufe ein ★ (ab ★★★ Glitzern).
+   Speicher: flivfit.abzeichen.<Profil> = {<reihe-id>:{stufe, datum}, _start:true}. Abzeichen geben keine Glühbeeren oder EP. */
+const AZ_GERAET_FARBEN = {Hantel:'#9DB4C8', Kettlebell:'#C9A27E', Theraband:'#E8A0B4', Ringe:'#A8C6A0', Klimmzugstange:'#B3A6D6', 'Liegestützgriffe':'#E0B27A'};
+const AZ_STUFEN = [5, 15, 30, 60, 100];
+const AZ_REIHEN = [
+  {id:'dranbleiber', name:'Dranbleiber', symbol:'🔥', farbe:'#F39A7C', grenzen:[1, 5, 10, 25, 50, 100, 250], plus:250, einheit:'Trainings', alleOptiken:true, gruppe:'allgemein'},
+  {id:'serie', name:'Serie', symbol:'📅', farbe:'#8FB8E0', grenzen:[2, 4, 8, 16, 26], plus:13, einheit:'Wochen in Folge', gruppe:'allgemein'},
+  {id:'ausdauer', name:'Ausdauer', symbol:'⏱️', farbe:'#9CCB8E', grenzen:[1, 5, 12, 24, 50], plus:50, einheit:'Stunden', gruppe:'allgemein'},
+  {id:'sammler', name:'Wiederholungs-Sammler', symbol:'🔢', farbe:'#C6A8E8', grenzen:[500, 1000, 2500, 5000, 10000], plus:10000, einheit:'Wiederholungen', gruppe:'allgemein'},
+  {id:'entdecker', name:'Entdecker', symbol:'🧭', farbe:'#F2C46B', grenzen:[10, 20, 30, 45, 60], plus:15, einheit:'verschiedene Übungen', gruppe:'allgemein'},
+  {id:'frueh', name:'Frühaufsteher', symbol:'☀️', farbe:'#F6D271', grenzen:AZ_STUFEN, plus:50, einheit:'Trainings vor 8 Uhr', gruppe:'allgemein'},
+  {id:'nacht', name:'Nachteule', symbol:'🌙', farbe:'#8E9BD0', grenzen:AZ_STUFEN, plus:50, einheit:'Trainings nach 21 Uhr', gruppe:'allgemein'},
+  {id:'wochenende', name:'Wochenend-Held', symbol:'🏖️', farbe:'#7FCBC4', grenzen:AZ_STUFEN, plus:50, einheit:'Trainings am Wochenende', gruppe:'allgemein'},
+  ...HAUPT.map(k => ({id:'kat-' + k.id, name:`${k.id}-Meister`, symbol:k.emoji, farbe:k.farbe, grenzen:[10, 25, 50, 100, 200], plus:200, einheit:`Trainings mit ${k.id}`, gruppe:'kategorie', kat:k.id})),
+  ...GERAETE.map(g => ({id:'geraet-' + g.id, name:`${g.id}-Fan`, symbol:g.emoji, farbe:AZ_GERAET_FARBEN[g.id] || '#C9B8AA', grenzen:[10, 25, 50, 100, 200], plus:200, einheit:`Trainings mit ${g.id}`, gruppe:'geraet', geraet:g.id})),
+  {id:'allrounder', name:'Allrounder', symbol:'🎯', farbe:'#F2A46B', einzel:true, text:'Jede Hauptkategorie mindestens einmal trainiert', gruppe:'einzel'},
+  {id:'gluecks', name:'Glückspilz', symbol:'🍀', farbe:'#9CCB8E', einzel:true, text:'Ein Zufallstraining gemacht', gruppe:'einzel'},
+  {id:'planer', name:'Planer', symbol:'📋', farbe:'#8FB8E0', einzel:true, text:'Einen Plan (Timer) trainiert', gruppe:'einzel'},
+  {id:'freigeist', name:'Freigeist', symbol:'✍️', farbe:'#E8A0B4', einzel:true, text:'Ein freies Training gemacht', gruppe:'einzel'},
+];
+const azReihe = id => AZ_REIHEN.find(r => r.id === id);
+const istKategorie = k => KATEGORIEN.some(x => x.id === k);
+// Was ein Training war (auch für ältere Einträge ohne die neuen Felder)
+const trainingsStart = v => v.art === 'abenteuer' ? new Date(v.datum) : new Date(new Date(v.datum).getTime() - (v.dauer || 0) * 1000);
+const trainingUebungen = v => Array.isArray(v.uebungIds) ? v.uebungIds : [];
+function trainingKats(v){
+  const k = new Set([...(v.kategorien || []), ...(Array.isArray(v.kats) ? v.kats : []).filter(istKategorie)]);
+  trainingUebungen(v).forEach(id => { const ex = exById(id); if(ex) ex.kategorien.forEach(x => k.add(x)); });
+  return k;
+}
+function trainingGeraete(v){
+  const g = new Set(Array.isArray(v.geraete) ? v.geraete.filter(x => x !== 'ohne') : []);
+  trainingUebungen(v).forEach(id => { const ex = exById(id); if(ex) ex.geraete.forEach(x => g.add(x)); });
+  return g;
+}
+// Für neue Verlauf-Einträge: welche Übungen, Kategorien und Geräte vorkamen
+function trainingsDaten(ids){
+  ids = [...new Set(ids)].filter(Boolean);
+  const exs = ids.map(exById).filter(Boolean);
+  return {uebungIds:ids, kategorien:[...new Set(exs.flatMap(x => x.kategorien))], geraete:[...new Set(exs.flatMap(x => x.geraete))]};
+}
+function azStatistik(){
+  const st = {anzahl:VERLAUF.length, sek:0, frueh:0, nacht:0, wochenende:0, kat:{}, geraet:{}, uebungen:new Set(Object.keys(LEISTUNG)), arten:new Set(), wochen:new Set(), wdh:0};
+  for(const v of VERLAUF){
+    st.sek += v.dauer || 0; st.arten.add(v.art);
+    const s = trainingsStart(v), h = s.getHours(), tag = s.getDay();
+    if(h < 8) st.frueh++;
+    if(h >= 21) st.nacht++;
+    if(tag === 0 || tag === 6) st.wochenende++;
+    trainingKats(v).forEach(k => st.kat[k] = (st.kat[k] || 0) + 1);
+    trainingGeraete(v).forEach(g => st.geraet[g] = (st.geraet[g] || 0) + 1);
+    trainingUebungen(v).forEach(id => st.uebungen.add(id));
+    st.wochen.add(wochenStart(s).getTime());
+  }
+  Object.values(LEISTUNG).forEach(l => l.forEach(x => { if(x.m === 'wdh') st.wdh += x.w || 0; }));
+  // längste Serie von Wochen in Folge mit mindestens einem Training
+  const w = [...st.wochen].sort((a, b) => a - b); let best = w.length ? 1 : 0, lauf = 1;
+  for(let i = 1; i < w.length; i++){ const tage = (w[i] - w[i-1]) / 864e5; lauf = tage > 6.5 && tage < 7.5 ? lauf + 1 : 1; best = Math.max(best, lauf); }
+  st.serie = best;
+  return st;
+}
+function azWert(r, st){
+  switch(r.id){
+    case 'dranbleiber': return st.anzahl;
+    case 'serie': return st.serie;
+    case 'ausdauer': return st.sek / 3600;
+    case 'sammler': return st.wdh;
+    case 'entdecker': return st.uebungen.size;
+    case 'frueh': return st.frueh;
+    case 'nacht': return st.nacht;
+    case 'wochenende': return st.wochenende;
+    case 'allrounder': return HAUPT.every(k => st.kat[k.id]) ? 1 : 0;
+    case 'gluecks': return st.arten.has('zufall') ? 1 : 0;
+    case 'planer': return st.arten.has('plan') ? 1 : 0;
+    case 'freigeist': return st.arten.has('frei') ? 1 : 0;
+  }
+  if(r.kat) return st.kat[r.kat] || 0;
+  if(r.geraet) return st.geraet[r.geraet] || 0;
+  return 0;
+}
+function azStufe(r, wert){
+  if(r.einzel) return wert >= 1 ? 1 : 0;
+  const n = r.grenzen.filter(g => wert >= g).length;
+  return n < r.grenzen.length ? n : n + Math.floor((wert - r.grenzen[r.grenzen.length - 1]) / r.plus);
+}
+const azGrenze = (r, stufe) => stufe < r.grenzen.length ? r.grenzen[stufe] : r.grenzen[r.grenzen.length - 1] + (stufe - r.grenzen.length + 1) * r.plus;   // Grenze für Stufe stufe+1
+// Optik 0–6 und Sterne einer Stufe (Reihen mit weniger Stufen beginnen bei „schlicht farbig“)
+function azOptik(r, stufe){
+  const roh = r.einzel ? 2 : r.alleOptiken ? stufe - 1 : stufe + 1;
+  return {optik:Math.max(0, Math.min(6, roh)), sterne:Math.max(0, roh - 6)};
+}
+const azZahl = (r, w) => r.id === 'ausdauer' ? (Math.floor(w * 10) / 10).toLocaleString('de-DE') : Math.floor(w).toLocaleString('de-DE');
+// Sechseckiges Abzeichen als SVG (später durch Bilder ersetzbar)
+function abzeichenSvg(r, optik, sterne = 0){
+  const id = 'az' + (++SVG_ID), cx = 50, cy = 62, rad = 32;
+  const hex = rr => Array.from({length:6}, (_, i) => { const a = Math.PI / 180 * (60 * i - 90); return `${(cx + rr * Math.cos(a)).toFixed(1)},${(cy + rr * Math.sin(a)).toFixed(1)}`; }).join(' ');
+  const edel = optik >= 6 ? '#E9A99A' : optik >= 5 ? '#E2BE5A' : optik >= 4 ? '#C99A6B' : '#CFC4BA';   // Silber → Bronze → Gold → Rosé
+  let s = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`;
+  if(optik >= 4) s += `<path d="M38 84 L29 116 L37 110 L42 118 L47 88 Z" fill="${optik >= 6 ? '#D97A8C' : '#E07A6A'}"/><path d="M62 84 L71 116 L63 110 L58 118 L53 88 Z" fill="${optik >= 6 ? '#D97A8C' : '#E07A6A'}"/>`;
+  if(optik >= 5){
+    const blatt = optik >= 6 ? '#D9B454' : '#8DBA6E';
+    for(let i = 0; i < 6; i++){   // Blätter im Bogen links, gespiegelt rechts
+      const grad = 125 + i * 22, th = grad * Math.PI / 180, x = cx + 42 * Math.cos(th), y = cy + 42 * Math.sin(th), xr = 2 * cx - x;
+      s += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="3.4" ry="7.5" fill="${blatt}" transform="rotate(${grad + 90} ${x.toFixed(1)} ${y.toFixed(1)})"/>`
+         + `<ellipse cx="${xr.toFixed(1)}" cy="${y.toFixed(1)}" rx="3.4" ry="7.5" fill="${blatt}" transform="rotate(${-(grad + 90)} ${xr.toFixed(1)} ${y.toFixed(1)})"/>`;
+    }
+  }
+  if(optik === 0) s += `<polygon points="${hex(rad)}" fill="none" stroke="#CDBFB3" stroke-width="2.5" stroke-dasharray="5 4" stroke-linejoin="round"/>`;
+  else {
+    if(optik >= 3) s += `<polygon points="${hex(rad + 5)}" fill="${edel}" stroke-linejoin="round"/>`;
+    s += `<polygon points="${hex(rad)}" fill="${r.farbe}" fill-opacity="${optik === 1 ? .38 : 1}" stroke-linejoin="round"/>`;
+    if(optik >= 2) s += `<polygon points="${hex(rad)}" fill="url(#${id})"/>`;
+    if(optik >= 3) s += `<polygon points="${hex(rad - 4)}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.5"/>`;
+  }
+  s += `<text x="${cx}" y="${cy + 9}" text-anchor="middle" font-size="25" opacity="${optik <= 1 ? .5 : 1}">${r.symbol}</text>`;
+  if(optik >= 6) s += `<path d="M33 30 L33 15 L41.5 22 L50 9 L58.5 22 L67 15 L67 30 Z" fill="#E6B84A" stroke="#C9962E" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="41" cy="26" r="2.6" fill="#E8606F"/><circle cx="50" cy="24.5" r="2.8" fill="#5E95C6"/><circle cx="59" cy="26" r="2.6" fill="#6FB062"/>
+    <circle cx="33" cy="14" r="2" fill="#E6B84A"/><circle cx="50" cy="8" r="2.2" fill="#E6B84A"/><circle cx="67" cy="14" r="2" fill="#E6B84A"/>`;
+  if(sterne) s += `<text x="${cx}" y="${optik >= 6 ? 2 : 24}" text-anchor="middle" font-size="11" fill="#D9A93A" font-weight="800">${sterne > 5 ? `★ × ${sterne}` : '★'.repeat(sterne)}</text>`;
+  if(sterne >= 3) s += `<g class="az-glitzer" fill="#fff"><path d="M28 48 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z"/><path d="M72 70 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6 Z"/><path d="M60 40 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2 Z"/></g>`;
+  return `<svg class="abzeichen ${sterne >= 3 ? 'glanz' : ''}" viewBox="0 -14 100 134" aria-hidden="true">${s}</svg>`;
+}
+
+/* Outfits über Abzeichen (Platz, Freischalten durch Reihe + Wert bzw. Einzel-Abzeichen); kein Bonus */
+const OUTFITS = [
+  ['basisshirt', 'Basis-Shirt', '👕', 'oberteil', 'dranbleiber', 1],
+  ['stirnband', 'Sportstirnband', '🎽', 'kopf', 'dranbleiber', 10],
+  ['hoodie', 'Hoodie', '🧥', 'oberteil', 'dranbleiber', 25],
+  ['glitzersneaker', 'Glitzer-Sneaker', '👟', 'schuhe', 'dranbleiber', 50],
+  ['kroenchen', 'Goldenes Krönchen', '👑', 'kopf', 'dranbleiber', 100],
+  ['kuschelsocken', 'Kuschelsocken', '🧦', 'schuhe', 'serie', 2],
+  ['jogginghose', 'Jogginghose', '👖', 'hose', 'serie', 4],
+  ['heldenumhang', 'Superhelden-Umhang', '🦸', 'ruecken', 'serie', 8],
+  ['armband', 'Armband', '📿', 'hand', 'ausdauer', 1],
+  ['leggings', 'Leggings mit Muster', '🩱', 'hose', 'ausdauer', 5],
+  ['schweissband', 'Schweißband-Set', '💪', 'hand', 'ausdauer', 12],
+  ['sonnenhut', 'Sonnenhut', '👒', 'kopf', 'ausdauer', 24],
+  ['regenbogenshirt', 'Regenbogen-Shirt', '🌈', 'oberteil', 'allrounder', 1],
+  ['turnbeutel', 'Turnbeutel', '🎒', 'ruecken', 'entdecker', 10],
+  ['muskelshirt', 'Muskel-Shirt', '💪', 'oberteil', 'sammler', 500],
+  ['hantelkette', 'Hantel-Kette', '🏋️', 'hals', 'sammler', 1000],
+  ['wuerfelcap', 'Würfel-Cap', '🎲', 'kopf', 'gluecks', 1],
+  ['brille', 'Brille', '👓', 'hand', 'planer', 1],
+  ['bandana', 'Bandana', '🧣', 'hals', 'freigeist', 1],
+  ['schlafmuetze', 'Schlafmütze', '😴', 'kopf', 'frueh', 5],
+  ['mondpyjama', 'Mond-Pyjama-Hose', '🌙', 'hose', 'nacht', 5],
+].map(([id, name, emoji, platz, reihe, wert]) => {
+  const r = azReihe(reihe), stufe = r.einzel ? 1 : r.grenzen.indexOf(wert) + 1;
+  return {id, name, emoji, platz, outfit:true, frei:{reihe, stufe}, text:'Nur zum Schick-Sein', freiText:`Freischalten: ${r.name}${r.einzel ? '' : ` Stufe ${stufe}`}`};
+});
+
+let AZ = {}, AZ_HINWEIS = 0;
+const azSpeichern = () => speichern('abzeichen.'+PROFIL, AZ);
+// Prüft alle Reihen, speichert neue Stufen und schaltet Outfits frei. Gibt {neu:[{r, stufe}], outfits:[teil]} zurück.
+function abzeichenPruefen(){
+  const st = azStatistik(), neu = [], outfits = [], jetzt = Date.now();
+  for(const r of AZ_REIHEN){
+    const stufe = azStufe(r, azWert(r, st)), alt = (AZ[r.id] || {}).stufe || 0;
+    if(stufe > alt){ AZ[r.id] = {stufe, datum:jetzt}; neu.push({r, stufe}); }
+  }
+  for(const t of OUTFITS){
+    if(hatTeil(t.id) || ((AZ[t.frei.reihe] || {}).stufe || 0) < t.frei.stufe) continue;
+    AB.ausruestung.besitz.push(t.id);
+    if(!AB.ausruestung.angelegt[t.platz]) AB.ausruestung.angelegt[t.platz] = t.id;   // freier Platz → gleich anlegen
+    outfits.push(t);
+  }
+  AZ._start = true;
+  azSpeichern(); if(outfits.length) abSpeichern();
+  return {neu, outfits};
+}
+// Laden; beim ersten Start von v1.11 aus dem Verlauf berechnen, ohne Einzel-Animationen (nur ein Hinweis)
+function azLaden(){
+  AZ = laden('abzeichen.'+PROFIL, null) || {};
+  AZ_HINWEIS = 0;
+  if(!AZ._start){ abzeichenPruefen(); AZ_HINWEIS = AZ_REIHEN.filter(r => (AZ[r.id] || {}).stufe).length; }
+}
+// Nach einem Training: neue Stufen und Outfits feiern (wartet, bis kein anderes Overlay offen ist)
+function abzeichenFeiern(verzoegerung = 1200){
+  const {neu, outfits} = abzeichenPruefen();
+  if(!neu.length && !outfits.length) return;
+  wennModalFrei(() => modal(`<div class="az-neu"><div class="lu-stern">🏅</div><h2>${neu.length === 1 ? 'Neues Abzeichen!' : 'Neue Abzeichen!'}</h2>
+      <div class="az-neu-liste">${neu.map(({r, stufe}) => { const o = azOptik(r, stufe); return `<div class="az-neu-zeile">${abzeichenSvg(r, o.optik, o.sterne)}<b>${esc(r.name)}${r.einzel ? '' : ` – Stufe ${stufe}`}!</b></div>`; }).join('')}</div>
+      ${outfits.map(t => `<p class="az-outfit">${ladenBild('teil', t.id)}<span>Neu in deiner Garderobe: <b>${esc(t.name)}</b></span></p>`).join('')}</div>
+    <div class="reihe"><button class="btn" data-a="ok">Super!</button><button class="btn zweit" data-a="wand">🏅 Zur Abzeichen-Wand</button></div>`,
+    (e, zu, m) => { const b = e.target.closest('[data-a]'); if(!b && e.target !== m) return; zu(); if(b && b.dataset.a === 'wand') navigiere('abzeichen'); }), verzoegerung);
+}
+function wennModalFrei(fn, warten = 0, versuche = 40){
+  setTimeout(() => { if($('#modal').classList.contains('offen') && versuche > 0) return wennModalFrei(fn, 500, versuche - 1); fn(); }, warten);
+}
+
+/* Abzeichen-Wand */
+function renderAbzeichen(){
+  const el = $('#s-abzeichen'), st = azStatistik();
+  const zelle = r => {
+    const stufe = (AZ[r.id] || {}).stufe || 0, wert = azWert(r, st);
+    const o = azOptik(r, Math.max(1, stufe));
+    const info = r.einzel ? (stufe ? 'Erreicht' : 'Noch offen') : `${stufe ? `Stufe ${stufe} · ` : ''}${azZahl(r, wert)} / ${azZahl(r, azGrenze(r, stufe))}`;
+    return `<button class="az ${stufe ? '' : 'offen'}" data-az="${r.id}">${abzeichenSvg(r, o.optik, stufe ? o.sterne : 0)}<b>${esc(r.name)}</b><span>${info}</span></button>`;
+  };
+  const gruppe = (titel, g) => `<h3 class="az-titel">${titel}</h3><div class="az-grid">${AZ_REIHEN.filter(r => r.gruppe === g).map(zelle).join('')}</div>`;
+  const n = AZ_REIHEN.filter(r => (AZ[r.id] || {}).stufe).length;
+  el.innerHTML = `
+    <div class="kopf"><button class="icon-btn" id="az-zur">${I.zurueck}</button><div style="flex:1"><h1>🏅 Abzeichen</h1><div class="sub">${n} von ${AZ_REIHEN.length} gesammelt · ${esc(PROFIL)} ${profilInfo(PROFIL).emoji}</div></div></div>
+    ${gruppe('Allgemein', 'allgemein')}${gruppe('Kategorie-Meister', 'kategorie')}${gruppe('Geräte-Fans', 'geraet')}${gruppe('Besondere', 'einzel')}`;
+  el.querySelector('#az-zur').onclick = zurueck;
+  el.querySelectorAll('[data-az]').forEach(b => b.onclick = () => {
+    const r = azReihe(b.dataset.az), a = AZ[r.id] || {}, stufe = a.stufe || 0, wert = azWert(r, st), o = azOptik(r, Math.max(1, stufe));
+    const outfits = OUTFITS.filter(t => t.frei.reihe === r.id);
+    modal(`<div class="az-detail">${abzeichenSvg(r, o.optik, stufe ? o.sterne : 0)}<h2>${esc(r.name)}</h2>
+      <p>${r.einzel ? esc(r.text) : `${stufe ? `Stufe ${stufe}` : 'Noch nicht erreicht'} · ${azZahl(r, wert)} ${esc(r.einheit)}<br>Nächste Stufe bei ${azZahl(r, azGrenze(r, stufe))}`}
+      ${stufe ? `<br>Erreicht am ${new Date(a.datum).toLocaleDateString('de-DE')}` : ''}</p>
+      ${outfits.length ? `<p class="muted">${outfits.map(t => `${t.emoji} ${esc(t.name)}${r.einzel ? '' : ` ab Stufe ${t.frei.stufe}`}${hatTeil(t.id) ? ' ✓' : ''}`).join('<br>')}</p>` : ''}</div>
+      <div class="reihe"><button class="btn" data-a="ok">Schließen</button></div>`,
+      (e, zu, m) => { if(e.target.closest('[data-a]') || e.target === m) zu(); });
+  });
+}
+AUSRUESTUNG.push(...OUTFITS);   // Outfits gehören zur Garderobe (kein Bonus, nicht im Laden)
+
 abLaden();   // erst hier: braucht WESEN, KARTE, AUSRUESTUNG
+// azLaden() erst nach bauePool() (Start) – die Übernahme braucht den Übungspool
 
 /* Sitzung & Kampf */
 const AB_PLATZHALTER = {
@@ -2057,7 +2412,7 @@ function angriffPhasen(ex){
 const pausePhase = ex => ({typ:'pause', ex, e:eintrag(ex), dauer:S.pause, block:'Abenteuer', nr:T.ab.angriffNr + 1});
 const wanderPhase = ex => ({typ:'wandern', ex, dauer:AB_WANDERN_S, block:'Abenteuer', von:AB.position, nach:AB.position + 1});
 
-function neueSitzung(){ SITZUNG = {id:neueId('a'), start:Date.now(), sek:0, angriffe:0, puste:0, wesen:[], kats:[], ep:0, epMin:0, beeren:0, beerenMin:0}; }
+function neueSitzung(){ SITZUNG = {id:neueId('a'), start:Date.now(), sek:0, angriffe:0, puste:0, wesen:[], kats:[], ep:0, epMin:0, beeren:0, beerenMin:0, uebungIds:[]}; }
 // Startet eine Abenteuer-Sitzung: {wesen} = Freund erneut besuchen (ohne Wanderung), {fortsetzen} = gleiche Sitzung (nach einem Sieg)
 function abenteuerStarten({wesen, fortsetzen} = {}){
   abSlotsPruefen(); energieAuffrischen();
@@ -2107,7 +2462,7 @@ function abenteuerPhaseEnde(p, uebersprungen){
   const ab = T.ab;
   if(p.angriff){
     if(!uebersprungen && launeZaehlen(p, p.dauer)){ abenteuerSieg(); return false; }   // Rest der Dauer gutschreiben
-    if(p.segEnde && !p.gezaehltAlsAngriff){ p.gezaehltAlsAngriff = true; SITZUNG.angriffe++; }
+    if(p.segEnde && !p.gezaehltAlsAngriff){ p.gezaehltAlsAngriff = true; SITZUNG.angriffe++; SITZUNG.uebungIds.push(p.ex.id); }
   }
   if(p.typ === 'abwehr') energieSetzen(AB.energie - (uebersprungen ? 25 : 10));
   if(p.typ === 'puste') energieSetzen(maxEnergie() / 2);
@@ -2153,6 +2508,7 @@ function sitzungBuchen(abgebrochen){
   const namen = s.wesen.map(id => wesenById(id).kurz);
   const e = {id:s.id, datum:new Date(s.start).toISOString(), art:'abenteuer', titel:`🌳 Abenteuer: ${namen.length ? namen.join(', ') : GEBIET.name}`,
              dauer:s.sek, geplant:null, kats:s.kats, uebungen:s.angriffe, vollstaendig:!abgebrochen, wesen:s.wesen, ep:s.ep, beeren:s.beeren, puste:s.puste,
+             ...trainingsDaten(s.uebungIds || []),
              details:`+${s.ep} EP · +${s.beeren} 🫐${s.wesen.length ? ` · ${s.wesen.length} ${s.wesen.length === 1 ? 'Wesen' : 'Wesen'} aufgeheitert` : ''}`};
   const i = VERLAUF.findIndex(v => v.id === s.id);
   if(i >= 0) VERLAUF[i] = e; else VERLAUF.unshift(e);
@@ -2161,7 +2517,7 @@ function sitzungBuchen(abgebrochen){
 function abenteuerSieg(){
   const ab = T.ab, w = ab.wesen, neu = !AB.freunde[w.id];
   const p = T.ph[T.i];
-  if(p.angriff && !p.gezaehltAlsAngriff){ p.gezaehltAlsAngriff = true; SITZUNG.angriffe++; }   // der letzte Angriff zählt mit
+  if(p.angriff && !p.gezaehltAlsAngriff){ p.gezaehltAlsAngriff = true; SITZUNG.angriffe++; SITZUNG.uebungIds.push(p.ex.id); }   // der letzte Angriff zählt mit
   AB.freunde[w.id] = {erstesMal: neu ? Date.now() : AB.freunde[w.id].erstesMal, anzahl: (neu ? 0 : AB.freunde[w.id].anzahl) + 1};
   let ep = neu ? w.ziel : Math.round(w.ziel / 2);
   const bonus = neu && w.id === 'moosriese' ? AB_EP_GEBIET : 0;
@@ -2401,6 +2757,7 @@ function renderAbenteuerFertig(e){
       ${levelZeile()}
       <button class="btn" id="f-ok">Fertig</button>`;
     zaehleHoch($('#ep-zahl'), e.ep); zaehleHoch($('#beeren-zahl'), e.beeren || 0);
+    abzeichenFeiern(2000);   // Sitzungsende: neue Abzeichen (nach einem evtl. Level-up-Overlay)
     el.querySelector('#f-ok').onclick = () => { history.replaceState({s:'home'}, ''); zeige('home'); };
   }
   if(AB_LEVELUPS.length) setTimeout(levelUpZeigen, 1400);
@@ -2435,8 +2792,9 @@ function renderFrei(){
     const heute = FREI.eintraege.filter(e => e.id === ex.id);
     const soll = FREI.plan && FREI.plan.saetze[ex.id], fertig = soll && heute.length >= soll;
     // Mit Frei-Plan: feste Satz-Plätze (Satz 1 … n), eingetragene Werte darin, offene als „Satz x“
-    const saetze = soll ? Array.from({length:Math.max(soll, heute.length)}, (_, k) => heute[k] ? `<i>${heute[k].m === 'zeit' ? heute[k].w + ' s' : heute[k].w}</i>` : `<i class="offen">Satz ${k + 1}</i>`).join('')
-                        : heute.map(e => `<i>${e.m === 'zeit' ? e.w + ' s' : e.w}</i>`).join('');
+    const bubble = e => `<i class="aenderbar" data-eintrag="${FREI.eintraege.indexOf(e)}">${e.m === 'zeit' ? e.w + ' s' : e.w}</i>`;   // antippen = ändern/löschen
+    const saetze = soll ? Array.from({length:Math.max(soll, heute.length)}, (_, k) => heute[k] ? bubble(heute[k]) : `<i class="offen">Satz ${k + 1}</i>`).join('')
+                        : heute.map(bubble).join('');
     return `<button class="frei-karte ${fertig ? 'erledigt' : ''}" data-ex="${esc(ex.id)}">${thumb(ex)}
       <div class="info"><b>${fertig ? '✓ ' : ''}${esc(ex.name)}</b>
         <div class="meta">${soll ? `${soll} ${soll === 1 ? 'Satz' : 'Sätze'} · ` : ''}Ziel ${ex.einseitig ? '2 × ' : ''}${wertText(w)}${li ? ` · Letztes Mal ${lText(li.letzte.m, li.letzte.w)} · Best ${lText(li.letzte.m, li.best)}` : ''}</div>
@@ -2463,7 +2821,10 @@ function renderFrei(){
   el.querySelector('#f-ton').onclick = () => { S.toene = !S.toene; sSpeichern(); audioInit(); renderFrei(); };
   el.querySelector('#f-add').onclick = () => navigiere('auswahl', true, {zweck:'frei-add', vorauswahl:[...FREI.ids]});
   el.querySelector('#f-pause').onclick = freiPauseStart;
-  el.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => freiEintragen(b.dataset.ex));
+  el.querySelectorAll('[data-ex]').forEach(b => b.onclick = e => {
+    const bub = e.target.closest('[data-eintrag]');
+    if(bub) freiEintragAendern(+bub.dataset.eintrag); else freiEintragen(b.dataset.ex);
+  });
 }
 // Freies Training mit einem Frei-Plan starten: Übungen in Plan-Reihenfolge, pro Übung die geplanten Sätze
 function freiPlanStarten(planId){
@@ -2474,6 +2835,29 @@ function freiPlanStarten(planId){
   audioInit();
   FREI = {start:Date.now(), ids:items.map(it => it.id), eintraege:[], plan:{id:p.id, name:p.name, saetze:Object.fromEntries(items.map(it => [it.id, it.saetze || 3]))}};
   freiSpeichern(); navigiere('frei');
+}
+// Bereits eingetragenen Durchgang ändern oder löschen – wirkt auch in den gespeicherten Leistungen
+async function freiEintragAendern(i){
+  const e = FREI && FREI.eintraege[i]; if(!e) return;
+  const ex = exById(e.id) || {name:'Übung'};
+  const nr = FREI.eintraege.filter(x => x.id === e.id).indexOf(e) + 1;
+  const v = await zaehler({titel: `${esc(ex.name)} · Satz ${nr}`, text:'Eintrag ändern', wert:e.w, min:0, max: e.m === 'zeit' ? 3600 : 500, step: e.m === 'zeit' ? 5 : 1,
+                           einheit: e.m === 'zeit' ? 'Sekunden' : 'Wiederholungen', loeschen:true});
+  if(v === null || !FREI || FREI.eintraege[i] !== e) return;
+  // passenden Leistungs-Eintrag finden (gleiche Zeitmarke; bei älteren Einträgen der zeitlich nächste mit gleichem Wert)
+  const l = LEISTUNG[e.id] || [];
+  let li = l.findIndex(x => x.d === e.d);
+  if(li < 0){ const k = l.map((x, j) => [j, Math.abs(x.d - e.d)]).filter(([j, dd]) => dd < 5000 && l[j].w === e.w && l[j].m === e.m).sort((a, b) => a[1] - b[1])[0]; li = k ? k[0] : -1; }
+  if(v === 'loeschen' || v === 0){
+    FREI.eintraege.splice(i, 1);
+    if(li >= 0) l.splice(li, 1);
+    toast('Eintrag gelöscht');
+  } else {
+    e.w = v; if(li >= 0) l[li].w = v;
+    toast(`${ex.name}: ${lText(e.m, v)} gespeichert`);
+  }
+  if(LEISTUNG[e.id] && !LEISTUNG[e.id].length) delete LEISTUNG[e.id];
+  lSpeichern(); freiSpeichern(); renderFrei();
 }
 async function freiEintragen(id){
   audioInit();
@@ -2486,8 +2870,9 @@ async function freiEintragen(id){
                            wert:start, min:0, max: w.modus === 'zeit' ? 3600 : 500, step: w.modus === 'zeit' ? 5 : 1,
                            einheit: w.modus === 'zeit' ? 'Sekunden geschafft' : 'Wiederholungen geschafft'});
   if(v === null || !v || !FREI) return;
-  FREI.eintraege.push({id, m:w.modus, w:v, d:Date.now()}); freiSpeichern();
-  leistungEintragen(id, w.modus, v);
+  const d = Date.now();
+  FREI.eintraege.push({id, m:w.modus, w:v, d}); freiSpeichern();
+  leistungEintragen(id, w.modus, v, undefined, d);
   renderFrei(); toast(`${ex.name}: ${lText(w.modus, v)} eingetragen`);
 }
 async function freiBeendenFragen(){
@@ -2502,7 +2887,7 @@ async function freiBeendenFragen(){
   if(!n){ history.replaceState({s:'home'}, ''); zeige('home'); return; }
   const kats = [...new Set(exs.flatMap(x => x.kategorien))];
   const e = {datum:new Date().toISOString(), art:'frei', titel: f.plan ? f.plan.name : 'Freies Training', dauer:sek, kats, uebungen:ids.length, vollstaendig:true,
-             details: detailText(f.eintraege.map(x => ({name:(exById(x.id) || {name:'?'}).name, m:x.m, w:x.w})))};
+             details: detailText(f.eintraege.map(x => ({name:(exById(x.id) || {name:'?'}).name, m:x.m, w:x.w}))), ...trainingsDaten(ids)};
   VERLAUF.unshift(e); vSpeichern();
   fanfare();
   history.replaceState({s:'fertig', arg:e}, '');
@@ -2712,6 +3097,7 @@ function renderFertig(e){
   if(!e){ el.innerHTML = ''; return; }
   el.classList.toggle('abenteuer', !!e.abenteuer);
   if(e.abenteuer){ renderAbenteuerFertig(e); return; }   // Sieg bzw. Sitzungsende im Abenteuer
+  abzeichenFeiern();
   const farben = ['#F7CDB6','#E3896A','#C5D8BF','#F6E3A9','#DCD0EC','#F3C6CF'];
   el.innerHTML = `
     <div class="konfetti">${Array.from({length:40}, (_, i) => `<i style="left:${Math.random()*100}%;background:${farben[i%6]};animation-duration:${2+Math.random()*2.5}s;animation-delay:${Math.random()*0.8}s"></i>`).join('')}</div>
@@ -3348,7 +3734,7 @@ function renderVerlauf(){
   let serie = 0; { const x = new Date(ws); for(;;){ const a = x.getTime(), b = a + 7*864e5; if(VERLAUF.some(v => { const t = new Date(v.datum).getTime(); return t >= a && t < b; })){ serie++; x.setDate(x.getDate()-7); } else break; } }
   const artIcon = v => v.art === 'frei' ? '✍️ ' : v.art === 'plan' ? '📋 ' : '';   // Abenteuer: 🌳 steht schon im Titel
   el.innerHTML = `
-    <div class="kopf"><div style="flex:1"><h1>Verlauf</h1><div class="sub">Trainings von ${esc(PROFIL)} ${profilInfo(PROFIL).emoji}</div></div></div>
+    <div class="kopf"><div style="flex:1"><h1>Verlauf</h1><div class="sub">Trainings von ${esc(PROFIL)} ${profilInfo(PROFIL).emoji}</div></div><button class="btn klein zweit" id="v-abzeichen">🏅 Abzeichen</button></div>
     <div class="card"><h3>Diese Woche</h3>
       <div class="balken">${tage.map((t, i) => `<div><em>${min[i] || ''}</em><i class="${i===heute?'heute':''} ${min[i]?'':'null'}" style="height:${min[i] ? Math.max(8, 100*min[i]/maxM) : 6}%"></i><span>${t}</span></div>`).join('')}</div>
       <div class="stats" style="margin-top:12px">
@@ -3366,6 +3752,7 @@ function renderVerlauf(){
           <button class="weg" data-weg="${i}" aria-label="Eintrag löschen">${I.x}</button></div>`;
       }).join('') : `<div class="leer-box"><span class="em">🌱</span>Noch keine Trainings. Dein erstes wartet!</div>`}
     </div>`;
+  el.querySelector('#v-abzeichen').onclick = () => navigiere('abzeichen');
   el.querySelectorAll('[data-weg]').forEach(b => b.onclick = async () => {
     if(await frage('Eintrag löschen?', 'Dieses Training wird aus dem Verlauf entfernt.', 'Löschen', 'Abbrechen', true)){
       VERLAUF.splice(+b.dataset.weg, 1); vSpeichern(); renderVerlauf();
@@ -3428,7 +3815,7 @@ function renderEinstellungen(){
 
 /* ---------- Start ---------- */
 const RENDER = {home:renderHome, plan:renderPlan, fertig:renderFertig, uebungen:renderUebungen, edit:renderEdit, verlauf:renderVerlauf,
-                einstellungen:renderEinstellungen, auswahl:renderAuswahl, frei:renderFrei, planedit:renderPlanEdit, freundebuch:renderFreundebuch, laden:renderLaden, ausruestung:renderAusruestung};
+                einstellungen:renderEinstellungen, auswahl:renderAuswahl, frei:renderFrei, planedit:renderPlanEdit, freundebuch:renderFreundebuch, laden:renderLaden, ausruestung:renderAusruestung, abzeichen:renderAbzeichen};
 document.querySelectorAll('.nav button').forEach(b => {
   const k = b.dataset.nav;
   b.innerHTML = {home:I.home + 'Training', uebungen:I.liste + 'Übungen', verlauf:I.verlauf + 'Verlauf'}[k];
@@ -3439,6 +3826,7 @@ initTrainingSteuerung();
 (async () => {
   await ladeRepo();
   await bauePool();
+  azLaden();   // Abzeichen (braucht Verlauf und Übungspool)
   history.replaceState({s:'home'}, '');
   zeige('home');
 })();
