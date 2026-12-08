@@ -339,8 +339,15 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 .eintrag .details{display:block;font-size:.78rem;color:var(--ink);opacity:.75;font-weight:600;margin-top:2px}
 /* ===== v1.11: Avatar, Garderobe, Abzeichen ===== */
 .home-gruss{display:flex;align-items:center;gap:10px;margin:0 2px 16px}
+.home-gruss h1{overflow-wrap:anywhere}
 .home-avatar{flex:none;width:56px;height:72px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);padding:4px}
 .home-avatar .figur-bild{width:100%;height:100%}
+.home-abzeichen{position:relative;display:grid;place-items:center}
+.home-abzeichen .abzeichen{width:44px;height:60px}
+.az-zaehler{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--accent);color:#fff;font-size:.75rem;font-weight:800;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.home-abzeichen.huepft{animation:knopfHuepf .9s ease .3s}
+@keyframes knopfHuepf{0%,100%{transform:none}30%{transform:translateY(-10px) scale(1.08)}55%{transform:translateY(0) scale(.96)}75%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion: reduce){ .home-abzeichen.huepft{animation:none} }
 .figur-bild.gross{width:150px;height:214px}
 .ab-avatar .figur-bild{width:54px;height:76px}
 .figur-bild.mini{width:20px;height:28px}
@@ -654,7 +661,7 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 
 <script>
 'use strict';
-const APP_VERSION = '1.11.0';
+const APP_VERSION = '1.11.1';
 const $ = s => document.querySelector(s);
 
 /* ---------- Icons ---------- */
@@ -1129,7 +1136,7 @@ function renderHome(){
       <button class="icon-btn" id="h-einst" aria-label="Einstellungen">${I.zahnrad}</button>
     </div>
     <div class="home-gruss"><div style="flex:1"><h1 style="font-size:1.6rem">${tageszeitGruss()}, ${esc(PROFIL)} ${profilInfo(PROFIL).emoji}</h1><div class="sub muted" style="font-weight:600">Worauf hast du heute Lust?</div></div>
-      <button class="home-avatar" id="h-avatar" aria-label="Garderobe">${figurBild()}</button></div>
+      ${abzeichenKnopf()}<button class="home-avatar" id="h-avatar" aria-label="Garderobe">${figurBild()}</button></div>
     ${FREI ? `<div class="hinweis"><span class="em">✍️</span><div>Freies Training läuft seit ${Math.max(1, Math.round((Date.now()-FREI.start)/60000))} Min</div><button class="btn klein" id="h-weiter">Fortsetzen</button></div>` : ''}
     <div class="woche-mini"><span class="em">${w.anzahl ? '🌱' : '☕'}</span>
       <div>${w.anzahl ? `Diese Woche: ${w.anzahl} ${w.anzahl===1?'Training':'Trainings'} · ${w.min} Min` : 'Diese Woche noch kein Training'}
@@ -1138,9 +1145,10 @@ function renderHome(){
     ${inhalt}`;
   el.querySelector('#h-einst').onclick = () => navigiere('einstellungen');
   el.querySelector('#h-avatar').onclick = () => navigiere('ausruestung', true, {});
+  el.querySelector('#h-abzeichen').onclick = () => navigiere('abzeichen');
   if(AZ_HINWEIS){   // einmalig nach der Übernahme aus dem Verlauf
-    const n = AZ_HINWEIS; AZ_HINWEIS = 0;
-    wennModalFrei(() => modal(`<div class="az-neu"><div class="lu-stern">🏅</div><h2>Du hast schon ${n} ${n === 1 ? 'Abzeichen' : 'Abzeichen'} gesammelt!</h2>
+    const n = AZ_HINWEIS, prof = PROFIL; AZ_HINWEIS = 0;
+    wennModalFrei(() => (PROFIL !== prof || document.body.dataset.screen !== 'home') ? null : modal(`<div class="az-neu"><div class="lu-stern">🏅</div><h2>Du hast schon ${n} ${n === 1 ? 'Abzeichen' : 'Abzeichen'} gesammelt!</h2>
       <p>Neu in FlivFit: Abzeichen für deine Trainings. Schau sie dir an – manche schalten auch Outfits für deinen Avatar frei.</p></div>
       <div class="reihe"><button class="btn" data-a="wand">🏅 Zur Abzeichen-Wand</button><button class="btn zweit" data-a="ok">Später</button></div>`,
       (e, zu, m) => { const b = e.target.closest('[data-a]'); if(!b && e.target !== m) return; zu(); if(b && b.dataset.a === 'wand') navigiere('abzeichen'); }), 600);
@@ -2336,6 +2344,21 @@ function abzeichenFeiern(verzoegerung = 1200){
 }
 function wennModalFrei(fn, warten = 0, versuche = 40){
   setTimeout(() => { if($('#modal').classList.contains('offen') && versuche > 0) return wennModalFrei(fn, 500, versuche - 1); fn(); }, warten);
+}
+
+/* Abzeichen-Knopf auf der Startseite (v1.11.1): zuletzt erreichtes Abzeichen + Anzahl; hüpft einmal, wenn seit dem letzten Anzeigen etwas Neues dazukam.
+   Merker: flivfit.abzeichen.gesehen.<Profil> = Stand {<reihe-id>:stufe} beim letzten Anzeigen der Startseite. */
+function abzeichenKnopf(){
+  const erreicht = AZ_REIHEN.filter(r => (AZ[r.id] || {}).stufe);
+  const letztes = erreicht.slice().sort((a, b) => (AZ[b.id].datum || 0) - (AZ[a.id].datum || 0))[0];
+  let bild;
+  if(letztes){ const o = azOptik(letztes, AZ[letztes.id].stufe); bild = abzeichenSvg(letztes, o.optik, o.sterne); }
+  else bild = abzeichenSvg({farbe:'#E6D9CD', symbol:'🏅'}, 0);
+  const stand = JSON.stringify(Object.fromEntries(erreicht.map(r => [r.id, AZ[r.id].stufe])));
+  const gesehen = laden('abzeichen.gesehen.'+PROFIL, null);
+  const neu = gesehen !== null && gesehen !== stand && erreicht.some(r => AZ[r.id].stufe > ((JSON.parse(gesehen) || {})[r.id] || 0));
+  speichern('abzeichen.gesehen.'+PROFIL, stand);
+  return `<button class="home-avatar home-abzeichen ${neu ? 'huepft' : ''}" id="h-abzeichen" aria-label="Abzeichen">${bild}${erreicht.length ? `<span class="az-zaehler">${erreicht.length}</span>` : ''}</button>`;
 }
 
 /* Abzeichen-Wand */

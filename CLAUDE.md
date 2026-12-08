@@ -161,7 +161,10 @@ Grundsätze: für jeden allein, cozy, sanft – man kann nicht verlieren, keine 
 - **Optik** (`abzeichenSvg(reihe, optik, sterne)`, `azOptik()`): Sechseck mit Symbol und Reihenfarbe; Optik 0 Umriss · 1 blass · 2 farbig · 3 Rahmen ·
   4 Band · 5 Lorbeer · 6 Krone mit Edelsteinen, danach je Stufe ★ (ab ★★★ Glitzern, bei `prefers-reduced-motion` aus). Rahmenfarbe Silber → Bronze → Gold → Rosé.
   Dranbleiber nutzt alle Optiken (Stufe 1 = Umriss), andere Reihen beginnen bei „farbig“ (Stufe 1 = Optik 2), Einzel-Abzeichen = Optik 2.
-- **Abzeichen-Wand** (Screen `abzeichen`, über Verlauf und Garderobe): Raster nach Gruppen, Fortschritt „17 / 25“, Tippen = Details.
+- **Abzeichen-Knopf auf der Startseite** (v1.11.1, `abzeichenKnopf()`, `#h-abzeichen` links neben dem Avatar): zeigt das zuletzt erreichte Abzeichen
+  (neuestes `datum`) in seiner Optik bzw. ein Umriss-Sechseck, Zähler-Punkt mit der Anzahl erreichter Abzeichen (bei 0 ausgeblendet), Tippen → Abzeichen-Wand.
+  Hüpft einmal, wenn seit dem letzten Anzeigen der Startseite eine neue Stufe dazukam (Merker `flivfit.abzeichen.gesehen.<Profil>` = `{<reihe-id>:stufe}`).
+- **Abzeichen-Wand** (Screen `abzeichen`, über Verlauf, Garderobe und den Abzeichen-Knopf): Raster nach Gruppen, Fortschritt „17 / 25“, Tippen = Details.
 - **Freischalten** (`abzeichenFeiern()` im Fertig-Screen bzw. am Sitzungsende im Abenteuer): Overlay mit neuen Stufen und neuen Outfits.
   **Übernahme** (`azLaden()` nach `bauePool()`, weil der Übungspool gebraucht wird): erster Start berechnet alles still, dann einmalig „Du hast schon X Abzeichen gesammelt!“.
   Abzeichen geben keine EP oder Glühbeeren.
