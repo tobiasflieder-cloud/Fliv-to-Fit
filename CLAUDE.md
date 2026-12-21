@@ -57,7 +57,12 @@ Bei jeder Änderung beide Stellen anpassen, sonst laden die Handys das Update ni
 - **Lokale Änderungen** am Handy: Übungen in IndexedDB (`flivfit` / `uebungen`, Bilder als Blob), Pläne in `localStorage` `flivfit.plaene.lokal`.
   Beim Start wird zusammengeführt (`bauePool()`): Wer das neuere `geaendert` hat, gewinnt. Ist der GitHub-Stand neuer oder gleich, wird die lokale Kopie gelöscht.
   → **Beim Ändern bestehender Übungen in `uebungen.json` das `geaendert` nur dann erhöhen, wenn die Änderung lokale Bearbeitungen am Handy überschreiben soll.** Neue Übungen bekommen den aktuellen Zeitstempel (ms).
-- **Pro Profil in `localStorage`**: `flivfit.einstellungen.<Profil>` (u. a. `letzteZeit`, `letzteKats`, `letzteGeraete`), `flivfit.verlauf.<Profil>`, `flivfit.leistung.<Profil>` (eingetragene Wdh./Sekunden), `flivfit.frei.<Profil>` (laufendes freies Training), `flivfit.abenteuer.<Profil>` (siehe Abenteuer). Aktives Profil: `flivfit.profil`.
+- **Leistungen** (`flivfit.leistung.<Profil>` = `{<übungs-id>:[{d, m:'wdh'|'zeit', w, s?, t?}]}`, `leistungEintragen()`): `s` = Seite bei einseitigen Übungen
+  (links/rechts = zwei Sätze), `t` = **Session-Kennung** (v1.12: Startzeit des Trainings `T.sid`, im Abenteuer `SITZUNG.start`, frei `FREI.start`).
+  Alte Einträge ohne `t` gelten pro Kalendertag als eine Session. **Zeit-Übungen im Timer/Plan/Abenteuer** werden automatisch gespeichert
+  (`zeitPhaseBuchen()`): durchgelaufen = volle Dauer, übersprungen/abgebrochen = absolvierte Sekunden (Pause zählt nicht, `restBeiSkip`), unter 3 s nichts.
+  Platzhalter-Übungen (IDs mit `_`) werden nicht gespeichert.
+- **Pro Profil in `localStorage`**: `flivfit.einstellungen.<Profil>` (u. a. `letzteZeit`, `letzteKats`, `letzteGeraete`, `letzteRunden`, `rundenpause`), `flivfit.verlauf.<Profil>`, `flivfit.leistung.<Profil>` (eingetragene Wdh./Sekunden), `flivfit.frei.<Profil>` (laufendes freies Training), `flivfit.abenteuer.<Profil>` (siehe Abenteuer). Aktives Profil: `flivfit.profil`.
 - **Verlauf-Einträge** speichern seit v1.11 zusätzlich `uebungIds`, `kategorien`, `geraete` (`trainingsDaten()`), für Abzeichen. Ältere Einträge ohne diese
   Felder werden aus `kats` (nur echte Kategorien) ausgewertet; fehlende Felder führen nicht zu Fehlern.
 - **Abzeichen** (`flivfit.abzeichen.<Profil>` = `{<reihe-id>:{stufe, datum}, _start:true}`), siehe Abschnitt „Abzeichen & Avatar“.
@@ -75,6 +80,12 @@ Arme, Beine, Bauch, Rücken, Po, Schulter, Hüfte, Beckenboden, Ganzkörper (9 H
   **„Geräte nacheinander“** (`S.geraeteNacheinander`, Schalter in „Womit?“ ab 2 gewählten Geräten, `'ohne'` zählt nicht): Hauptteil nach Gerät gruppiert
   (Blöcke mit `geraet`, Reihenfolge zufällig, Übung mit mehreren Geräten → erstes gewähltes passendes Gerät), Übungen ohne Gerät gleichmäßig eingestreut,
   Zeit anteilig nach Anzahl der Übungen je Gruppe; Plan-Vorschau zeigt die Gruppen als Überschriften („🏋️ Hantel“).
+  **Runden** (v1.12, `AUSWAHL.runden`/`S.letzteRunden`: Aus · 2–5): `zirkel()` in `erstellePlan()` wählt N Übungen (eine ausgewogene Runde aus `rundenFolge()`),
+  sodass jede R-mal in die Hauptzeit passt (Rundenpausen eingerechnet); Blöcke „Runde r von R“ mit `runde`/`gruppe`, gleiche Reihenfolge in jeder Runde.
+  Mit „Geräte nacheinander“ macht jede Gerätegruppe ihre R Runden komplett. Auf-/Abwärmen je einmal. **Rundenpause** (`rundenPause()`, Einstellung
+  „Rundenpause“ 10–120 s, Standard Pause × 1,5): `bauePhasen()` nimmt sie zwischen Runden derselben Gruppe (Pause-Phase mit `hinweis` „Gleich Runde 3“),
+  `planInfo()` rechnet sie mit. Vorschau „🔁 3 Runden“ mit den N Übungen; „Als Plan speichern“ übernimmt Runden, Pause und `rundenpause`
+  (Pläne haben optional `rundenpause`, im Plan-Editor einstellbar ab 2 Runden).
 - **Plan**: fester Zirkel mit Runden und eigener Pause, optional eigene Werte pro Übung.
 - **Frei**: ohne Timer, Wiederholungen/Sekunden pro Durchgang eintragen, Pausen-Uhr.
   Frei-Pläne: im Reiter Frei anlegen (`renderFreiPlanEdit`: Name, Übungen in fester Reihenfolge, Sätze pro Übung 1–10), starten (`freiPlanStarten`).
@@ -150,6 +161,18 @@ Grundsätze: für jeden allein, cozy, sanft – man kann nicht verlieren, keine 
   Grummel-Angriff (Backen aufblasen, Wolke fliegt zum Energie-Balken, Balken wackelt), Sieg mit Blüten-Konfetti, EP-Zähl-Animation, Level-up-Overlay.
 - **Erweiterungspunkte für später:** Begleiter (Bonus in `launeProSek`), Gebiet 2 und weitere Gebiete mit Bossen (`KARTE`),
   Bedingungen (Felder in `WESEN`/`KARTE`), Tagesaufgaben, Abzeichen, eigene Grafiken.
+
+## Statistiken (v1.12)
+Code im Abschnitt `/* ---------- Statistiken` in `index.html`. Der Verlauf hat drei Reiter (`V_TAB`): Trainings · 📈 Übungen · 📊 Überblick.
+- **Sessions** (`uebungSessions(id, modus)`): Einträge einer Übung je Modus gruppiert nach `t` bzw. Kalendertag, mit Summe und bestem Satz.
+  Wdh. und Sekunden werden nie vermischt (Umschalter, wenn eine Übung beides hat).
+- **📈 Übungen:** Liste aller Übungen mit Leistungen (nach Sessions sortiert, Suche). Screen `uebungstat` (`renderUebungStat`, auch über „📈 Statistik“ im
+  Übungs-Editor): Kennzahlen im Zeitraum (4 Wochen · 3 Monate · 1 Jahr · Alles) + „insgesamt“, Rekorde (bester Satz / beste Session bzw. längste Haltezeit /
+  meiste Sekunden), Graph „Pro Woche“ (`balkenSvg`, leere Wochen als 0, aktuelle Woche hervorgehoben), Graph „Pro Session“ (`linienSvg`: Summe + bester Satz
+  gestrichelt, ⭐ = neuer Rekord gegenüber allen früheren Sessions), letzte Sessions mit L/R bei einseitigen Übungen. Tippen auf Balken/Punkte → Info-Zeile (`graphBinden`).
+- **📊 Überblick** (`verlaufUeberblick`, Zeitraum 3 Monate · 1 Jahr · Alles): Minuten und Trainings pro Monat, Kategorien-Verteilung (über `trainingKats`),
+  Top 10 Übungen nach Sessions, Trainingsarten (Anzahl und Minuten).
+- Graphen sind eigenes SVG ohne Bibliothek.
 
 ## Abzeichen & Avatar (v1.11)
 - **Abzeichen** (`AZ_REIHEN`, Code im Abschnitt `/* ---------- Abzeichen` in `index.html`): pro Profil, für alle Trainings inkl. Abenteuer (jeder Verlauf-Eintrag).

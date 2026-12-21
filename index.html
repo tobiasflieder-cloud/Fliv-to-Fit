@@ -337,6 +337,46 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 .leistung i.best{background:var(--butter)}
 #s-training .tr-pause-btn.fertig{background:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(227,137,106,.35);min-width:200px;padding:14px 18px;font-size:1.05rem}
 .eintrag .details{display:block;font-size:.78rem;color:var(--ink);opacity:.75;font-weight:600;margin-top:2px}
+/* ===== v1.12: Statistiken, Runden ===== */
+.v-tabs button{font-size:.85rem}
+.runden-wahl{display:flex;align-items:center;gap:6px;margin-top:12px;flex-wrap:wrap}
+.runden-wahl>span{font-weight:800;font-size:.9rem;margin-right:4px}
+.runden-wahl .chip{padding:8px 13px;font-size:.88rem}
+.us-zr,.us-modus{display:flex;width:max-content;max-width:100%;margin:0 auto 12px}
+.us-zr button,.us-modus button{padding:8px 12px}
+.stat-kacheln{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.stat-kacheln.drei{grid-template-columns:repeat(3,1fr)}
+.stat-kacheln div{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:12px;text-align:center}
+.stat-kacheln b{display:block;font-size:1.3rem}
+.stat-kacheln span{display:block;font-size:.75rem;color:var(--muted);font-weight:700}
+.stat-kacheln small{display:block;font-size:.68rem;color:var(--muted);font-weight:600;margin-top:2px}
+.rekorde div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding:6px 0;font-size:.92rem}
+.rekorde div span{margin-left:auto;font-weight:700;color:var(--accent-d);font-size:.88rem}
+.graph{display:block;width:100%;height:auto;overflow:visible}
+.graph .g-label{font:700 9px Nunito,sans-serif;fill:#9C8981}
+.graph .balken-g.an rect:nth-child(2){stroke:var(--ink);stroke-width:1.5}
+.graph .punkt-g.an circle:last-child{r:6}
+.graph-info{text-align:center;font-weight:800;font-size:.85rem;margin:8px 0 0;min-height:1.2em}
+.graph-legende{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-size:.75rem;color:var(--muted);font-weight:700;margin:6px 0 0}
+.graph-legende i{display:inline-block;width:16px;height:3px;border-radius:2px}
+.graph-legende i.gestrichelt{background:repeating-linear-gradient(90deg,var(--sage-d) 0 4px,transparent 4px 7px)}
+.sess-zeile{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.sess-zeile:last-child{border-bottom:0}
+.sess-zeile span{color:var(--muted);font-weight:700;flex:none}
+.sess-zeile b{text-align:right}
+.monat-anzahl{display:flex;margin-top:2px}
+.monat-anzahl span{flex:1;text-align:center;font-size:.72rem;font-weight:800;color:var(--sage-d)}
+.hbalken{display:grid;grid-template-columns:110px 1fr auto;align-items:center;gap:8px;padding:5px 0;font-size:.85rem;font-weight:700}
+.hbalken>div{height:10px;border-radius:999px;background:#F1E6DC;overflow:hidden}
+.hbalken i{display:block;height:100%;border-radius:999px;background:var(--peach)}
+.hbalken b{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.top-zeile{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 0;border-bottom:1px solid var(--line)}
+.top-zeile:last-child{border-bottom:0}
+.top-zeile .nr{width:24px;height:24px;border-radius:50%;background:var(--peach);display:grid;place-items:center;font-weight:800;font-size:.8rem;flex:none}
+.top-zeile b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-zeile span{font-size:.8rem;color:var(--muted);font-weight:700;flex:none}
+.pfeil-klein{font-size:1.1rem;flex:none}
+#s-uebungstat .kopf .thumb{width:48px;height:48px}
 /* ===== v1.11: Avatar, Garderobe, Abzeichen ===== */
 .home-gruss{display:flex;align-items:center;gap:10px;margin:0 2px 16px}
 .home-gruss h1{overflow-wrap:anywhere}
@@ -647,6 +687,7 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 <section class="screen abenteuer" id="s-laden"></section>
 <section class="screen abenteuer" id="s-ausruestung"></section>
 <section class="screen" id="s-abzeichen"></section>
+<section class="screen" id="s-uebungstat"></section>
 
 <nav class="nav">
   <button data-nav="home"></button>
@@ -661,7 +702,7 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 
 <script>
 'use strict';
-const APP_VERSION = '1.11.1';
+const APP_VERSION = '1.12.0';
 const $ = s => document.querySelector(s);
 
 /* ---------- Icons ---------- */
@@ -757,7 +798,7 @@ const profilInfo = id => PROFILE.find(p => p.id === id) || PROFILE[0];
 let PROFIL = laden('profil', 'Fliv');
 if(!PROFILE.some(p => p.id === PROFIL)) PROFIL = 'Fliv';
 
-const DEFAULTS = {uebungDauer:30, pause:15, wechsel:5, freiPause:60, aufwaermen:true, abwaermen:true, toene:true, lautstaerke:'laut', vibration:true, letzteZeit:15, letzteKats:[], letzteGeraete:[], geraeteNacheinander:false, modus:'zufall'};
+const DEFAULTS = {uebungDauer:30, pause:15, wechsel:5, freiPause:60, aufwaermen:true, abwaermen:true, toene:true, lautstaerke:'laut', vibration:true, letzteZeit:15, letzteKats:[], letzteGeraete:[], geraeteNacheinander:false, letzteRunden:0, rundenpause:null, modus:'zufall'};
 let S, VERLAUF, LEISTUNG;
 function profilLaden(){
   S = Object.assign({}, DEFAULTS, laden('einstellungen.'+PROFIL, {}));
@@ -874,9 +915,11 @@ const medienText = ex => {
 const geraetEmojis = ex => ex.geraete.length ? ' · ' + ex.geraete.map(g => geraet(g).emoji).join(' ') : '';
 
 /* Leistungen (geschaffte Wiederholungen / Sekunden) */
-function leistungEintragen(exId, modus, wert, seite, d){
+// t = Session-Kennung (Startzeit des Trainings), gleich für alle Einträge eines Trainings
+function leistungEintragen(exId, modus, wert, seite, d, t){
+  if(!exId || exId[0] === '_') return;   // Platzhalter-Übungen (Abenteuer) nicht speichern
   const l = LEISTUNG[exId] || (LEISTUNG[exId] = []);
-  l.push({d:d || Date.now(), m:modus, w:wert, s:seite || undefined});
+  l.push({d:d || Date.now(), m:modus, w:wert, s:seite || undefined, t:t || undefined});
   if(l.length > 80) l.splice(0, l.length - 80);
   lSpeichern();
 }
@@ -1059,7 +1102,9 @@ document.addEventListener('visibilitychange', () => { if(document.visibilityStat
 
 /* ---------- Startseite ---------- */
 const ZEITEN = [10, 15, 20, 30, 45];
-const AUSWAHL = {zeit: S.letzteZeit, kats: new Set(S.letzteKats), geraete: new Set(S.letzteGeraete)};
+const AUSWAHL = {zeit: S.letzteZeit, kats: new Set(S.letzteKats), geraete: new Set(S.letzteGeraete), runden: S.letzteRunden || 0};
+// Rundenpause: eigene Einstellung, Standard = Pause × 1,5 (10–120 s)
+const rundenPause = () => S.rundenpause != null ? S.rundenpause : Math.min(120, Math.max(10, Math.round(S.pause * 1.5)));
 function wochenStart(d){ const x = new Date(d); x.setHours(0,0,0,0); x.setDate(x.getDate() - ((x.getDay()+6) % 7)); return x; }
 function dieseWoche(){
   const ws = wochenStart(new Date()).getTime();
@@ -1071,16 +1116,21 @@ function profilWechseln(id){
   if(id === PROFIL) return;
   PROFIL = id; speichern('profil', PROFIL);
   profilLaden();
-  AUSWAHL.zeit = S.letzteZeit; AUSWAHL.kats = new Set(S.letzteKats); AUSWAHL.geraete = new Set(S.letzteGeraete);
+  AUSWAHL.zeit = S.letzteZeit; AUSWAHL.kats = new Set(S.letzteKats); AUSWAHL.geraete = new Set(S.letzteGeraete); AUSWAHL.runden = S.letzteRunden || 0;
   FILTER_PROFIL = PROFIL;
   FREI = laden('frei.'+PROFIL, null);
   abLaden(); azLaden();
   renderHome();
 }
 function planInfo(p){
-  let t = 0, n = 0;
-  p.bloecke.forEach(b => b.items.forEach(e => { t += eintragZeit(e); n++; }));
-  return {sek: t + Math.max(0, n-1)*p.pause, n};
+  const items = p.bloecke.flatMap(b => b.items.map(e => ({e, runde:b.runde, gruppe:b.gruppe})));
+  let t = 0;
+  items.forEach((x, i) => {
+    t += eintragZeit(x.e);
+    const nx = items[i+1];
+    if(nx) t += p.rundenpause && x.runde && nx.runde && x.runde !== nx.runde && x.gruppe === nx.gruppe ? p.rundenpause : p.pause;
+  });
+  return {sek:t, n:items.length};
 }
 
 function renderHome(){
@@ -1092,6 +1142,7 @@ function renderHome(){
     inhalt = `
     <div class="card"><h3>Wie lange?</h3>
       <div class="zeit-chips">${ZEITEN.map(z => `<button class="chip ${AUSWAHL.zeit===z?'an':''}" data-zeit="${z}">${z}<small>Min</small></button>`).join('')}</div>
+      <div class="runden-wahl"><span>🔁 Runden</span>${[0, 2, 3, 4, 5].map(n => `<button class="chip ${AUSWAHL.runden===n?'an':''}" data-runden="${n}">${n ? n : 'Aus'}</button>`).join('')}</div>
     </div>
     <div class="card"><h3>Was trainieren?</h3>
       <button class="mix ${mix?'an':''}" id="h-mix"><span class="em">🎨</span><div><b>Ausgeglichene Mischung</b><span>Von allem etwas, schön verteilt</span></div></button>
@@ -1158,6 +1209,7 @@ function renderHome(){
   const weiter = el.querySelector('#h-weiter'); if(weiter) weiter.onclick = () => navigiere('frei');
   if(modus === 'zufall'){
     el.querySelectorAll('[data-zeit]').forEach(b => b.onclick = () => { AUSWAHL.zeit = +b.dataset.zeit; merkeAuswahl(); renderHome(); });
+    el.querySelectorAll('[data-runden]').forEach(b => b.onclick = () => { AUSWAHL.runden = +b.dataset.runden; merkeAuswahl(); renderHome(); });
     el.querySelector('#h-mix').onclick = () => { AUSWAHL.kats.clear(); merkeAuswahl(); renderHome(); };
     el.querySelectorAll('[data-kat]').forEach(b => b.onclick = () => {
       const k = b.dataset.kat; AUSWAHL.kats.has(k) ? AUSWAHL.kats.delete(k) : AUSWAHL.kats.add(k);
@@ -1192,7 +1244,7 @@ function renderHome(){
     el.querySelectorAll('[data-freiplan]').forEach(b => b.onclick = () => freiPlanStarten(b.dataset.freiplan));
   }
 }
-function merkeAuswahl(){ S.letzteZeit = AUSWAHL.zeit; S.letzteKats = [...AUSWAHL.kats]; S.letzteGeraete = [...AUSWAHL.geraete]; sSpeichern(); }
+function merkeAuswahl(){ S.letzteZeit = AUSWAHL.zeit; S.letzteKats = [...AUSWAHL.kats]; S.letzteGeraete = [...AUSWAHL.geraete]; S.letzteRunden = AUSWAHL.runden; sSpeichern(); }
 
 /* ---------- Zufallsplan ---------- */
 let PLAN = null;
@@ -1258,6 +1310,20 @@ function erstellePlan(){
   const bloecke = [];
   if(awB) bloecke.push({titel:'Aufwärmen', items:fuelle([aw], awB)});
   const hauptB = gesamt - awB - abB;
+  const R = AUSWAHL.runden > 1 ? AUSWAHL.runden : 0, rp = rundenPause();
+  // Runden: so viele Übungen N, dass jede R-mal in die Zeit passt (Rundenpausen eingerechnet); ausgewählt wie bisher (eine ausgewogene Runde)
+  const zirkel = (gruppen, budget) => {
+    const res = [], ids = new Set(); let t = 0;
+    for(const c of rundenFolge(gruppen)){
+      if(ids.has(c.id)) break;   // jede Übung höchstens einmal
+      const kosten = eintragZeit(eintrag(c)) + S.pause, gesamtZeit = R * (t + kosten) + (R - 1) * (rp - S.pause);
+      if(res.length && gesamtZeit - budget > R * kosten / 2) break;
+      res.push(c); ids.add(c.id); t += kosten;
+      if(R * t + (R - 1) * (rp - S.pause) >= budget) break;
+    }
+    return res.map(ex => eintrag(ex));
+  };
+  const rundenBloecke = (titel, items, extra) => Array.from({length:R}, (_, r) => Object.assign({titel:`${titel ? titel + ' · ' : ''}Runde ${r + 1} von ${R}`, items, runde:r + 1}, extra));
   if(geraeteNacheinanderAktiv()){
     // Hauptteil nach Gerät gruppiert (Reihenfolge der Gruppen zufällig); Übungen ohne Gerät gleichmäßig eingestreut
     const gew = gewaehlteGeraete(), alle = [...new Map(haupt.flat().map(u => [u.id, u])).values()];
@@ -1268,19 +1334,22 @@ function erstellePlan(){
     const voll = gruppen.filter(x => x.ex.length), anzahl = voll.reduce((n, x) => n + x.ex.length, 0);
     voll.forEach(x => {
       const kg = kats.map(k => x.ex.filter(u => hatKat(u, k))).filter(g => g.length);
-      bloecke.push({titel:`${geraet(x.g).emoji} ${x.g}`, geraet:x.g, items:fuelle(kg, hauptB * x.ex.length / anzahl)});
+      if(R) bloecke.push(...rundenBloecke(`${geraet(x.g).emoji} ${x.g}`, zirkel(kg, hauptB * x.ex.length / anzahl), {geraet:x.g, gruppe:x.g}));   // Gruppe macht ihre R Runden komplett
+      else bloecke.push({titel:`${geraet(x.g).emoji} ${x.g}`, geraet:x.g, items:fuelle(kg, hauptB * x.ex.length / anzahl)});
     });
-  } else bloecke.push({titel:'Training', items:fuelle(haupt, hauptB)});
+  } else if(R) bloecke.push(...rundenBloecke('', zirkel(haupt, hauptB), {gruppe:'haupt'}));
+  else bloecke.push({titel:'Training', items:fuelle(haupt, hauptB)});
   if(abB) bloecke.push({titel:'Abwärmen', items:fuelle([ab], abB)});
   const geraete = GERAETE.map(g => g.id).filter(g => AUSWAHL.geraete.has(g));
   if(AUSWAHL.geraete.has('ohne')) geraete.unshift('ohne');
-  return {art:'zufall', bloecke, kats: AUSWAHL.kats.size ? [...AUSWAHL.kats] : ['Mischung'], geraete, nacheinander: geraeteNacheinanderAktiv(), zeit: AUSWAHL.zeit, pause: S.pause};
+  return {art:'zufall', bloecke, kats: AUSWAHL.kats.size ? [...AUSWAHL.kats] : ['Mischung'], geraete, nacheinander: geraeteNacheinanderAktiv(), zeit: AUSWAHL.zeit, pause: S.pause,
+          runden: R || 1, rundenpause: R ? rp : undefined};
 }
 function planAusGespeichert(p){
   const items = (p.items || []).map(it => { const ex = exById(it.id); return ex ? eintrag(ex, it) : null; }).filter(Boolean);
   const runden = Math.max(1, p.runden || 1);
-  const bloecke = Array.from({length:runden}, (_, r) => ({titel: runden > 1 ? `Runde ${r+1} von ${runden}` : 'Zirkel', items}));
-  return {art:'plan', planId:p.id, name:p.name, bloecke, items, runden, kats:[p.name], zeit:null, pause: p.pause || S.pause};
+  const bloecke = Array.from({length:runden}, (_, r) => ({titel: runden > 1 ? `Runde ${r+1} von ${runden}` : 'Zirkel', items, runde:r + 1, gruppe:'plan'}));
+  return {art:'plan', planId:p.id, name:p.name, bloecke, items, runden, kats:[p.name], zeit:null, pause: p.pause || S.pause, rundenpause: runden > 1 ? p.rundenpause : undefined};
 }
 
 function renderPlan(){
@@ -1293,13 +1362,14 @@ function renderPlan(){
     liste = `<div class="card"><h3>🔁 Zirkel · ${PLAN.runden} ${PLAN.runden===1?'Runde':'Runden'}</h3>${PLAN.items.map((e, i) => zeile(e, i+1)).join('')}</div>`;
   } else {
     let nr = 0;
-    liste = PLAN.bloecke.filter(b => b.items.length).map(b => `<div class="card"><h3>${b.geraet ? '' : b.titel === 'Aufwärmen' ? '☀️ ' : b.titel === 'Abwärmen' ? '🌙 ' : '💪 '}${b.titel}</h3>${b.items.map(e => zeile(e, ++nr)).join('')}</div>`).join('');
+    liste = PLAN.bloecke.filter(b => b.items.length && (!b.runde || b.runde === 1)).map(b => b.runde ? `<div class="card"><h3>${b.geraet ? esc(b.titel.split(' · ')[0]) + ' · ' : ''}🔁 ${PLAN.runden} Runden</h3>${b.items.map(e => zeile(e, ++nr)).join('')}
+      <p class="info-text" style="margin:6px 0 0">Läuft ${PLAN.runden}× in dieser Reihenfolge · ${PLAN.rundenpause} s Pause zwischen den Runden</p></div>` : `<div class="card"><h3>${b.geraet ? '' : b.titel === 'Aufwärmen' ? '☀️ ' : b.titel === 'Abwärmen' ? '🌙 ' : '💪 '}${b.titel}</h3>${b.items.map(e => zeile(e, ++nr)).join('')}</div>`).join('');
   }
   el.innerHTML = `
     <div class="kopf"><button class="icon-btn" id="p-zur">${I.zurueck}</button><div style="flex:1"><h1>${PLAN.art === 'plan' ? esc(PLAN.name) : 'Dein Training'}</h1><div class="sub">${PLAN.art === 'plan' ? 'Fester Plan' : esc(PLAN.kats.join(' · ')) + ((PLAN.geraete || []).length ? ' · ' + PLAN.geraete.map(g => geraet(g).emoji + ' ' + geraetName(g)).join(', ') : '')}</div></div></div>
     <div class="plan-sum">
       <div><b>${Math.max(1, Math.round(info.sek/60))}</b><span>Minuten ca.</span></div>
-      <div><b>${PLAN.art === 'plan' ? PLAN.items.length + (PLAN.runden > 1 ? '×' + PLAN.runden : '') : info.n}</b><span>Übungen</span></div>
+      <div><b>${PLAN.art === 'plan' ? PLAN.items.length + (PLAN.runden > 1 ? '×' + PLAN.runden : '') : PLAN.runden > 1 ? PLAN.bloecke.filter(b => b.runde === 1).reduce((n, b) => n + b.items.length, 0) + '×' + PLAN.runden : info.n}</b><span>Übungen</span></div>
       <div><b>${PLAN.pause}s</b><span>Pause</span></div>
     </div>
     ${liste}
@@ -1315,7 +1385,9 @@ function renderPlan(){
   const save = el.querySelector('#p-save'); if(save) save.onclick = async () => {
     const name = await eingabe('Als Plan speichern', 'Wie soll der Plan heißen?', `Mix ${new Date().toLocaleDateString('de-DE')}`);
     if(!name) return;
-    const p = {id:neueId('p'), name, profil:PROFIL, runden:1, pause:PLAN.pause, items:PLAN.bloecke.flatMap(b => b.items.map(e => ({id:e.ex.id}))), geaendert:Date.now()};
+    const rund = PLAN.runden > 1;   // mit Runden: nur eine Runde als Zirkel speichern, Runden und Rundenpause übernehmen
+    const p = {id:neueId('p'), name, profil:PROFIL, runden: rund ? PLAN.runden : 1, pause:PLAN.pause, rundenpause: rund ? PLAN.rundenpause : undefined,
+               items:PLAN.bloecke.filter(b => !rund || b.runde === 1).flatMap(b => b.items.map(e => ({id:e.ex.id}))), geaendert:Date.now()};
     planLokalSpeichern(p); await bauePool();
     toast(`Plan „${name}“ gespeichert`);
   };
@@ -1329,7 +1401,8 @@ const PHASE_TEXT = {uebung:'💪 Übung', pause:'🍃 Pause', wechsel:'🔄 Seit
 const phaseEnde = (p, ab) => p.wdh ? Infinity : ab + p.dauer*1000;
 
 function bauePhasen(plan){
-  const items = plan.bloecke.flatMap(b => b.items.map(e => Object.assign({}, e, {block:b.titel})));
+  const items = plan.bloecke.flatMap(b => b.items.map(e => Object.assign({}, e, {block:b.titel, runde:b.runde, gruppe:b.gruppe})));
+  const rundenwechsel = (a, b) => plan.rundenpause && a.runde && b.runde && a.runde !== b.runde && a.gruppe === b.gruppe;
   const ph = [{typ:'bereit', ex:items[0].ex, dauer:10, block:items[0].block, nr:1, e:items[0]}];
   items.forEach((it, i) => {
     const nr = i+1, wdh = it.modus === 'wdh';
@@ -1339,7 +1412,10 @@ function bauePhasen(plan){
       ph.push({typ:'wechsel', ex:it.ex, dauer:S.wechsel, seite:'Rechte Seite', block:it.block, nr, e:it});
       ph.push(Object.assign({}, basis, {seite:'Rechte Seite'}));
     } else ph.push(basis);
-    if(i < items.length-1) ph.push({typ:'pause', ex:items[i+1].ex, dauer:plan.pause, block:items[i+1].block, nr:nr+1, e:items[i+1]});
+    if(i < items.length-1){
+      const nx = items[i+1], rw = rundenwechsel(it, nx);
+      ph.push({typ:'pause', ex:nx.ex, dauer: rw ? plan.rundenpause : plan.pause, block:nx.block, nr:nr+1, e:nx, hinweis: rw ? `Gleich Runde ${nx.runde}` : null});
+    }
   });
   return {ph, anzahl:items.length};
 }
@@ -1352,6 +1428,7 @@ function starteTimer(ph, anzahl, plan, ab){
   audioInit(); ton(1500, 0.08, 0, 0.5);
   T = {ph, anzahl, i:0, pausiert:false, start:Date.now(), pausenSumme:0, plan, letzterBeep:null, logs:[],
        gesamt: Math.max(1, ph.reduce((s, p) => s + p.dauer, 0)), vorher: 0, ab};
+  T.sid = ab && SITZUNG ? SITZUNG.start : T.start;   // Session-Kennung für Leistungen (Abenteuer: ganze Sitzung)
   $('#s-training').classList.toggle('abenteuer', !!ab);
   T.ende = phaseEnde(ph[0], Date.now());
   history.replaceState({s:'home'}, '');
@@ -1373,7 +1450,17 @@ function tick(){
     const z = $('#tr-zahl'); z.classList.remove('puls'); void z.offsetWidth; z.classList.add('puls');
   }
 }
+// Zeit-Übung beendet: gehaltene Sekunden als Leistung speichern (durchgelaufen = volle Dauer, übersprungen/abgebrochen = absolvierte Sekunden ab 3 s)
+function zeitPhaseBuchen(p, restMs){
+  if(!T || p.typ !== 'uebung' || p.wdh || p.gebucht) return;
+  const sek = Math.round(p.dauer - Math.max(0, restMs || 0) / 1000);
+  if(sek < 3) return;
+  p.gebucht = true;
+  leistungEintragen(p.ex.id, 'zeit', Math.min(p.dauer, sek), p.seite, undefined, T.sid);
+  T.logs.push({name:p.ex.name, m:'zeit', w:Math.min(p.dauer, sek)});
+}
 function naechstePhase(ab, uebersprungen){
+  zeitPhaseBuchen(T.ph[T.i], uebersprungen ? T.ph[T.i].restBeiSkip : 0);
   T.vorher += T.ph[T.i].dauer;
   if(T.ab && !abenteuerPhaseEnde(T.ph[T.i], uebersprungen)) return false;   // Abenteuer: Phasen anhängen, ggf. Sieg
   T.i++;
@@ -1389,6 +1476,7 @@ function naechstePhase(ab, uebersprungen){
 function springe(richtung){
   if(!T) return;
   const jetzt = Date.now();
+  const akt = T.ph[T.i]; akt.restBeiSkip = Math.max(0, T.pausiert ? T.rest : T.ende - jetzt);   // für die gehaltenen Sekunden (Pause zählt nicht)
   if(T.pausiert){ T.pausiert = false; T.pausenSumme += jetzt - T.pauseStart; }
   if(richtung > 0){ naechstePhase(jetzt, true); }
   else {
@@ -1423,7 +1511,7 @@ async function wdhFertig(){
   const v = await zaehler({titel: esc(p.ex.name) + (p.seite ? ` · ${p.seite}` : ''), text: `Ziel: ${p.wert} Wdh.${li ? ` · Letztes Mal: ${lText(li.letzte.m, li.letzte.w)}` : ''}`,
                            wert:p.wert, min:0, max:500, step:1, einheit:'Wiederholungen geschafft'});
   if(v === null || !T || T.ph[T.i] !== p) return;
-  if(v > 0){ leistungEintragen(p.ex.id, 'wdh', v, p.seite); T.logs.push({name:p.ex.name, m:'wdh', w:v}); }
+  if(v > 0){ leistungEintragen(p.ex.id, 'wdh', v, p.seite, undefined, T.sid); T.logs.push({name:p.ex.name, m:'wdh', w:v}); }
   naechstePhase(Date.now()); if(T) tick();
 }
 async function beendenFragen(){
@@ -1442,6 +1530,7 @@ function detailText(logs){
   return [...g].map(([n, v]) => `${n} ${v.join('·')}`).join(', ');
 }
 function trainingFertig(abgebrochen){
+  if(abgebrochen) zeitPhaseBuchen(T.ph[T.i], T.pausiert ? T.rest : T.ende - Date.now());   // laufende Zeit-Übung anteilig
   if(T.ab){ abenteuerAbbruch(); return; }   // Abenteuer: Sitzung buchen (Sieg läuft über abenteuerSieg)
   clearInterval(T.interval); stoppeKarussell();
   wachLoslassen();
@@ -1464,7 +1553,7 @@ function renderPhase(){
   const p = T.ph[T.i], ex = p.ex, k = kat(ex.kategorien[0]);
   $('#s-training').dataset.phase = p.typ;
   $('#tr-info').innerHTML = `${esc(p.block)}<small>Übung ${p.nr} von ${T.anzahl}</small>`;
-  $('#tr-label').textContent = p.wdh ? '💪 In deinem Tempo' : PHASE_TEXT[p.typ];
+  $('#tr-label').textContent = p.wdh ? '💪 In deinem Tempo' : p.hinweis ? `🔁 Rundenpause · ${p.hinweis}` : PHASE_TEXT[p.typ];
   $('#tr-name').textContent = ex.name;
   const ziel = p.typ !== 'uebung' && p.e && p.e.modus === 'wdh' ? `<span style="background:var(--peach);margin-left:4px">${p.e.wert} Wdh.</span>` : '';
   $('#tr-seite').innerHTML = (p.seite ? `<span>${p.seite}</span>` : (ex.einseitig && (p.typ === 'pause' || p.typ === 'bereit') ? '<span>Beginne links</span>' : '')) + ziel;
@@ -2538,6 +2627,7 @@ function sitzungBuchen(abgebrochen){
   vSpeichern();
 }
 function abenteuerSieg(){
+  zeitPhaseBuchen(T.ph[T.i], T.pausiert ? T.rest : T.ende - Date.now());   // laufender Zeit-Angriff bis hierhin
   const ab = T.ab, w = ab.wesen, neu = !AB.freunde[w.id];
   const p = T.ph[T.i];
   if(p.angriff && !p.gezaehltAlsAngriff){ p.gezaehltAlsAngriff = true; SITZUNG.angriffe++; SITZUNG.uebungIds.push(p.ex.id); }   // der letzte Angriff zählt mit
@@ -2803,6 +2893,180 @@ function renderFreundebuch(){
   el.querySelectorAll('[data-besuch]').forEach(b => b.onclick = () => abenteuerStarten({wesen:b.dataset.besuch}));
 }
 
+/* ---------- Statistiken (v1.12) ----------
+   Datenbasis: flivfit.leistung.<Profil> = {<übungs-id>:[{d, m:'wdh'|'zeit', w, s?, t?}]}.
+   Session = gleiche Kennung t (Startzeit des Trainings); alte Einträge ohne t werden pro Kalendertag zusammengefasst.
+   Graphen als eigenes SVG (keine Bibliothek). */
+const tagKey = d => { const x = new Date(d); return `${x.getFullYear()}-${x.getMonth()}-${x.getDate()}`; };
+const seiteKurz = s => s ? (/^l/i.test(s) ? 'L' : 'R') : '';
+// Sessions einer Übung je Modus, chronologisch: [{key, datum, saetze:[{w, s, d}], summe, best}]
+function uebungSessions(id, modus){
+  const l = (LEISTUNG[id] || []).filter(x => x.m === modus);
+  const map = new Map();
+  for(const x of l){
+    const k = x.t ? 't' + x.t : 'd' + tagKey(x.d);
+    if(!map.has(k)) map.set(k, {key:k, datum:x.d, saetze:[]});
+    const s = map.get(k); s.saetze.push({w:x.w, s:x.s, d:x.d}); s.datum = Math.min(s.datum, x.d);
+  }
+  const res = [...map.values()].sort((a, b) => a.datum - b.datum);
+  res.forEach(s => { s.saetze.sort((a, b) => a.d - b.d); s.summe = s.saetze.reduce((n, x) => n + x.w, 0); s.best = Math.max(...s.saetze.map(x => x.w)); });
+  return res;
+}
+const uebungModi = id => ['wdh', 'zeit'].filter(m => (LEISTUNG[id] || []).some(x => x.m === m));
+const ZEITRAEUME = {'4w':['4 Wochen', 28], '3m':['3 Monate', 91], '1j':['1 Jahr', 365], 'alle':['Alles', null]};
+const zeitraumStart = k => ZEITRAEUME[k][1] ? Date.now() - ZEITRAEUME[k][1] * 864e5 : 0;
+const einheitText = (m, n) => m === 'zeit' ? fmtSek(Math.round(n)) : `${Math.round(n).toLocaleString('de-DE')} Wdh.`;
+const datumKurz = d => new Date(d).toLocaleDateString('de-DE', {weekday:'short', day:'numeric', month:'numeric'});
+
+// Balkendiagramm: daten = [{label, wert, info, hervor}]; Tippen zeigt info in #<infoId>
+function balkenSvg(daten, infoId, farbe = 'var(--peach)'){
+  const B = 320, H = 130, n = Math.max(1, daten.length), max = Math.max(1, ...daten.map(x => x.wert)), bw = B / n;
+  const lab = Math.ceil(n / 8);   // nur jede k-te Beschriftung
+  return `<svg class="graph" viewBox="0 0 ${B} ${H + 18}" data-info="${infoId}">
+    <line x1="0" y1="${H}" x2="${B}" y2="${H}" stroke="#EADBC9" stroke-width="1"/>
+    ${daten.map((x, i) => { const h = x.wert ? Math.max(3, (H - 8) * x.wert / max) : 2;
+      return `<g class="balken-g" data-i="${i}"><rect x="${i * bw}" y="0" width="${bw}" height="${H}" fill="transparent"/>
+        <rect x="${(i * bw + bw * .15).toFixed(1)}" y="${(H - h).toFixed(1)}" width="${(bw * .7).toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(4, bw * .3).toFixed(1)}" fill="${x.hervor ? 'var(--accent)' : x.wert ? farbe : '#F1E6DC'}"/>
+        ${i % lab === 0 ? `<text x="${(i * bw + bw / 2).toFixed(1)}" y="${H + 13}" text-anchor="middle" class="g-label">${esc(x.label)}</text>` : ''}</g>`; }).join('')}
+  </svg>`;
+}
+// Liniendiagramm pro Session: Summe (Linie) + bester Satz (gestrichelt), neue Rekorde als ⭐
+function linienSvg(sessions, rekordKeys, infoId){
+  const B = 320, H = 130, P = 12, n = sessions.length;
+  if(!n) return '<p class="info-text">Keine Sessions in diesem Zeitraum.</p>';
+  const max = Math.max(1, ...sessions.map(s => s.summe));
+  const x = i => n === 1 ? B / 2 : P + i * (B - 2 * P) / (n - 1), y = v => H - 6 - (H - 20) * v / max;
+  const pfad = f => sessions.map((s, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(f(s)).toFixed(1)}`).join(' ');
+  return `<svg class="graph" viewBox="0 0 ${B} ${H + 4}" data-info="${infoId}">
+    <line x1="0" y1="${H - 6}" x2="${B}" y2="${H - 6}" stroke="#EADBC9" stroke-width="1"/>
+    <path d="${pfad(s => s.summe)}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="${pfad(s => s.best)}" fill="none" stroke="var(--sage-d)" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+    ${sessions.map((s, i) => `<g class="punkt-g" data-i="${i}"><circle cx="${x(i).toFixed(1)}" cy="${y(s.summe).toFixed(1)}" r="12" fill="transparent"/>
+      ${rekordKeys.has(s.key) ? `<text x="${x(i).toFixed(1)}" y="${(y(s.summe) + 5).toFixed(1)}" text-anchor="middle" font-size="14">⭐</text>`
+        : `<circle cx="${x(i).toFixed(1)}" cy="${y(s.summe).toFixed(1)}" r="3.5" fill="var(--accent)"/>`}</g>`).join('')}
+  </svg>`;
+}
+// Tippen auf Balken/Punkte: Info-Zeile füllen
+function graphBinden(el, infoTexte){
+  el.querySelectorAll('svg.graph').forEach(svg => {
+    const info = el.querySelector('#' + svg.dataset.info), texte = infoTexte[svg.dataset.info] || [];
+    svg.querySelectorAll('[data-i]').forEach(g => g.onclick = () => {
+      svg.querySelectorAll('.an').forEach(x => x.classList.remove('an')); g.classList.add('an');
+      if(info) info.textContent = texte[+g.dataset.i] || '';
+    });
+  });
+}
+function wochenReihe(start){
+  const ws = [], heute = wochenStart(new Date()).getTime();
+  let w = wochenStart(new Date(start || Date.now()));
+  for(let i = 0; i < 600 && w.getTime() <= heute; i++){ ws.push(w.getTime()); w = new Date(w); w.setDate(w.getDate() + 7); }
+  return ws;
+}
+
+/* Statistik einer Übung (Screen uebungstat) */
+let US = {id:null, zeitraum:'3m', modus:null};
+function renderUebungStat(arg){
+  if(arg && arg.id){ US = {id:arg.id, zeitraum:US.zeitraum || '3m', modus:null}; }
+  const el = $('#s-uebungstat'), ex = exById(US.id);
+  if(!ex){ el.innerHTML = ''; return; }
+  const modi = uebungModi(ex.id);
+  if(!modi.includes(US.modus)) US.modus = modi[0] || 'wdh';
+  const m = US.modus, alle = uebungSessions(ex.id, m), ab = zeitraumStart(US.zeitraum);
+  const imZr = alle.filter(s => s.datum >= ab);
+  const saetze = s => s.reduce((n, x) => n + x.saetze.length, 0), summe = s => s.reduce((n, x) => n + x.summe, 0);
+  // Rekorde (über alles) und Sessions mit neuem Rekord (⭐)
+  let bestSatz = null, bestSession = null, laufMax = 0; const rekorde = new Set();
+  alle.forEach((s, i) => {
+    s.saetze.forEach(x => { if(!bestSatz || x.w > bestSatz.w) bestSatz = {w:x.w, d:x.d}; });
+    if(!bestSession || s.summe > bestSession.summe) bestSession = s;
+    if(i > 0 && s.summe > laufMax) rekorde.add(s.key);
+    laufMax = Math.max(laufMax, s.summe);
+  });
+  // Graph 1: pro Woche
+  const wochen = wochenReihe(US.zeitraum === 'alle' ? (alle[0] || {}).datum : ab), aktW = wochenStart(new Date()).getTime();
+  const wSumme = new Map(); imZr.forEach(s => { const k = wochenStart(new Date(s.datum)).getTime(); wSumme.set(k, (wSumme.get(k) || 0) + s.summe); });
+  const wDaten = wochen.map(w => ({label: new Date(w).toLocaleDateString('de-DE', {day:'numeric', month:'numeric'}), wert: wSumme.get(w) || 0, hervor: w === aktW}));
+  const wInfo = wochen.map((w, i) => `Woche ab ${new Date(w).toLocaleDateString('de-DE')}: ${einheitText(m, wDaten[i].wert)}`);
+  const sInfo = imZr.map(s => `${datumKurz(s.datum)}: ${einheitText(m, s.summe)} · ${s.saetze.length} ${s.saetze.length === 1 ? 'Satz' : 'Sätze'} (${s.saetze.map(x => (seiteKurz(x.s) ? seiteKurz(x.s) + ' ' : '') + x.w).join(' · ')})${rekorde.has(s.key) ? ' · ⭐ Rekord' : ''}`);
+  const zuletzt = alle.length ? alle[alle.length - 1].datum : null;
+  el.innerHTML = `
+    <div class="kopf"><button class="icon-btn" id="us-zur">${I.zurueck}</button>${thumb(ex)}<div style="flex:1;min-width:0"><h1 style="font-size:1.3rem">${esc(ex.name)}</h1><div class="sub">${ex.kategorien.map(k => kat(k).emoji).join(' ')} · 📈 Statistik</div></div></div>
+    ${modi.length > 1 ? `<div class="segment us-modus">${modi.map(x => `<button class="${x === m ? 'an' : ''}" data-modus="${x}">${x === 'wdh' ? 'Wdh.' : 'Sekunden'}</button>`).join('')}</div>` : ''}
+    <div class="segment us-zr">${Object.entries(ZEITRAEUME).map(([k, [t]]) => `<button class="${k === US.zeitraum ? 'an' : ''}" data-zr="${k}">${t}</button>`).join('')}</div>
+    <div class="stat-kacheln">
+      <div><b>${m === 'zeit' ? fmtSek(summe(imZr)) : summe(imZr).toLocaleString('de-DE')}</b><span>${m === 'zeit' ? 'Sekunden' : 'Wdh.'} im Zeitraum</span><small>insgesamt ${m === 'zeit' ? fmtSek(summe(alle)) : summe(alle).toLocaleString('de-DE')}</small></div>
+      <div><b>${imZr.length}</b><span>Sessions</span><small>insgesamt ${alle.length}</small></div>
+      <div><b>${saetze(imZr)}</b><span>Sätze</span><small>insgesamt ${saetze(alle)}</small></div>
+      <div><b>${zuletzt ? new Date(zuletzt).toLocaleDateString('de-DE', {day:'numeric', month:'numeric'}) : '–'}</b><span>zuletzt</span><small>${zuletzt ? new Date(zuletzt).toLocaleDateString('de-DE', {weekday:'long'}) : ''}</small></div>
+    </div>
+    <div class="card rekorde">
+      <div>🏆 <b>${m === 'zeit' ? 'Längste Haltezeit' : 'Bester Satz'}</b><span>${bestSatz ? `${einheitText(m, bestSatz.w)} · ${new Date(bestSatz.d).toLocaleDateString('de-DE')}` : '–'}</span></div>
+      <div>🏆 <b>${m === 'zeit' ? 'Meiste Sekunden pro Session' : 'Beste Session'}</b><span>${bestSession ? `${einheitText(m, bestSession.summe)} · ${new Date(bestSession.datum).toLocaleDateString('de-DE')}` : '–'}</span></div>
+    </div>
+    <div class="card"><h3>Pro Woche</h3>${balkenSvg(wDaten, 'us-info-w')}<p class="graph-info" id="us-info-w">Tippe auf einen Balken.</p></div>
+    <div class="card"><h3>Pro Session</h3>${linienSvg(imZr, rekorde, 'us-info-s')}
+      <p class="graph-legende"><i style="background:var(--accent)"></i> Summe <i class="gestrichelt"></i> bester Satz · ⭐ neuer Rekord</p>
+      <p class="graph-info" id="us-info-s">Tippe auf einen Punkt.</p></div>
+    <div class="card"><h3>Letzte Sessions</h3>${alle.length ? alle.slice(-15).reverse().map(s => `<div class="sess-zeile"><span>${datumKurz(s.datum)}</span>
+      <b>${s.saetze.map(x => (seiteKurz(x.s) ? seiteKurz(x.s) + ' ' : '') + (m === 'zeit' ? x.w + ' s' : x.w)).join(' · ')} = ${m === 'zeit' ? s.summe + ' s' : s.summe}</b></div>`).join('') : '<p class="info-text">Noch keine Einträge.</p>'}</div>`;
+  el.querySelector('#us-zur').onclick = zurueck;
+  el.querySelectorAll('[data-zr]').forEach(b => b.onclick = () => { US.zeitraum = b.dataset.zr; renderUebungStat(); });
+  el.querySelectorAll('[data-modus]').forEach(b => b.onclick = () => { US.modus = b.dataset.modus; renderUebungStat(); });
+  graphBinden(el, {'us-info-w':wInfo, 'us-info-s':sInfo});
+}
+
+/* Verlauf-Reiter „📈 Übungen“: alle Übungen mit Einträgen, nach Sessions sortiert, mit Suche */
+let V_TAB = 'trainings', V_SUCHE = '', UE_ZR = '3m', UE_M_INFO = [];
+function statUebungenListe(){
+  return Object.keys(LEISTUNG).map(exById).filter(Boolean).map(ex => {
+    const m = uebungModi(ex.id)[0], ss = uebungSessions(ex.id, m);
+    return {ex, m, sessions:ss.length, summe:ss.reduce((n, s) => n + s.summe, 0), zuletzt: ss.length ? ss[ss.length - 1].datum : 0};
+  }).filter(x => x.sessions).sort((a, b) => b.sessions - a.sessions || b.zuletzt - a.zuletzt);
+}
+function verlaufUebungen(){
+  const q = V_SUCHE.toLowerCase(), liste = statUebungenListe().filter(x => !q || x.ex.name.toLowerCase().includes(q));
+  return `<input class="suche" id="v-suche" placeholder="Übung suchen …" value="${esc(V_SUCHE)}" autocomplete="off">
+    <div class="ex-liste">${liste.map(x => `<button class="ex" data-stat="${esc(x.ex.id)}">${thumb(x.ex)}<div class="info"><b>${esc(x.ex.name)}</b>
+      <span>${x.sessions} ${x.sessions === 1 ? 'Session' : 'Sessions'} · ${einheitText(x.m, x.summe)} · zuletzt ${new Date(x.zuletzt).toLocaleDateString('de-DE')}</span></div><span class="pfeil-klein">📈</span></button>`).join('')
+      || `<div class="leer-box"><span class="em">📈</span>${q ? 'Keine Übung gefunden' : 'Noch keine eingetragenen Leistungen. Sie entstehen bei Wdh.-Übungen („Fertig – eintragen“), Zeit-Übungen im Timer und im freien Training.'}</div>`}</div>`;
+}
+/* Verlauf-Reiter „📊 Überblick“ */
+function verlaufUeberblick(){
+  const ab = zeitraumStart(UE_ZR), v = VERLAUF.filter(x => trainingsStart(x).getTime() >= ab);
+  // pro Monat
+  const erster = v.length ? Math.min(...v.map(x => trainingsStart(x).getTime())) : Date.now();
+  const start = new Date(UE_ZR === 'alle' ? erster : ab); start.setDate(1); start.setHours(0, 0, 0, 0);
+  const monate = []; for(let d = new Date(start); d <= new Date() && monate.length < 120; d.setMonth(d.getMonth() + 1)) monate.push(new Date(d));
+  const mKey = d => d.getFullYear() * 12 + d.getMonth();
+  const mDaten = monate.map(mo => { const e = v.filter(x => mKey(trainingsStart(x)) === mKey(mo));
+    return {label: mo.toLocaleDateString('de-DE', {month:'short'}), wert: Math.round(e.reduce((n, x) => n + (x.dauer || 0), 0) / 60), anzahl:e.length, hervor: mKey(mo) === mKey(new Date())}; });
+  const mInfo = UE_M_INFO = monate.map((mo, i) => `${mo.toLocaleDateString('de-DE', {month:'long', year:'numeric'})}: ${mDaten[i].wert} Min · ${mDaten[i].anzahl} ${mDaten[i].anzahl === 1 ? 'Training' : 'Trainings'}`);
+  // Kategorien
+  const kz = {}; v.forEach(x => trainingKats(x).forEach(k => { if(HAUPT.some(h => h.id === k)) kz[k] = (kz[k] || 0) + 1; }));
+  const kSumme = Object.values(kz).reduce((n, x) => n + x, 0) || 1;
+  const kListe = Object.entries(kz).sort((a, b) => b[1] - a[1]);
+  // Top 10 Übungen (Sessions im Zeitraum)
+  const top = Object.keys(LEISTUNG).map(exById).filter(Boolean).map(ex => {
+    const m = uebungModi(ex.id)[0], ss = uebungSessions(ex.id, m).filter(s => s.datum >= ab);
+    return {ex, m, n:ss.length, summe:ss.reduce((n, s) => n + s.summe, 0)};
+  }).filter(x => x.n).sort((a, b) => b.n - a.n).slice(0, 10);
+  // Trainingsarten
+  const ARTEN = [['zufall', '🎲 Zufall'], ['plan', '📋 Plan'], ['frei', '✍️ Frei'], ['abenteuer', '🌳 Abenteuer']];
+  const aGesamt = v.length || 1;
+  return `<div class="segment us-zr">${['3m', '1j', 'alle'].map(k => `<button class="${k === UE_ZR ? 'an' : ''}" data-uezr="${k}">${ZEITRAEUME[k][0]}</button>`).join('')}</div>
+    <div class="stat-kacheln drei"><div><b>${v.length}</b><span>Trainings</span></div><div><b>${Math.round(v.reduce((n, x) => n + (x.dauer || 0), 0) / 60)}</b><span>Minuten</span></div>
+      <div><b>${v.length ? Math.round(v.reduce((n, x) => n + (x.dauer || 0), 0) / 60 / v.length) : 0}</b><span>Min. pro Training</span></div></div>
+    <div class="card"><h3>Pro Monat</h3>${balkenSvg(mDaten, 'ue-info-m', 'var(--sage)')}
+      <div class="monat-anzahl">${mDaten.map(x => `<span>${x.anzahl || ''}</span>`).join('')}</div>
+      <p class="graph-legende">Balken = Minuten · Zahl darunter = Trainings</p><p class="graph-info" id="ue-info-m">Tippe auf einen Monat.</p></div>
+    <div class="card"><h3>Kategorien</h3>${kListe.length ? kListe.map(([k, n]) => `<div class="hbalken"><span>${kat(k).emoji} ${k}</span>
+      <div><i style="width:${(100 * n / kListe[0][1]).toFixed(1)}%;background:${kat(k).farbe}"></i></div><b>${Math.round(100 * n / kSumme)} %</b></div>`).join('') : '<p class="info-text">Noch keine Daten.</p>'}</div>
+    <div class="card"><h3>Top 10 Übungen</h3>${top.length ? top.map((x, i) => `<button class="top-zeile" data-stat="${esc(x.ex.id)}"><span class="nr">${i + 1}</span><b>${esc(x.ex.name)}</b>
+      <span>${x.n} × · ${einheitText(x.m, x.summe)}</span></button>`).join('') : '<p class="info-text">Noch keine eingetragenen Leistungen.</p>'}</div>
+    <div class="card"><h3>Trainingsarten</h3>${ARTEN.map(([a, t]) => { const e = v.filter(x => x.art === a), n = e.length;
+      return `<div class="hbalken"><span>${t}</span><div><i style="width:${(100 * n / aGesamt).toFixed(1)}%"></i></div><b>${n} · ${Math.round(e.reduce((s, x) => s + (x.dauer || 0), 0) / 60)} Min</b></div>`; }).join('')}</div>`;
+}
+
 /* ---------- Freies Training ---------- */
 let FREI = laden('frei.'+PROFIL, null);   // {start, ids:[], eintraege:[{id,m,w,d}]}
 let FREI_UHR = null;
@@ -2895,7 +3159,7 @@ async function freiEintragen(id){
   if(v === null || !v || !FREI) return;
   const d = Date.now();
   FREI.eintraege.push({id, m:w.modus, w:v, d}); freiSpeichern();
-  leistungEintragen(id, w.modus, v, undefined, d);
+  leistungEintragen(id, w.modus, v, undefined, d, FREI.start);
   renderFrei(); toast(`${ex.name}: ${lText(w.modus, v)} eingetragen`);
 }
 async function freiBeendenFragen(){
@@ -3002,7 +3266,7 @@ let PEDIT = null;
 function renderPlanEdit(arg){
   if(arg && (!PEDIT || PEDIT.token !== arg.token)){
     const p = arg.id ? PLAENE.find(x => x.id === arg.id) : null;
-    PEDIT = p ? {id:p.id, name:p.name, runden:p.runden || 1, pause:p.pause || S.pause, items:(p.items || []).map(x => Object.assign({}, x)), neu:false, quelle:p.quelle, art:p.art, token:arg.token}
+    PEDIT = p ? {id:p.id, name:p.name, runden:p.runden || 1, pause:p.pause || S.pause, rundenpause:p.rundenpause || null, items:(p.items || []).map(x => Object.assign({}, x)), neu:false, quelle:p.quelle, art:p.art, token:arg.token}
               : {id:null, name:'', runden:3, pause:S.pause, items:[], neu:true, art:arg.art, token:arg.token};
   }
   if(!PEDIT) return;
@@ -3017,6 +3281,8 @@ function renderPlanEdit(arg){
         <div class="stepper"><button data-st="runden" data-d="-1">−</button><span>${PEDIT.runden} ×</span><button data-st="runden" data-d="1">+</button></div></div>
       <div class="einst"><div><b>Pause</b><small>Zwischen den Übungen</small></div>
         <div class="stepper"><button data-st="pause" data-d="-5">−</button><span>${PEDIT.pause} s</span><button data-st="pause" data-d="5">+</button></div></div>
+      ${PEDIT.runden > 1 ? `<div class="einst"><div><b>Rundenpause</b><small>Zwischen den Runden</small></div>
+        <div class="stepper"><button data-st="rundenpause" data-d="-5">−</button><span>${PEDIT.rundenpause || PEDIT.pause} s</span><button data-st="rundenpause" data-d="5">+</button></div></div>` : ''}
     </div>
     <div class="card"><h3>Übungen <span class="muted" style="font-weight:700">· ${PEDIT.items.length}${PEDIT.items.length ? ` · ca. ${Math.max(1, Math.round(info.sek/60))} Min` : ''}</span></h3>
       ${PEDIT.items.map((it, i) => {
@@ -3034,7 +3300,7 @@ function renderPlanEdit(arg){
   el.querySelector('#pe-name').oninput = e => PEDIT.name = e.target.value;
   el.querySelectorAll('[data-st]').forEach(b => b.onclick = () => {
     const k = b.dataset.st, d = +b.dataset.d;
-    PEDIT[k] = k === 'runden' ? Math.min(20, Math.max(1, PEDIT[k] + d)) : Math.min(300, Math.max(5, PEDIT[k] + d));
+    PEDIT[k] = k === 'runden' ? Math.min(20, Math.max(1, PEDIT[k] + d)) : k === 'rundenpause' ? Math.min(120, Math.max(10, (PEDIT.rundenpause || PEDIT.pause) + d)) : Math.min(300, Math.max(5, PEDIT[k] + d));
     renderPlanEdit();
   });
   el.querySelectorAll('[data-hoch]').forEach(b => b.onclick = () => { const i = +b.dataset.hoch; [PEDIT.items[i-1], PEDIT.items[i]] = [PEDIT.items[i], PEDIT.items[i-1]]; renderPlanEdit(); });
@@ -3051,7 +3317,8 @@ function renderPlanEdit(arg){
   el.querySelector('#pe-save').onclick = async () => {
     if(!PEDIT.name.trim()){ toast('Bitte einen Namen eingeben'); el.querySelector('#pe-name').focus(); return; }
     if(!PEDIT.items.length){ toast('Bitte mindestens eine Übung hinzufügen'); return; }
-    const p = {id:PEDIT.id || neueId('p'), name:PEDIT.name.trim(), profil:PROFIL, runden:PEDIT.runden, pause:PEDIT.pause, items:PEDIT.items, geaendert:Date.now()};
+    const p = {id:PEDIT.id || neueId('p'), name:PEDIT.name.trim(), profil:PROFIL, runden:PEDIT.runden, pause:PEDIT.pause,
+               rundenpause: PEDIT.runden > 1 && PEDIT.rundenpause ? PEDIT.rundenpause : undefined, items:PEDIT.items, geaendert:Date.now()};
     planLokalSpeichern(p); await bauePool();
     if(PLAN && PLAN.planId === p.id) PLAN = planAusGespeichert(p);
     toast(PEDIT.neu ? 'Plan angelegt' : 'Plan gespeichert');
@@ -3201,6 +3468,7 @@ function renderEdit(arg){
     <div class="feld"><label>Beschreibung</label><textarea id="e-besch" placeholder="Wie geht die Übung? Worauf achten?">${esc(EDIT.beschreibung)}</textarea></div>
     <div class="feld"><button class="schalter" id="e-seit"><div>Einseitige Übung<small>Läuft links und rechts direkt hintereinander</small></div><span class="toggle ${EDIT.einseitig?'an':''}"></span></button></div>
     <button class="btn" id="e-save" style="margin-top:8px">Speichern</button>
+    ${EDIT.id && (LEISTUNG[EDIT.id] || []).length ? `<button class="btn zweit" id="e-stat" style="margin-top:10px">📈 Statistik</button>` : ''}
     ${EDIT.neu ? '' : `<button class="btn gefahr" id="e-del" style="margin-top:10px">${I.muell} Übung löschen</button>`}`;
   renderBilder(); renderWerte();
   el.querySelector('#e-zur').onclick = zurueck;
@@ -3228,6 +3496,7 @@ function renderEdit(arg){
   });
   el.querySelector('#e-seit').onclick = () => { EDIT.einseitig = !EDIT.einseitig; el.querySelector('#e-seit .toggle').classList.toggle('an', EDIT.einseitig); };
   el.querySelector('#e-save').onclick = speichereEdit;
+  const est = el.querySelector('#e-stat'); if(est) est.onclick = () => navigiere('uebungstat', true, {id:EDIT.id});
   const del = el.querySelector('#e-del'); if(del) del.onclick = loescheEdit;
 }
 function renderWerte(){
@@ -3716,7 +3985,7 @@ async function exportieren(){
     }
     liste.push({id:ex.id, name:ex.name, kategorien:ex.kategorien, geraete:ex.geraete, staerke:ex.staerke, profile:ex.profile, werte:ex.werte, beschreibung:ex.beschreibung||'', einseitig:!!ex.einseitig, bilder:pfade, geaendert:ex.geaendert||0});
   }
-  const plaene = PLAENE.map(p => Object.assign({id:p.id, name:p.name, profil:p.profil}, p.art === 'frei' ? {art:'frei'} : {runden:p.runden, pause:p.pause}, {items:p.items, geaendert:p.geaendert||0}));
+  const plaene = PLAENE.map(p => Object.assign({id:p.id, name:p.name, profil:p.profil}, p.art === 'frei' ? {art:'frei'} : {runden:p.runden, pause:p.pause, rundenpause:p.rundenpause}, {items:p.items, geaendert:p.geaendert||0}));
   const json = {app:'FlivFit', stand:new Date().toISOString(), uebungen:liste, plaene};
   files.unshift({name:'data/uebungen.json', data:new TextEncoder().encode(JSON.stringify(json, null, 2))});
   const blob = zip(files);
@@ -3745,6 +4014,18 @@ async function exportieren(){
 /* ---------- Verlauf ---------- */
 function renderVerlauf(){
   const el = $('#s-verlauf');
+  const reiter = `<div class="modus-tabs v-tabs">${[['trainings','Trainings'],['uebungen','📈 Übungen'],['ueberblick','📊 Überblick']].map(([k, t]) => `<button class="${V_TAB===k?'an':''}" data-vtab="${k}">${t}</button>`).join('')}</div>`;
+  const kopf = `<div class="kopf"><div style="flex:1"><h1>Verlauf</h1><div class="sub">Trainings von ${esc(PROFIL)} ${profilInfo(PROFIL).emoji}</div></div><button class="btn klein zweit" id="v-abzeichen">🏅 Abzeichen</button></div>`;
+  if(V_TAB !== 'trainings'){
+    el.innerHTML = kopf + reiter + (V_TAB === 'uebungen' ? verlaufUebungen() : verlaufUeberblick());
+    el.querySelector('#v-abzeichen').onclick = () => navigiere('abzeichen');
+    el.querySelectorAll('[data-vtab]').forEach(b => b.onclick = () => { V_TAB = b.dataset.vtab; renderVerlauf(); });
+    el.querySelectorAll('[data-stat]').forEach(b => b.onclick = () => navigiere('uebungstat', true, {id:b.dataset.stat}));
+    el.querySelectorAll('[data-uezr]').forEach(b => b.onclick = () => { UE_ZR = b.dataset.uezr; renderVerlauf(); });
+    const su = el.querySelector('#v-suche'); if(su) su.oninput = e => { V_SUCHE = e.target.value; const pos = e.target.selectionStart; renderVerlauf(); const n = $('#v-suche'); n.focus(); n.setSelectionRange(pos, pos); };
+    if(V_TAB === 'ueberblick') graphBinden(el, {'ue-info-m': UE_M_INFO});
+    return;
+  }
   const ws = wochenStart(new Date());
   const tage = ['Mo','Di','Mi','Do','Fr','Sa','So'];
   const heute = (new Date().getDay() + 6) % 7;
@@ -3757,7 +4038,7 @@ function renderVerlauf(){
   let serie = 0; { const x = new Date(ws); for(;;){ const a = x.getTime(), b = a + 7*864e5; if(VERLAUF.some(v => { const t = new Date(v.datum).getTime(); return t >= a && t < b; })){ serie++; x.setDate(x.getDate()-7); } else break; } }
   const artIcon = v => v.art === 'frei' ? '✍️ ' : v.art === 'plan' ? '📋 ' : '';   // Abenteuer: 🌳 steht schon im Titel
   el.innerHTML = `
-    <div class="kopf"><div style="flex:1"><h1>Verlauf</h1><div class="sub">Trainings von ${esc(PROFIL)} ${profilInfo(PROFIL).emoji}</div></div><button class="btn klein zweit" id="v-abzeichen">🏅 Abzeichen</button></div>
+    ${kopf}${reiter}
     <div class="card"><h3>Diese Woche</h3>
       <div class="balken">${tage.map((t, i) => `<div><em>${min[i] || ''}</em><i class="${i===heute?'heute':''} ${min[i]?'':'null'}" style="height:${min[i] ? Math.max(8, 100*min[i]/maxM) : 6}%"></i><span>${t}</span></div>`).join('')}</div>
       <div class="stats" style="margin-top:12px">
@@ -3776,6 +4057,7 @@ function renderVerlauf(){
       }).join('') : `<div class="leer-box"><span class="em">🌱</span>Noch keine Trainings. Dein erstes wartet!</div>`}
     </div>`;
   el.querySelector('#v-abzeichen').onclick = () => navigiere('abzeichen');
+  el.querySelectorAll('[data-vtab]').forEach(b => b.onclick = () => { V_TAB = b.dataset.vtab; renderVerlauf(); });
   el.querySelectorAll('[data-weg]').forEach(b => b.onclick = async () => {
     if(await frage('Eintrag löschen?', 'Dieses Training wird aus dem Verlauf entfernt.', 'Löschen', 'Abbrechen', true)){
       VERLAUF.splice(+b.dataset.weg, 1); vSpeichern(); renderVerlauf();
@@ -3795,13 +4077,14 @@ function renderEinstellungen(){
   const el = $('#s-einstellungen');
   const stepper = (key, min, max, step, label, sub) => `
     <div class="einst"><div><b>${label}</b><small>${sub}</small></div>
-      <div class="stepper"><button data-s="${key}" data-d="-${step}" data-min="${min}" data-max="${max}">−</button><span>${fmtSek(S[key])}</span><button data-s="${key}" data-d="${step}" data-min="${min}" data-max="${max}">+</button></div></div>`;
+      <div class="stepper"><button data-s="${key}" data-d="-${step}" data-min="${min}" data-max="${max}">−</button><span>${fmtSek(key === 'rundenpause' ? rundenPause() : S[key])}</span><button data-s="${key}" data-d="${step}" data-min="${min}" data-max="${max}">+</button></div></div>`;
   const schalter = (key, label, sub) => `<div class="einst"><div><b>${label}</b><small>${sub}</small></div><span class="toggle ${S[key]?'an':''}" data-t="${key}"></span></div>`;
   el.innerHTML = `
     <div class="kopf"><button class="icon-btn" id="s-zur">${I.zurueck}</button><div style="flex:1"><h1>Einstellungen</h1><div class="sub">Profil ${esc(PROFIL)} ${profilInfo(PROFIL).emoji}</div></div></div>
     <div class="card"><h3>⏱ Timer</h3>
       ${stepper('uebungDauer', 10, 180, 5, 'Übungsdauer', 'Standard für Zeit-Übungen ohne eigenen Wert')}
       ${stepper('pause', 5, 90, 5, 'Pause', 'Zwischen zwei Übungen im Zufallstraining')}
+      ${stepper('rundenpause', 10, 120, 5, 'Rundenpause', 'Zwischen den Runden im Zufallstraining (Standard: Pause × 1,5)')}
       ${stepper('wechsel', 3, 20, 1, 'Seitenwechsel', 'Bei einseitigen Übungen')}
       ${stepper('freiPause', 10, 300, 5, 'Pausen-Uhr (frei)', 'Startwert im freien Training')}
     </div>
@@ -3823,7 +4106,8 @@ function renderEinstellungen(){
     <div class="version">FlivFit v${APP_VERSION}${REPO.stand ? ` · Übungsstand ${new Date(REPO.stand).toLocaleDateString('de-DE')}, ${new Date(REPO.stand).toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'})}` : ''}</div>`;
   el.querySelector('#s-zur').onclick = zurueck;
   el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => {
-    const k = b.dataset.s; S[k] = Math.min(+b.dataset.max, Math.max(+b.dataset.min, S[k] + (+b.dataset.d)));
+    const k = b.dataset.s, basis = k === 'rundenpause' ? rundenPause() : S[k];
+    S[k] = Math.min(+b.dataset.max, Math.max(+b.dataset.min, basis + (+b.dataset.d)));
     sSpeichern(); b.parentElement.querySelector('span').textContent = fmtSek(S[k]);
   });
   el.querySelectorAll('[data-t]').forEach(t => t.onclick = () => { const k = t.dataset.t; S[k] = !S[k]; sSpeichern(); t.classList.toggle('an', S[k]); });
@@ -3838,7 +4122,7 @@ function renderEinstellungen(){
 
 /* ---------- Start ---------- */
 const RENDER = {home:renderHome, plan:renderPlan, fertig:renderFertig, uebungen:renderUebungen, edit:renderEdit, verlauf:renderVerlauf,
-                einstellungen:renderEinstellungen, auswahl:renderAuswahl, frei:renderFrei, planedit:renderPlanEdit, freundebuch:renderFreundebuch, laden:renderLaden, ausruestung:renderAusruestung, abzeichen:renderAbzeichen};
+                einstellungen:renderEinstellungen, auswahl:renderAuswahl, frei:renderFrei, planedit:renderPlanEdit, freundebuch:renderFreundebuch, laden:renderLaden, ausruestung:renderAusruestung, abzeichen:renderAbzeichen, uebungstat:renderUebungStat};
 document.querySelectorAll('.nav button').forEach(b => {
   const k = b.dataset.nav;
   b.innerHTML = {home:I.home + 'Training', uebungen:I.liste + 'Übungen', verlauf:I.verlauf + 'Verlauf'}[k];
