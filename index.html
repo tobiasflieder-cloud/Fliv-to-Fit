@@ -24,6 +24,12 @@
   --butter:#F6E3A9; --rose:#F3C6CF; --lav:#DCD0EC; --sky:#CBDFEC;
   --r:22px; --shadow:0 6px 20px rgba(160,110,80,.10), 0 1px 3px rgba(160,110,80,.08);
   --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px);
+  /* Oberflächen (v1.13: alle normalen UI-Farben laufen über Variablen, damit das Design „Frost Mono“ überall greift) */
+  --flaeche:#F6EDE4; --flaeche2:#F1E5D9; --flaeche3:#F8F0E7; --flaeche-zart:#F1E6DC; --flaeche-zart2:#EFE4DA; --flaeche-hell:#FFF8F3;
+  --hinweis-bg:#FDF0D6; --gefahr-bg:#fff0ec; --gefahr:#C2553A; --aus:#E6D9CD; --rand-gestrichelt:#E3CDBE; --nav-bg:rgba(255,252,248,.95);
+  --btn-schatten:rgba(227,137,106,.35); --muted2:#B3A39B; --orange:#FF6B3D;
+  --graph-balken:var(--peach); --graph-hervor:var(--accent); --graph-linie2:var(--sage-d);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,ui-rounded,system-ui,sans-serif;font-size:16px;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
@@ -40,10 +46,10 @@ h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.01em}
 .kopf .sub{font-size:.95rem;color:var(--muted);font-weight:600;margin-top:2px}
 .icon-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--card);box-shadow:var(--shadow);flex:none}
 .icon-btn svg{width:22px;height:22px}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px 20px;border-radius:18px;font-weight:800;font-size:1.05rem;background:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(227,137,106,.35);transition:transform .1s}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px 20px;border-radius:18px;font-weight:800;font-size:1.05rem;background:var(--accent);color:#fff;box-shadow:0 6px 16px var(--btn-schatten);transition:transform .1s}
 .btn:active{transform:scale(.97)}
 .btn.zweit{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
-.btn.gefahr{background:#fff0ec;color:#C2553A;box-shadow:none}
+.btn.gefahr{background:var(--gefahr-bg);color:var(--gefahr);box-shadow:none}
 .btn.klein{padding:10px 14px;font-size:.92rem;width:auto;border-radius:14px}
 .btn svg{width:20px;height:20px}
 .reihe{display:flex;gap:10px}
@@ -51,26 +57,26 @@ h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.01em}
 
 /* Chips */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{padding:10px 16px;border-radius:999px;background:#F6EDE4;font-weight:700;font-size:.95rem;transition:all .15s;border:2px solid transparent}
+.chip{padding:10px 16px;border-radius:999px;background:var(--flaeche);font-weight:700;font-size:.95rem;transition:all .15s;border:2px solid transparent}
 .chip.an{background:var(--peach);border-color:var(--accent);color:var(--accent-d)}
 .zeit-chips{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .zeit-chips .chip{padding:12px 0;text-align:center;border-radius:16px;font-size:1.1rem}
 .zeit-chips .chip small{display:block;font-size:.7rem;font-weight:600;opacity:.7;margin-top:-2px}
-.mix{display:flex;align-items:center;gap:14px;width:100%;padding:14px;border-radius:18px;background:#F6EDE4;border:2px solid transparent;text-align:left;margin-bottom:12px;transition:all .15s}
+.mix{display:flex;align-items:center;gap:14px;width:100%;padding:14px;border-radius:18px;background:var(--flaeche);border:2px solid transparent;text-align:left;margin-bottom:12px;transition:all .15s}
 .mix.an{background:linear-gradient(120deg,var(--peach),var(--butter));border-color:var(--accent)}
 .mix .em{font-size:1.6rem;width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.6);display:grid;place-items:center}
 .mix b{display:block;font-size:1rem}
 .mix span{font-size:.85rem;color:var(--muted);font-weight:600}
 .kat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.kat{padding:12px 6px;border-radius:16px;background:#F6EDE4;font-weight:700;font-size:.9rem;text-align:center;border:2px solid transparent;transition:all .15s;position:relative}
+.kat{padding:12px 6px;border-radius:16px;background:var(--flaeche);font-weight:700;font-size:.9rem;text-align:center;border:2px solid transparent;transition:all .15s;position:relative}
 .kat .em{display:block;font-size:1.5rem;margin-bottom:2px}
 .kat.an{border-color:var(--accent);background:var(--kf)}
 .kat .anz{position:absolute;top:6px;right:8px;font-size:.7rem;color:var(--muted)}
 .kat-grid .kat:last-child:nth-child(3n+1){grid-column:span 3}
-.profil-wahl{display:flex;background:#F1E5D9;border-radius:999px;padding:4px;gap:2px}
+.profil-wahl{display:flex;background:var(--flaeche2);border-radius:999px;padding:4px;gap:2px}
 .profil-wahl button{padding:8px 14px;border-radius:999px;font-weight:800;font-size:.92rem;color:var(--muted);transition:all .15s}
 .profil-wahl button.an{background:var(--card);color:var(--ink);box-shadow:0 2px 6px rgba(160,110,80,.18)}
-.segment{display:flex;background:#F6EDE4;border-radius:999px;padding:4px;gap:2px;flex:none}
+.segment{display:flex;background:var(--flaeche);border-radius:999px;padding:4px;gap:2px;flex:none}
 .segment button{padding:7px 11px;border-radius:999px;font-weight:800;font-size:.82rem;color:var(--muted)}
 .segment button.an{background:#fff;color:var(--accent-d);box-shadow:0 1px 3px rgba(0,0,0,.1)}
 .profil-schalter{display:flex;gap:8px}
@@ -82,7 +88,7 @@ h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.01em}
 .woche-mini small{display:block;font-weight:600;color:var(--muted);font-size:.82rem}
 
 /* Bottom-Nav */
-.nav{position:fixed;left:12px;right:12px;bottom:calc(var(--sb) + 12px);background:rgba(255,252,248,.95);backdrop-filter:blur(10px);border-radius:24px;box-shadow:0 8px 30px rgba(160,110,80,.18);display:none;padding:8px;z-index:20}
+.nav{position:fixed;left:12px;right:12px;bottom:calc(var(--sb) + 12px);background:var(--nav-bg);backdrop-filter:blur(10px);border-radius:24px;box-shadow:0 8px 30px rgba(160,110,80,.18);display:none;padding:8px;z-index:20}
 body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=verlauf] .nav{display:flex}
 .nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;border-radius:18px;font-size:.75rem;font-weight:700;color:var(--muted)}
 .nav button svg{width:24px;height:24px}
@@ -91,7 +97,7 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 /* Übungsliste */
 .ex-liste{display:flex;flex-direction:column;gap:10px}
 .ex{display:flex;align-items:center;gap:12px;padding:10px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);text-align:left;width:100%}
-.thumb{width:58px;height:58px;border-radius:14px;flex:none;object-fit:cover;display:grid;place-items:center;font-size:1.6rem;background:#eee}
+.thumb{width:58px;height:58px;border-radius:14px;flex:none;object-fit:cover;display:grid;place-items:center;font-size:1.6rem;background:var(--flaeche)}
 .ex .info{flex:1;min-width:0}
 .ex .info b{display:block;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ex .info span{font-size:.82rem;color:var(--muted);font-weight:600}
@@ -100,7 +106,7 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 .filter{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 6px;padding:2px 18px 8px;scrollbar-width:none}
 .filter::-webkit-scrollbar{display:none}
 .filter .chip{white-space:nowrap;flex:none;padding:8px 14px;font-size:.88rem}
-.hinweis{display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;background:#FDF0D6;margin-bottom:14px;font-weight:600;font-size:.9rem}
+.hinweis{display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;background:var(--hinweis-bg);margin-bottom:14px;font-weight:600;font-size:.9rem}
 .hinweis .em{font-size:1.4rem}
 .hinweis button{margin-left:auto}
 .leer-box{text-align:center;padding:30px 20px;color:var(--muted);font-weight:600}
@@ -118,24 +124,24 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 .kat-wahl .kat .em{font-size:1.25rem}
 .schalter{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:16px;background:#fff;border:2px solid var(--line);width:100%;text-align:left;font-weight:700}
 .schalter small{display:block;font-weight:600;color:var(--muted);font-size:.8rem}
-.toggle{width:50px;height:30px;border-radius:999px;background:#E6D9CD;position:relative;flex:none;transition:background .2s}
+.toggle{width:50px;height:30px;border-radius:999px;background:var(--aus);position:relative;flex:none;transition:background .2s}
 .toggle::after{content:'';position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:left .2s}
 .toggle.an{background:var(--sage-d)}
 .toggle.an::after{left:23px}
 .bilder{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.bild{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#eee}
+.bild{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--flaeche)}
 .bild img,.bild video{width:100%;height:100%;object-fit:cover;display:block}
 .bild .vid{position:absolute;right:6px;top:6px;background:rgba(255,255,255,.9);border-radius:999px;font-size:.72rem;font-weight:800;padding:2px 7px}
-.bild .kaputt{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:8px;background:#FDF0D6;font-size:.72rem;font-weight:800;color:#8A6A1E}
+.bild .kaputt{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:8px;background:var(--hinweis-bg);font-size:.72rem;font-weight:800;color:#8A6A1E}
 .bild.fehler .kaputt{display:grid}
 .thumb-wrap{position:relative;flex:none;display:block}
 .thumb-wrap .play{position:absolute;right:3px;bottom:3px;font-size:.6rem;background:rgba(255,255,255,.9);border-radius:999px;padding:1px 5px;line-height:1.4}
 .bild .nr{position:absolute;left:6px;top:6px;background:rgba(255,255,255,.9);border-radius:999px;font-size:.72rem;font-weight:800;padding:2px 7px}
 .bild .akt{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:4px}
 .bild .akt button{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.92);font-weight:800;font-size:.85rem;display:grid;place-items:center}
-.fortschritt{height:12px;border-radius:999px;background:#F1E6DC;overflow:hidden;margin:6px 0 10px}
+.fortschritt{height:12px;border-radius:999px;background:var(--flaeche-zart);overflow:hidden;margin:6px 0 10px}
 .fortschritt div{height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .3s}
-.bild-neu{aspect-ratio:1;border-radius:16px;border:2px dashed #E3CDBE;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--accent-d);font-weight:800;font-size:.8rem;background:#FFF8F3}
+.bild-neu{aspect-ratio:1;border-radius:16px;border:2px dashed var(--rand-gestrichelt);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--accent-d);font-weight:800;font-size:.8rem;background:var(--flaeche-hell)}
 .bild-neu svg{width:28px;height:28px}
 
 /* Stepper / Einstellungen */
@@ -143,7 +149,7 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 .einst:last-child{border-bottom:0}
 .einst b{display:block;font-size:.98rem}
 .einst small{color:var(--muted);font-weight:600;font-size:.8rem}
-.stepper{display:flex;align-items:center;gap:6px;background:#F6EDE4;border-radius:999px;padding:4px;flex:none}
+.stepper{display:flex;align-items:center;gap:6px;background:var(--flaeche);border-radius:999px;padding:4px;flex:none}
 .stepper button{width:34px;height:34px;border-radius:50%;background:#fff;font-weight:800;font-size:1.2rem;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .stepper span{min-width:52px;text-align:center;font-weight:800}
 .einst .toggle{cursor:pointer}
@@ -201,7 +207,7 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 @keyframes puls{0%{transform:scale(1.25);color:var(--accent-d)}100%{transform:scale(1)}}
 .rund{width:64px;height:64px;border-radius:50%;background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center}
 .rund svg{width:28px;height:28px}
-.rund.gross{width:76px;height:76px;background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(227,137,106,.4)}
+.rund.gross{width:76px;height:76px;background:var(--accent);color:#fff;box-shadow:0 8px 20px var(--btn-schatten)}
 .rund.gross svg{width:34px;height:34px}
 .rund-txt{font-size:.72rem;font-weight:800;text-align:center;color:var(--muted);margin-top:4px}
 .pausiert-hinweis{position:absolute;inset:0;background:rgba(251,244,236,.75);display:none;place-items:center;font-weight:800;font-size:1.3rem;color:var(--accent-d);backdrop-filter:blur(2px)}
@@ -221,18 +227,18 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 .balken div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
 .balken i{width:100%;max-width:34px;border-radius:10px 10px 6px 6px;background:var(--peach);min-height:6px}
 .balken i.heute{background:var(--accent)}
-.balken i.null{background:#F1E6DC}
+.balken i.null{background:var(--flaeche-zart)}
 .balken span{font-size:.75rem;font-weight:800;color:var(--muted)}
 .balken em{font-style:normal;font-size:.7rem;font-weight:800;color:var(--accent-d);min-height:14px}
 .stats{display:flex;gap:10px}
-.stats div{flex:1;text-align:center;padding:10px;border-radius:16px;background:#F8F0E7}
+.stats div{flex:1;text-align:center;padding:10px;border-radius:16px;background:var(--flaeche3)}
 .stats b{display:block;font-size:1.3rem}
 .stats span{font-size:.75rem;color:var(--muted);font-weight:700}
 .eintrag{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .eintrag:last-child{border-bottom:0}
 .eintrag .tag{width:48px;height:48px;border-radius:14px;background:var(--peach);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1.05;flex:none}
 .eintrag .tag small{font-size:.65rem;font-weight:700}
-.eintrag .tag.halb{background:#EFE4DA}
+.eintrag .tag.halb{background:var(--flaeche-zart2)}
 .eintrag .info{flex:1;min-width:0}
 .eintrag b{display:block}
 .eintrag span{font-size:.82rem;color:var(--muted);font-weight:600}
@@ -253,7 +259,7 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 .toast.zeig{opacity:1;transform:translateX(-50%)}
 .version{text-align:center;color:var(--muted);font-size:.8rem;font-weight:600;margin-top:10px}
 /* ===== v1.2 ===== */
-.modus-tabs{display:flex;background:#F1E5D9;border-radius:18px;padding:4px;gap:4px;margin-bottom:16px}
+.modus-tabs{display:flex;background:var(--flaeche2);border-radius:18px;padding:4px;gap:4px;margin-bottom:16px}
 .modus-tabs button{flex:1;padding:11px 2px;border-radius:14px;font-weight:800;font-size:.8rem;color:var(--muted);white-space:nowrap}
 .modus-tabs button.an{background:var(--card);color:var(--ink);box-shadow:0 2px 6px rgba(160,110,80,.18)}
 .plan-karte{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);margin-bottom:10px}
@@ -265,7 +271,7 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 .info-text{color:var(--muted);font-weight:600;font-size:.92rem;line-height:1.45;margin:0 0 14px}
 .ikon-reihe{display:flex;gap:10px}
 .ikon-reihe .btn.zweit{flex:0 0 auto;width:auto;padding:16px}
-.wert-chip{display:inline-block;padding:4px 10px;border-radius:999px;background:#F6EDE4;font-weight:800;font-size:.8rem;color:var(--muted)}
+.wert-chip{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--flaeche);font-weight:800;font-size:.8rem;color:var(--muted)}
 .wert-chip.eigen{background:var(--peach);color:var(--accent-d)}
 .pe-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .pe-item:last-child{border-bottom:0}
@@ -273,7 +279,7 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 .pe-item .mitte{flex:1;min-width:0}
 .pe-item b{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pe-item .akt{display:flex;gap:4px}
-.pe-item .akt button{width:30px;height:30px;border-radius:50%;background:#F6EDE4;font-weight:800;font-size:.8rem;display:grid;place-items:center}
+.pe-item .akt button{width:30px;height:30px;border-radius:50%;background:var(--flaeche);font-weight:800;font-size:.8rem;display:grid;place-items:center}
 .pe-item .akt button svg{width:16px;height:16px}
 .unten-leiste{position:fixed;left:0;right:0;bottom:0;padding:14px 18px calc(var(--sb) + 14px);background:linear-gradient(transparent,var(--bg) 30%);display:flex;gap:10px;z-index:10}
 .unten-leiste .btn{flex:1}
@@ -283,7 +289,7 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 .wahl-item .info{flex:1;min-width:0}
 .wahl-item b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wahl-item span{font-size:.8rem;color:var(--muted);font-weight:600}
-.haken{width:30px;height:30px;border-radius:50%;border:2px solid #E3CDBE;display:grid;place-items:center;flex:none;font-weight:800;font-size:.85rem;color:#fff}
+.haken{width:30px;height:30px;border-radius:50%;border:2px solid var(--rand-gestrichelt);display:grid;place-items:center;flex:none;font-weight:800;font-size:.85rem;color:#fff}
 .wahl-item.an .haken{background:var(--accent);border-color:var(--accent)}
 .suche{width:100%;padding:12px 16px;border-radius:16px;border:2px solid var(--line);background:#fff;outline:none;font-size:1rem;margin-bottom:10px}
 /* Freies Training */
@@ -300,20 +306,20 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 .frei-karte .saetze i{font-style:normal;padding:3px 9px;border-radius:999px;background:var(--sage);font-weight:800;font-size:.8rem;color:#3F6139}
 .frei-karte.erledigt{background:#F1F7EE}
 .frei-karte .saetze i.aenderbar{cursor:pointer}
-.frei-karte .saetze i.offen{background:#fff;color:var(--muted);border:2px dashed #E3CDBE;font-weight:700}
+.frei-karte .saetze i.offen{background:#fff;color:var(--muted);border:2px dashed var(--rand-gestrichelt);font-weight:700}
 .frei-plan{padding:6px 8px 6px 6px}
 .frei-plan .fp-start{display:flex;align-items:center;gap:12px;flex:1;min-width:0;text-align:left;padding:8px}
 .frei-plan .fp-start b{display:block}
-.frei-plan .icon-btn.klein{width:38px;height:38px;box-shadow:none;background:#F6EDE4}
+.frei-plan .icon-btn.klein{width:38px;height:38px;box-shadow:none;background:var(--flaeche)}
 .frei-plan .icon-btn.klein svg{width:18px;height:18px}
 .saetze-stepper{margin-top:6px;width:max-content}
 .saetze-stepper button{width:30px;height:30px;font-size:1rem}
 .saetze-stepper span{min-width:64px;font-size:.88rem}
-.frei-karte .plus{width:42px;height:42px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 4px 10px rgba(227,137,106,.35)}
+.frei-karte .plus{width:42px;height:42px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 4px 10px var(--btn-schatten)}
 .frei-karte .plus svg{width:22px;height:22px}
 /* Zähler im Modal */
 .zaehler{display:flex;align-items:center;justify-content:center;gap:16px;margin:4px 0 22px}
-.zaehler button{width:58px;height:58px;border-radius:50%;background:#F6EDE4;font-size:1.8rem;font-weight:800}
+.zaehler button{width:58px;height:58px;border-radius:50%;background:var(--flaeche);font-size:1.8rem;font-weight:800}
 .zaehler input{width:120px;text-align:center;font-size:3rem;font-weight:800;border:0;background:none;outline:none;-moz-appearance:textfield;padding:0}
 .zaehler input::-webkit-outer-spin-button,.zaehler input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .zaehler small{display:block;text-align:center;color:var(--muted);font-weight:700;margin-top:-4px}
@@ -333,9 +339,9 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 .pw .stepper span{min-width:70px;font-size:.88rem}
 .pw .reset{font-size:.75rem;font-weight:800;color:var(--accent-d);padding:4px 6px}
 .leistung{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.leistung i{font-style:normal;padding:4px 10px;border-radius:999px;background:#F6EDE4;font-weight:700;font-size:.78rem}
+.leistung i{font-style:normal;padding:4px 10px;border-radius:999px;background:var(--flaeche);font-weight:700;font-size:.78rem}
 .leistung i.best{background:var(--butter)}
-#s-training .tr-pause-btn.fertig{background:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(227,137,106,.35);min-width:200px;padding:14px 18px;font-size:1.05rem}
+#s-training .tr-pause-btn.fertig{background:var(--accent);color:#fff;box-shadow:0 6px 16px var(--btn-schatten);min-width:200px;padding:14px 18px;font-size:1.05rem}
 .eintrag .details{display:block;font-size:.78rem;color:var(--ink);opacity:.75;font-weight:600;margin-top:2px}
 /* ===== v1.12: Statistiken, Runden ===== */
 .v-tabs button{font-size:.85rem}
@@ -353,13 +359,13 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 .rekorde div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding:6px 0;font-size:.92rem}
 .rekorde div span{margin-left:auto;font-weight:700;color:var(--accent-d);font-size:.88rem}
 .graph{display:block;width:100%;height:auto;overflow:visible}
-.graph .g-label{font:700 9px Nunito,sans-serif;fill:#9C8981}
+.graph .g-label{font:700 9px Nunito,sans-serif;fill:var(--muted)}
 .graph .balken-g.an rect:nth-child(2){stroke:var(--ink);stroke-width:1.5}
 .graph .punkt-g.an circle:last-child{r:6}
 .graph-info{text-align:center;font-weight:800;font-size:.85rem;margin:8px 0 0;min-height:1.2em}
 .graph-legende{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-size:.75rem;color:var(--muted);font-weight:700;margin:6px 0 0}
 .graph-legende i{display:inline-block;width:16px;height:3px;border-radius:2px}
-.graph-legende i.gestrichelt{background:repeating-linear-gradient(90deg,var(--sage-d) 0 4px,transparent 4px 7px)}
+.graph-legende i.gestrichelt{background:repeating-linear-gradient(90deg,var(--graph-linie2) 0 4px,transparent 4px 7px)}
 .sess-zeile{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.88rem}
 .sess-zeile:last-child{border-bottom:0}
 .sess-zeile span{color:var(--muted);font-weight:700;flex:none}
@@ -367,7 +373,7 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 .monat-anzahl{display:flex;margin-top:2px}
 .monat-anzahl span{flex:1;text-align:center;font-size:.72rem;font-weight:800;color:var(--sage-d)}
 .hbalken{display:grid;grid-template-columns:110px 1fr auto;align-items:center;gap:8px;padding:5px 0;font-size:.85rem;font-weight:700}
-.hbalken>div{height:10px;border-radius:999px;background:#F1E6DC;overflow:hidden}
+.hbalken>div{height:10px;border-radius:999px;background:var(--flaeche-zart);overflow:hidden}
 .hbalken i{display:block;height:100%;border-radius:999px;background:var(--peach)}
 .hbalken b{font-size:.8rem;color:var(--muted);white-space:nowrap}
 .top-zeile{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 0;border-bottom:1px solid var(--line)}
@@ -642,6 +648,224 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
   .wesen .koerper,.figur-bob,.ab-wesen-svg,.partikel,.grummelwolke,.ab-pop.an,.ab-bar.wackel,.konfetti i,.levelup .lu-stern,#s-fertig .gross-em{animation:none !important}
   .partikel,.grummelwolke,.konfetti{display:none}
 }
+/* ===== v1.13: Design „Frost Mono“ (html[data-design="frost"]) =====
+   Hell, reduziert, Schwarz-Weiß mit einem Blau als Akzent. Abenteuer-Bereiche (.abenteuer) bleiben vorerst Cozy. */
+.nur-frost{display:none !important}
+html[data-design="frost"] .nur-cozy{display:none !important}
+html[data-design="frost"] .nur-frost{display:revert !important}
+html[data-design="frost"]{
+  --bg:#F1F2EE; --card:#FFFFFF; --ink:#0D0D0D; --muted:#5E615A; --muted2:#8A8C85; --line:#CFD0CA; --linie-stark:#0D0D0D;
+  --peach:#DCE4FF; --accent:#2E5BFF; --accent-d:#1D44D8; --sage:#DCE4FF; --sage-d:#2E5BFF; --butter:#FFE6DC; --rose:#E9EAE5; --lav:#E9EAE5; --sky:#E4EAFF;
+  --flaeche:#FFFFFF; --flaeche2:#E7E8E3; --flaeche3:#F1F2EE; --flaeche-zart:#E4E5E0; --flaeche-zart2:#E4E5E0; --flaeche-hell:#F7F7F4;
+  --hinweis-bg:#FFF1EB; --gefahr-bg:#FFEEE8; --gefahr:#C8401A; --aus:#CFD0CA; --rand-gestrichelt:#B9BAB4; --nav-bg:#FFFFFF;
+  --btn-schatten:transparent; --shadow:none; --r:4px;
+  --graph-balken:#2E5BFF; --graph-hervor:#0D0D0D; --graph-linie2:#0D0D0D; --graph-monat:#2E5BFF;
+}
+/* Abenteuer bleibt Cozy: Grundwerte zurücksetzen (die kräftigen Abenteuer-Werte setzt .abenteuer selbst) */
+html[data-design="frost"] .abenteuer{
+  --bg:#FBF4EC; --muted2:#B3A39B; --flaeche:#F6EDE4; --flaeche2:#F1E5D9; --flaeche3:#F8F0E7; --flaeche-zart:#F1E6DC; --flaeche-zart2:#EFE4DA; --flaeche-hell:#FFF8F3;
+  --hinweis-bg:#FDF0D6; --gefahr-bg:#fff0ec; --gefahr:#C2553A; --aus:#E6D9CD; --rand-gestrichelt:#E3CDBE; --nav-bg:rgba(255,252,248,.95);
+  --btn-schatten:rgba(227,137,106,.35); --shadow:0 6px 20px rgba(160,110,80,.10), 0 1px 3px rgba(160,110,80,.08); --r:22px;
+  --graph-balken:var(--peach); --graph-hervor:var(--accent); --graph-linie2:var(--sage-d);
+}
+html[data-design="frost"] .screen.abenteuer,html[data-design="frost"] #s-fertig.abenteuer{background:#FBF4EC}
+html[data-design="frost"] #s-training.abenteuer{--bg:#FBF4EC}
+
+/* Grundlagen */
+html[data-design="frost"] body{background:var(--bg);color:var(--ink)}
+html[data-design="frost"] .mono-label,html[data-design="frost"] .frost-label{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+html[data-design="frost"] .kopf h1{font-size:2.1rem;letter-spacing:-.04em;line-height:.95;font-weight:800}
+html[data-design="frost"] .kopf .sub{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-top:6px}
+html[data-design="frost"] .card:not(.abenteuer *){border-radius:4px;box-shadow:none;border:1px solid var(--line)}
+html[data-design="frost"] .card:not(.abenteuer *)>h3{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--ink)}
+html[data-design="frost"] .card:not(.abenteuer *)>h3 .muted{font-family:var(--mono);letter-spacing:.06em}
+html[data-design="frost"] .icon-btn:not(.abenteuer *){border-radius:4px;box-shadow:none;border:1px solid var(--line);background:#fff}
+html[data-design="frost"] .btn:not(.abenteuer *){border-radius:4px;box-shadow:none;background:#0D0D0D;color:#fff;letter-spacing:-.01em}
+html[data-design="frost"] .btn.zweit:not(.abenteuer *){background:#fff;color:#0D0D0D;border:1px solid #0D0D0D}
+html[data-design="frost"] .btn.gefahr:not(.abenteuer *){background:var(--gefahr-bg);color:var(--gefahr);border:1px solid var(--gefahr)}
+html[data-design="frost"] .chip:not(.abenteuer *){border-radius:3px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+html[data-design="frost"] .chip.an:not(.abenteuer *){background:#0D0D0D;border-color:#0D0D0D;color:#fff}
+html[data-design="frost"] .segment:not(.abenteuer *){border-radius:4px;background:var(--flaeche2);padding:3px}
+html[data-design="frost"] .segment:not(.abenteuer *) button{border-radius:3px;color:var(--muted)}
+html[data-design="frost"] .segment:not(.abenteuer *) button.an{background:#0D0D0D;color:#fff;box-shadow:none}
+html[data-design="frost"] .profil-wahl:not(.abenteuer *){border-radius:4px;background:var(--flaeche2)}
+html[data-design="frost"] .profil-wahl:not(.abenteuer *) button{border-radius:3px}
+html[data-design="frost"] .profil-wahl:not(.abenteuer *) button.an{background:#0D0D0D;color:#fff;box-shadow:none}
+html[data-design="frost"] .toggle:not(.abenteuer *){border-radius:3px}
+html[data-design="frost"] .toggle:not(.abenteuer *)::after{border-radius:2px}
+html[data-design="frost"] .toggle.an:not(.abenteuer *){background:var(--accent)}
+html[data-design="frost"] .stepper:not(.abenteuer *){border-radius:4px;background:var(--flaeche2)}
+html[data-design="frost"] .stepper:not(.abenteuer *) button{border-radius:3px;box-shadow:none;border:1px solid var(--line)}
+html[data-design="frost"] .feld label{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+html[data-design="frost"] .feld label .muted{text-transform:none;letter-spacing:0;font-family:Nunito,sans-serif}
+html[data-design="frost"] .feld input[type=text],html[data-design="frost"] .feld textarea,html[data-design="frost"] .suche,html[data-design="frost"] .modal input.text{border-radius:4px;border:1px solid var(--line)}
+html[data-design="frost"] .feld input:focus,html[data-design="frost"] .feld textarea:focus,html[data-design="frost"] .suche:focus{border-color:#0D0D0D}
+html[data-design="frost"] .schalter:not(.abenteuer *),html[data-design="frost"] .pw{border-radius:4px;border:1px solid var(--line)}
+html[data-design="frost"] .hinweis{border-radius:4px;border-left:3px solid var(--orange)}
+html[data-design="frost"] .leer-box{font-family:Nunito,sans-serif}
+html[data-design="frost"] .grp-titel{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+html[data-design="frost"] .grp-titel .punkt{border-radius:1px}
+html[data-design="frost"] .thumb{border-radius:3px}
+html[data-design="frost"] .ex,html[data-design="frost"] .plan-karte,html[data-design="frost"] .frei-karte,html[data-design="frost"] .wahl-item,
+html[data-design="frost"] .stat-kacheln div,html[data-design="frost"] .az,html[data-design="frost"] .plan-sum div,html[data-design="frost"] .fb:not(.abenteuer *){border-radius:4px;box-shadow:none;border:1px solid var(--line)}
+html[data-design="frost"] .wahl-item.an{border-color:#0D0D0D;background:#fff;box-shadow:inset 0 0 0 1px #0D0D0D}
+html[data-design="frost"] .wahl-item.an .haken{background:#0D0D0D;border-color:#0D0D0D}
+html[data-design="frost"] .haken{border-radius:3px}
+html[data-design="frost"] .plan-karte .em{border-radius:3px;background:var(--flaeche2)}
+html[data-design="frost"] .frei-karte .plus{border-radius:3px;background:var(--accent);box-shadow:none}
+html[data-design="frost"] .frei-karte .saetze i{border-radius:2px;background:var(--peach);color:#0D0D0D}
+html[data-design="frost"] .frei-karte.erledigt{background:#F4F6FF;border-color:var(--accent)}
+html[data-design="frost"] .wert-chip{border-radius:3px}
+html[data-design="frost"] .wert-chip.eigen{background:#0D0D0D;color:#fff}
+html[data-design="frost"] .stat-kacheln b,html[data-design="frost"] .plan-sum b,html[data-design="frost"] .stats b{letter-spacing:-.04em;font-size:1.6rem}
+html[data-design="frost"] .stat-kacheln span,html[data-design="frost"] .plan-sum span,html[data-design="frost"] .stats span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+html[data-design="frost"] .stats div{border-radius:4px;background:var(--flaeche3)}
+html[data-design="frost"] .eintrag .tag{border-radius:3px;background:#0D0D0D;color:#fff}
+html[data-design="frost"] .eintrag .tag.halb{background:var(--flaeche2);color:var(--ink)}
+html[data-design="frost"] .balken i{border-radius:2px 2px 0 0;background:var(--line)}
+html[data-design="frost"] .balken i.heute{background:var(--accent)}
+html[data-design="frost"] .balken i.null{background:var(--flaeche-zart)}
+html[data-design="frost"] .balken span,html[data-design="frost"] .balken em{font-family:var(--mono)}
+html[data-design="frost"] .hbalken>div{border-radius:1px}
+html[data-design="frost"] .hbalken i{border-radius:1px}
+html[data-design="frost"] .top-zeile .nr{border-radius:3px;background:#0D0D0D;color:#fff;font-family:var(--mono)}
+html[data-design="frost"] .monat-anzahl span{color:var(--accent);font-family:var(--mono)}
+html[data-design="frost"] .graph-info{font-family:var(--mono);font-size:11px;letter-spacing:.04em}
+html[data-design="frost"] .az .abzeichen,html[data-design="frost"] .az-detail .abzeichen{filter:none}
+/* Modal, Toast, Navigation */
+html[data-design="frost"] .modal{background:rgba(13,13,13,.45)}
+html[data-design="frost"] .modal .box{border-radius:6px;border:1px solid #0D0D0D}
+html[data-design="frost"] .modal h2{letter-spacing:-.03em}
+html[data-design="frost"] .toast{border-radius:4px;background:#0D0D0D}
+html[data-design="frost"] .nav{left:0;right:0;bottom:0;border-radius:0;box-shadow:none;border-top:1px solid var(--line);background:#fff;padding:6px 8px calc(var(--sb) + 6px);backdrop-filter:none}
+html[data-design="frost"] .nav button{border-radius:0;position:relative;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+html[data-design="frost"] .nav button.an{background:none;color:#0D0D0D}
+html[data-design="frost"] .nav button.an::after{content:'';position:absolute;top:2px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--accent)}
+html[data-design="frost"] .screen{padding-bottom:calc(var(--sb) + 90px)}
+
+/* Startseite */
+html[data-design="frost"] .home-kopf{gap:8px;align-items:center}
+html[data-design="frost"] .frost-label{display:flex !important;align-items:center;gap:8px;color:#0D0D0D;padding:8px 0}
+html[data-design="frost"] .frost-label i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+html[data-design="frost"] .frost-label span{color:var(--muted2);font-size:12px}
+html[data-design="frost"] .frost-kopf-knoepfe{display:flex !important;align-items:center;gap:8px}
+html[data-design="frost"] .frost-kopf-knoepfe .home-avatar{width:44px;height:44px;border-radius:50%;padding:0;overflow:hidden;border:1px solid var(--line);box-shadow:none;background:#fff}
+html[data-design="frost"] .frost-kopf-knoepfe .home-avatar .figur-bild{width:100%;height:130%;margin-top:4px}
+html[data-design="frost"] .frost-hex{width:40px;height:44px;background:#0D0D0D;color:#fff;font-family:var(--mono);font-weight:700;font-size:13px;display:grid;place-items:center;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+html[data-design="frost"] .frost-hex.huepft{animation:knopfHuepf .9s ease .3s}
+html[data-design="frost"] .frost-gruss{display:block !important;margin:14px 2px 18px}
+html[data-design="frost"] .frost-gruss h1{font-size:2.6rem;line-height:.95;letter-spacing:-.04em;font-weight:800;color:#0D0D0D}
+html[data-design="frost"] .frost-gruss h1 b{color:var(--accent)}
+html[data-design="frost"] .frost-gruss .mono-label{color:var(--muted);margin-top:10px}
+html[data-design="frost"] .frost-woche{display:block !important;position:relative;overflow:hidden;background:var(--accent);color:#fff;border-radius:4px;padding:16px 16px 12px;margin-bottom:18px}
+html[data-design="frost"] .frost-woche::before,html[data-design="frost"] .frost-woche::after{content:'';position:absolute;border:1px solid rgba(255,255,255,.45);border-radius:50%;pointer-events:none}
+html[data-design="frost"] .frost-woche::before{width:150px;height:150px;right:-50px;top:-70px}
+html[data-design="frost"] .frost-woche::after{width:96px;height:96px;right:-20px;top:-40px}
+html[data-design="frost"] .frost-woche .mono-label{color:rgba(255,255,255,.8)}
+html[data-design="frost"] .fw-zahl{display:flex;align-items:baseline;gap:8px;margin:4px 0 10px}
+html[data-design="frost"] .fw-zahl b{font-size:3rem;line-height:1;letter-spacing:-.05em;font-weight:800}
+html[data-design="frost"] .fw-zahl span{font-weight:700;opacity:.9}
+html[data-design="frost"] .fw-balken{display:flex;gap:6px;height:46px;align-items:flex-end}
+html[data-design="frost"] .fw-balken div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}
+html[data-design="frost"] .fw-balken i{width:100%;max-width:26px;border-radius:1px;background:rgba(255,255,255,.35)}
+html[data-design="frost"] .fw-balken i.heute{background:#fff}
+html[data-design="frost"] .fw-balken span{font-family:var(--mono);font-size:9px;opacity:.8}
+html[data-design="frost"] .modus-tabs{background:none;border-radius:0;border-top:2px solid #0D0D0D;padding:0;gap:0;margin-bottom:16px}
+html[data-design="frost"] .modus-tabs button{border-radius:0;padding:10px 2px;background:none !important;box-shadow:none !important;color:var(--muted2);font-weight:700}
+html[data-design="frost"] .modus-tabs button.an{color:#0D0D0D;font-weight:900}
+html[data-design="frost"] .zeit-chips .chip{font-family:var(--mono);font-size:1.05rem;padding:13px 0}
+html[data-design="frost"] .runden-wahl>span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+html[data-design="frost"] .mix{border-radius:4px;background:#fff;border:1px solid var(--line)}
+html[data-design="frost"] .mix .em{border-radius:3px;background:var(--flaeche2)}
+html[data-design="frost"] .mix.an{background:#0D0D0D;border-color:#0D0D0D;color:#fff}
+html[data-design="frost"] .mix.an span{color:rgba(255,255,255,.7)}
+html[data-design="frost"] .mix.an .em{background:#262626}
+html[data-design="frost"] .kat:not(.abenteuer *){border-radius:4px;background:#fff;border:1px solid var(--line);color:#0D0D0D;padding-top:20px}
+html[data-design="frost"] .kat.an:not(.abenteuer *){background:#0D0D0D;border-color:#0D0D0D;color:#fff}
+html[data-design="frost"] .kat .kat-nr{display:block !important;position:absolute;top:6px;left:8px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--muted2)}
+html[data-design="frost"] .kat.an .kat-nr{color:var(--accent);filter:brightness(1.4)}
+html[data-design="frost"] .kat.an .anz{color:rgba(255,255,255,.6)}
+html[data-design="frost"] .kat .anz{font-family:var(--mono)}
+html[data-design="frost"] .start-btn{justify-content:space-between;padding:12px 12px 12px 20px}
+html[data-design="frost"] .start-btn .pfeil-kreis{display:grid !important;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font-size:1.2rem}
+
+/* Training (Timer) – Abenteuer ausgenommen */
+html[data-design="frost"] #s-training:not(.abenteuer){background:var(--bg)}
+html[data-design="frost"] #s-training:not(.abenteuer)[data-phase=bereit]{background:#E4E5E0}
+html[data-design="frost"] #s-training:not(.abenteuer)[data-phase=pause]{background:var(--accent);color:#fff}
+html[data-design="frost"] #s-training:not(.abenteuer) .tr-label{border-radius:3px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:#fff;border:1px solid var(--line)}
+html[data-design="frost"] #s-training:not(.abenteuer) .tr-bild{border-radius:4px;box-shadow:none;border:1px solid var(--line)}
+html[data-design="frost"] #s-training:not(.abenteuer) .tr-name{font-size:1.8rem;letter-spacing:-.04em;line-height:1}
+html[data-design="frost"] #s-training:not(.abenteuer) .tr-prog{border-radius:0;height:3px;background:var(--line)}
+html[data-design="frost"] #s-training:not(.abenteuer) .tr-prog div{border-radius:0}
+html[data-design="frost"] #s-training:not(.abenteuer) .ring .bg{stroke:var(--line)}
+html[data-design="frost"] #s-training:not(.abenteuer) .ring .vg{stroke:var(--accent);stroke-width:5;stroke-linecap:butt}
+html[data-design="frost"] #s-training:not(.abenteuer)[data-phase=wechsel] .ring .vg{stroke:#0D0D0D}
+html[data-design="frost"] #s-training:not(.abenteuer)[data-phase=bereit] .ring .vg{stroke:#8A8C85}
+html[data-design="frost"] #s-training:not(.abenteuer) .ring .zahl{font-size:3.6rem;letter-spacing:-.06em;color:#0D0D0D}
+html[data-design="frost"] #s-training:not(.abenteuer) .rund{border-radius:4px;box-shadow:none;border:1px solid var(--line);background:#fff}
+html[data-design="frost"] #s-training:not(.abenteuer) .rund-txt{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+html[data-design="frost"] #s-training:not(.abenteuer) .icon-btn{border-radius:4px}
+html[data-design="frost"] #s-training:not(.abenteuer) .tr-top .mitte{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+html[data-design="frost"] #s-training:not(.abenteuer) .tr-pause-btn.fertig{background:#0D0D0D;box-shadow:none}
+html[data-design="frost"] #s-training:not(.abenteuer) .tr-seite span{border-radius:3px;background:#0D0D0D;color:#fff}
+html[data-design="frost"] #s-training:not(.abenteuer) .tr-bild .naechste{border-radius:3px;color:var(--accent);font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+html[data-design="frost"] #s-training:not(.abenteuer) .pausiert-hinweis{background:rgba(241,242,238,.8);color:#0D0D0D}
+/* Pause: blaue Vollfläche, weiße Schrift – aus der Entfernung erkennbar */
+html[data-design="frost"] #s-training:not(.abenteuer)[data-phase=pause] .tr-name,html[data-design="frost"] #s-training:not(.abenteuer)[data-phase=pause] .tr-besch,
+html[data-design="frost"] #s-training:not(.abenteuer)[data-phase=pause] .tr-top .mitte,html[data-design="frost"] #s-training:not(.abenteuer)[data-phase=pause] .tr-top .mitte small,
+html[data-design="frost"] #s-training:not(.abenteuer)[data-phase=pause] .rund-txt,html[data-design="frost"] #s-training:not(.abenteuer)[data-phase=pause] .ring .zahl{color:#fff}
+html[data-design="frost"] #s-training:not(.abenteuer)[data-phase=pause] .ring .bg{stroke:rgba(255,255,255,.3)}
+html[data-design="frost"] #s-training:not(.abenteuer)[data-phase=pause] .ring .vg{stroke:#fff}
+html[data-design="frost"] #s-training:not(.abenteuer)[data-phase=pause] .tr-label{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+html[data-design="frost"] #s-training:not(.abenteuer)[data-phase=pause] .tr-prog{background:rgba(255,255,255,.3)}
+html[data-design="frost"] #s-training:not(.abenteuer)[data-phase=pause] .tr-prog div{background:#fff}
+html[data-design="frost"] #s-training:not(.abenteuer)[data-phase=pause] .rund,html[data-design="frost"] #s-training:not(.abenteuer)[data-phase=pause] .icon-btn,
+html[data-design="frost"] #s-training:not(.abenteuer)[data-phase=pause] .btn.zweit{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+html[data-design="frost"] #s-training:not(.abenteuer)[data-phase=pause] .tr-bild{border-color:transparent}
+html[data-design="frost"] #s-training:not(.abenteuer)[data-phase=pause] .tr-seite span{background:#fff;color:var(--accent)}
+html[data-design="frost"] #s-training:not(.abenteuer)[data-phase=pause] .pausiert-hinweis{background:rgba(46,91,255,.8);color:#fff}
+/* Fertig, Pausen-Uhr, Freies Training */
+html[data-design="frost"] #s-fertig:not(.abenteuer) h1{font-size:2.6rem;letter-spacing:-.05em;line-height:.95}
+html[data-design="frost"] .pause-sheet .box{border-radius:6px;background:var(--accent);color:#fff}
+html[data-design="frost"] .pause-sheet .ring .vg{stroke:#fff}
+html[data-design="frost"] .pause-sheet .ring .bg{stroke:rgba(255,255,255,.3)}
+html[data-design="frost"] .pause-sheet .ring .zahl{color:#fff;letter-spacing:-.06em}
+html[data-design="frost"] .pause-sheet .btn.zweit{background:transparent;color:#fff;border-color:#fff}
+html[data-design="frost"] .pause-sheet .btn:not(.zweit){background:#fff;color:var(--accent)}
+html[data-design="frost"] .frei-kopf .uhr{letter-spacing:-.05em;font-size:2.2rem}
+html[data-design="frost"] .frei-kopf small{font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
+html[data-design="frost"] .zaehler button{border-radius:4px;background:#fff;border:1px solid var(--line)}
+html[data-design="frost"] .zaehler input{letter-spacing:-.05em}
+/* Garderobe außerhalb des Abenteuers, Abzeichen-Wand, Einstellungen */
+html[data-design="frost"] .angebot:not(.abenteuer *){border-radius:4px;background:#fff;border:1px solid var(--line)}
+html[data-design="frost"] .angebot.wahl.an:not(.abenteuer *){border-color:#0D0D0D;background:#fff}
+html[data-design="frost"] .angebot:not(.abenteuer *) .laden-bild{border-radius:3px;background:var(--flaeche3)}
+html[data-design="frost"] .gekauft:not(.abenteuer *){color:var(--accent) !important}
+html[data-design="frost"] .az-titel{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+html[data-design="frost"] .einst b{letter-spacing:-.01em}
+html[data-design="frost"] .version{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+
+/* Design-Wahl in den Einstellungen (beide Designs) */
+.design-wahl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.design-karte{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px;border-radius:16px;border:2px solid var(--line);background:var(--card);text-align:left}
+.design-karte.an{border-color:var(--accent)}
+.design-karte b{font-size:.95rem}
+.design-karte small{font-size:.75rem;color:var(--muted);font-weight:600}
+.dv{display:flex;flex-direction:column;gap:5px;width:100%;height:70px;padding:8px;margin-bottom:6px;overflow:hidden}
+.dv i{display:block}
+.dv-cozy{background:#FBF4EC;border-radius:12px}
+.dv-cozy i:nth-child(1){height:14px;width:70%;border-radius:999px;background:#F7CDB6}
+.dv-cozy i:nth-child(2){height:16px;border-radius:8px;background:#fff;box-shadow:0 2px 6px rgba(160,110,80,.15)}
+.dv-cozy i:nth-child(3){height:12px;width:50%;border-radius:999px;background:#E3896A}
+.dv-frost{background:#F1F2EE;border-radius:2px;border:1px solid #CFD0CA}
+.dv-frost i:nth-child(1){height:14px;width:55%;background:#0D0D0D}
+.dv-frost i:nth-child(2){height:18px;background:#2E5BFF}
+.dv-frost i:nth-child(3){height:8px;width:40%;background:#CFD0CA}
+html[data-design="frost"] .design-karte{border-radius:4px;border-width:1px}
+html[data-design="frost"] .design-karte.an{border-color:#0D0D0D;box-shadow:inset 0 0 0 1px #0D0D0D}
+@media (prefers-reduced-motion: reduce){ html[data-design="frost"] .frost-hex.huepft{animation:none} }
 </style>
 </head>
 <body data-screen="home">
@@ -702,7 +926,7 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 
 <script>
 'use strict';
-const APP_VERSION = '1.12.0';
+const APP_VERSION = '1.13.0';
 const $ = s => document.querySelector(s);
 
 /* ---------- Icons ---------- */
@@ -798,13 +1022,20 @@ const profilInfo = id => PROFILE.find(p => p.id === id) || PROFILE[0];
 let PROFIL = laden('profil', 'Fliv');
 if(!PROFILE.some(p => p.id === PROFIL)) PROFIL = 'Fliv';
 
-const DEFAULTS = {uebungDauer:30, pause:15, wechsel:5, freiPause:60, aufwaermen:true, abwaermen:true, toene:true, lautstaerke:'laut', vibration:true, letzteZeit:15, letzteKats:[], letzteGeraete:[], geraeteNacheinander:false, letzteRunden:0, rundenpause:null, modus:'zufall'};
+const DEFAULTS = {uebungDauer:30, pause:15, wechsel:5, freiPause:60, aufwaermen:true, abwaermen:true, toene:true, lautstaerke:'laut', vibration:true, letzteZeit:15, letzteKats:[], letzteGeraete:[], geraeteNacheinander:false, letzteRunden:0, rundenpause:null, design:'cozy', modus:'zufall'};
 let S, VERLAUF, LEISTUNG;
 function profilLaden(){
   S = Object.assign({}, DEFAULTS, laden('einstellungen.'+PROFIL, {}));
   delete S.name;
   VERLAUF = laden('verlauf.'+PROFIL, []);
   LEISTUNG = laden('leistung.'+PROFIL, {});
+  designAnwenden();
+}
+// Design pro Profil: 'cozy' (Standard) oder 'frost' (Frost Mono) – über data-design am <html>-Element
+function designAnwenden(){
+  const frost = S.design === 'frost';
+  document.documentElement.dataset.design = frost ? 'frost' : 'cozy';
+  const m = document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content', frost ? '#F1F2EE' : '#FBF4EC');
 }
 profilLaden();
 const sSpeichern = () => speichern('einstellungen.'+PROFIL, S);
@@ -1111,6 +1342,22 @@ function dieseWoche(){
   const e = VERLAUF.filter(v => new Date(v.datum).getTime() >= ws);
   return {anzahl:e.length, min:Math.round(e.reduce((s, v) => s + v.dauer, 0)/60)};
 }
+// Frost Mono: „KW 52 — SA 26.12.“ und blauer Wochenblock
+function kwText(d = new Date()){
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())), tag = t.getUTCDay() || 7;
+  t.setUTCDate(t.getUTCDate() + 4 - tag);
+  const kw = Math.ceil(((t - Date.UTC(t.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7);
+  return `KW ${kw} — ${d.toLocaleDateString('de-DE', {weekday:'short'}).replace('.', '').toUpperCase()} ${d.getDate()}.${d.getMonth() + 1}.`;
+}
+function frostWoche(w){
+  const ws = wochenStart(new Date()), heute = (new Date().getDay() + 6) % 7;
+  const min = Array.from({length:7}, (_, i) => { const a = new Date(ws); a.setDate(a.getDate() + i); const b = new Date(a); b.setDate(b.getDate() + 1);
+    return VERLAUF.filter(v => { const t = new Date(v.datum); return t >= a && t < b; }).reduce((s, v) => s + v.dauer, 0) / 60; });
+  const max = Math.max(15, ...min);
+  return `<div class="frost-woche nur-frost"><div class="mono-label">DIESE WOCHE</div>
+    <div class="fw-zahl"><b>${w.min}</b><span>min · ${w.anzahl} ${w.anzahl === 1 ? 'Training' : 'Trainings'}</span></div>
+    <div class="fw-balken">${min.map((m, i) => `<div><i class="${i === heute ? 'heute' : ''}" style="height:${m ? Math.max(10, 100 * m / max) : 6}%"></i><span>${'MDMDFSS'[i]}</span></div>`).join('')}</div></div>`;
+}
 function tageszeitGruss(){ const h = new Date().getHours(); return h < 11 ? 'Guten Morgen' : h < 18 ? 'Hallo' : 'Guten Abend'; }
 function profilWechseln(id){
   if(id === PROFIL) return;
@@ -1141,21 +1388,21 @@ function renderHome(){
   if(modus === 'zufall'){
     inhalt = `
     <div class="card"><h3>Wie lange?</h3>
-      <div class="zeit-chips">${ZEITEN.map(z => `<button class="chip ${AUSWAHL.zeit===z?'an':''}" data-zeit="${z}">${z}<small>Min</small></button>`).join('')}</div>
+      <div class="zeit-chips">${ZEITEN.map(z => `<button class="chip ${AUSWAHL.zeit===z?'an':''}" data-zeit="${z}"><span class="nur-cozy">${z}<small>Min</small></span><span class="nur-frost">${z}'</span></button>`).join('')}</div>
       <div class="runden-wahl"><span>🔁 Runden</span>${[0, 2, 3, 4, 5].map(n => `<button class="chip ${AUSWAHL.runden===n?'an':''}" data-runden="${n}">${n ? n : 'Aus'}</button>`).join('')}</div>
     </div>
     <div class="card"><h3>Was trainieren?</h3>
       <button class="mix ${mix?'an':''}" id="h-mix"><span class="em">🎨</span><div><b>Ausgeglichene Mischung</b><span>Von allem etwas, schön verteilt</span></div></button>
-      <div class="kat-grid">${HAUPT.map(k => {
+      <div class="kat-grid">${HAUPT.map((k, ki) => {
         const n = pool.filter(u => hatKat(u, k.id)).length;
-        return `<button class="kat ${AUSWAHL.kats.has(k.id)?'an':''} ${n?'':'leer'}" style="--kf:${k.farbe}" data-kat="${k.id}"><span class="anz">${n}</span><span class="em">${k.emoji}</span>${k.id}</button>`;
+        return `<button class="kat ${AUSWAHL.kats.has(k.id)?'an':''} ${n?'':'leer'}" style="--kf:${k.farbe}" data-kat="${k.id}"><span class="kat-nr nur-frost">${String(ki + 1).padStart(2, '0')}</span><span class="anz">${n}</span><span class="em">${k.emoji}</span>${k.id}</button>`;
       }).join('')}</div>
     </div>
     <div class="card"><h3>Womit? <span class="muted" style="font-weight:600;font-size:.88rem">· ${AUSWAHL.geraete.size ? 'mehrere möglich' : 'Alle Geräte'}</span></h3>
       <div class="chips">${['ohne', ...GERAETE.map(g => g.id)].map(g => `<button class="chip ${AUSWAHL.geraete.has(g)?'an':''}" data-geraet="${g}">${geraet(g).emoji} ${geraetName(g)}</button>`).join('')}</div>
       ${gewaehlteGeraete().length >= 2 ? `<button class="schalter" id="h-nacheinander" style="margin-top:12px"><div>Geräte nacheinander<small>Erst alle Übungen mit einem Gerät, dann das nächste</small></div><span class="toggle ${S.geraeteNacheinander?'an':''}"></span></button>` : ''}
     </div>
-    <button class="btn" id="h-los">${I.play} Training zusammenstellen</button>`;
+    <button class="btn start-btn" id="h-los"><span class="nur-cozy">${I.play}</span> Training zusammenstellen<span class="pfeil-kreis nur-frost">→</span></button>`;
   } else if(modus === 'plaene'){
     const pl = plaeneAktiv();
     inhalt = `
@@ -1180,23 +1427,31 @@ function renderHome(){
     }).join('') || '<div class="card"><p class="info-text" style="margin:0">Noch keine Frei-Pläne. Lege deine Übungen in fester Reihenfolge an, mit der Anzahl Sätze pro Übung. Die Wiederholungen trägst du beim Training selbst ein.</p></div>'}
     <button class="btn zweit" id="h-neufreiplan" style="margin-top:6px">${I.plus} Neuer Frei-Plan</button>`;
   }
+  const azCozy = abzeichenKnopf(), azFrost = abzeichenKnopf(true);   // Reihenfolge wichtig: Cozy-Knopf merkt „neu“
   el.innerHTML = `
-    <div class="kopf" style="margin-bottom:10px">
-      <div class="profil-wahl">${PROFILE.map(p => `<button class="${p.id===PROFIL?'an':''}" data-profil="${p.id}">${p.emoji} ${p.id}</button>`).join('')}</div>
+    <div class="kopf home-kopf" style="margin-bottom:10px">
+      <div class="profil-wahl nur-cozy">${PROFILE.map(p => `<button class="${p.id===PROFIL?'an':''}" data-profil="${p.id}">${p.emoji} ${p.id}</button>`).join('')}</div>
+      <button class="frost-label nur-frost" id="h-profil-frost" aria-label="Profil wechseln"><i></i>FLIVFIT / ${esc(PROFIL.toUpperCase())} <span>⇄</span></button>
       <span style="flex:1"></span>
+      <span class="nur-frost frost-kopf-knoepfe">${azFrost}<button class="home-avatar" data-avatar aria-label="Garderobe">${figurBild()}</button></span>
       <button class="icon-btn" id="h-einst" aria-label="Einstellungen">${I.zahnrad}</button>
     </div>
-    <div class="home-gruss"><div style="flex:1"><h1 style="font-size:1.6rem">${tageszeitGruss()}, ${esc(PROFIL)} ${profilInfo(PROFIL).emoji}</h1><div class="sub muted" style="font-weight:600">Worauf hast du heute Lust?</div></div>
-      ${abzeichenKnopf()}<button class="home-avatar" id="h-avatar" aria-label="Garderobe">${figurBild()}</button></div>
+    <div class="home-gruss nur-cozy"><div style="flex:1"><h1 style="font-size:1.6rem">${tageszeitGruss()}, ${esc(PROFIL)} ${profilInfo(PROFIL).emoji}</h1><div class="sub muted" style="font-weight:600">Worauf hast du heute Lust?</div></div>
+      ${azCozy}<button class="home-avatar" id="h-avatar" data-avatar aria-label="Garderobe">${figurBild()}</button></div>
+    <div class="frost-gruss nur-frost"><h1>Hallo<br>${esc(PROFIL)}<b>.</b></h1><div class="mono-label">${kwText()}</div></div>
     ${FREI ? `<div class="hinweis"><span class="em">✍️</span><div>Freies Training läuft seit ${Math.max(1, Math.round((Date.now()-FREI.start)/60000))} Min</div><button class="btn klein" id="h-weiter">Fortsetzen</button></div>` : ''}
-    <div class="woche-mini"><span class="em">${w.anzahl ? '🌱' : '☕'}</span>
+    ${frostWoche(w)}
+    <div class="woche-mini nur-cozy"><span class="em">${w.anzahl ? '🌱' : '☕'}</span>
       <div>${w.anzahl ? `Diese Woche: ${w.anzahl} ${w.anzahl===1?'Training':'Trainings'} · ${w.min} Min` : 'Diese Woche noch kein Training'}
       <small>${w.anzahl ? 'Schön dabei, weiter so!' : 'Perfekter Moment für ein paar Minuten.'}</small></div></div>
     <div class="modus-tabs">${[['zufall','🎲 Zufall'],['plaene','📋 Pläne'],['frei','✍️ Frei'],['abenteuer','🌳 Abenteuer']].map(([k, t]) => `<button class="${modus===k?'an':''}" data-modus="${k}">${t}</button>`).join('')}</div>
     ${inhalt}`;
   el.querySelector('#h-einst').onclick = () => navigiere('einstellungen');
-  el.querySelector('#h-avatar').onclick = () => navigiere('ausruestung', true, {});
-  el.querySelector('#h-abzeichen').onclick = () => navigiere('abzeichen');
+  el.querySelectorAll('[data-avatar]').forEach(b => b.onclick = () => navigiere('ausruestung', true, {}));
+  el.querySelectorAll('[data-abzeichen-knopf]').forEach(b => b.onclick = () => navigiere('abzeichen'));
+  el.querySelector('#h-profil-frost').onclick = () => {   // Frost Mono: Tippen wechselt zum nächsten Profil
+    const i = PROFILE.findIndex(p => p.id === PROFIL); profilWechseln(PROFILE[(i + 1) % PROFILE.length].id); toast(`Profil ${PROFIL} ${profilInfo(PROFIL).emoji}`);
+  };
   if(AZ_HINWEIS){   // einmalig nach der Übernahme aus dem Verlauf
     const n = AZ_HINWEIS, prof = PROFIL; AZ_HINWEIS = 0;
     wennModalFrei(() => (PROFIL !== prof || document.body.dataset.screen !== 'home') ? null : modal(`<div class="az-neu"><div class="lu-stern">🏅</div><h2>Du hast schon ${n} ${n === 1 ? 'Abzeichen' : 'Abzeichen'} gesammelt!</h2>
@@ -2435,9 +2690,10 @@ function wennModalFrei(fn, warten = 0, versuche = 40){
   setTimeout(() => { if($('#modal').classList.contains('offen') && versuche > 0) return wennModalFrei(fn, 500, versuche - 1); fn(); }, warten);
 }
 
+let AZ_KNOPF_NEU = false;
 /* Abzeichen-Knopf auf der Startseite (v1.11.1): zuletzt erreichtes Abzeichen + Anzahl; hüpft einmal, wenn seit dem letzten Anzeigen etwas Neues dazukam.
    Merker: flivfit.abzeichen.gesehen.<Profil> = Stand {<reihe-id>:stufe} beim letzten Anzeigen der Startseite. */
-function abzeichenKnopf(){
+function abzeichenKnopf(frost){
   const erreicht = AZ_REIHEN.filter(r => (AZ[r.id] || {}).stufe);
   const letztes = erreicht.slice().sort((a, b) => (AZ[b.id].datum || 0) - (AZ[a.id].datum || 0))[0];
   let bild;
@@ -2445,9 +2701,10 @@ function abzeichenKnopf(){
   else bild = abzeichenSvg({farbe:'#E6D9CD', symbol:'🏅'}, 0);
   const stand = JSON.stringify(Object.fromEntries(erreicht.map(r => [r.id, AZ[r.id].stufe])));
   const gesehen = laden('abzeichen.gesehen.'+PROFIL, null);
-  const neu = gesehen !== null && gesehen !== stand && erreicht.some(r => AZ[r.id].stufe > ((JSON.parse(gesehen) || {})[r.id] || 0));
-  speichern('abzeichen.gesehen.'+PROFIL, stand);
-  return `<button class="home-avatar home-abzeichen ${neu ? 'huepft' : ''}" id="h-abzeichen" aria-label="Abzeichen">${bild}${erreicht.length ? `<span class="az-zaehler">${erreicht.length}</span>` : ''}</button>`;
+  let neu = gesehen !== null && gesehen !== stand && erreicht.some(r => AZ[r.id].stufe > ((JSON.parse(gesehen) || {})[r.id] || 0));
+  if(frost) neu = AZ_KNOPF_NEU; else { AZ_KNOPF_NEU = neu; speichern('abzeichen.gesehen.'+PROFIL, stand); }
+  if(frost) return `<button class="frost-hex ${neu ? 'huepft' : ''}" data-abzeichen-knopf aria-label="Abzeichen">${erreicht.length}</button>`;
+  return `<button class="home-avatar home-abzeichen ${neu ? 'huepft' : ''}" id="h-abzeichen" data-abzeichen-knopf aria-label="Abzeichen">${bild}${erreicht.length ? `<span class="az-zaehler">${erreicht.length}</span>` : ''}</button>`;
 }
 
 /* Abzeichen-Wand */
@@ -2919,14 +3176,14 @@ const einheitText = (m, n) => m === 'zeit' ? fmtSek(Math.round(n)) : `${Math.rou
 const datumKurz = d => new Date(d).toLocaleDateString('de-DE', {weekday:'short', day:'numeric', month:'numeric'});
 
 // Balkendiagramm: daten = [{label, wert, info, hervor}]; Tippen zeigt info in #<infoId>
-function balkenSvg(daten, infoId, farbe = 'var(--peach)'){
+function balkenSvg(daten, infoId, farbe = 'var(--graph-balken)'){
   const B = 320, H = 130, n = Math.max(1, daten.length), max = Math.max(1, ...daten.map(x => x.wert)), bw = B / n;
   const lab = Math.ceil(n / 8);   // nur jede k-te Beschriftung
   return `<svg class="graph" viewBox="0 0 ${B} ${H + 18}" data-info="${infoId}">
-    <line x1="0" y1="${H}" x2="${B}" y2="${H}" stroke="#EADBC9" stroke-width="1"/>
+    <line x1="0" y1="${H}" x2="${B}" y2="${H}" stroke="var(--line)" stroke-width="1"/>
     ${daten.map((x, i) => { const h = x.wert ? Math.max(3, (H - 8) * x.wert / max) : 2;
       return `<g class="balken-g" data-i="${i}"><rect x="${i * bw}" y="0" width="${bw}" height="${H}" fill="transparent"/>
-        <rect x="${(i * bw + bw * .15).toFixed(1)}" y="${(H - h).toFixed(1)}" width="${(bw * .7).toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(4, bw * .3).toFixed(1)}" fill="${x.hervor ? 'var(--accent)' : x.wert ? farbe : '#F1E6DC'}"/>
+        <rect x="${(i * bw + bw * .15).toFixed(1)}" y="${(H - h).toFixed(1)}" width="${(bw * .7).toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(4, bw * .3).toFixed(1)}" fill="${x.hervor ? 'var(--graph-hervor)' : x.wert ? farbe : 'var(--flaeche-zart)'}"/>
         ${i % lab === 0 ? `<text x="${(i * bw + bw / 2).toFixed(1)}" y="${H + 13}" text-anchor="middle" class="g-label">${esc(x.label)}</text>` : ''}</g>`; }).join('')}
   </svg>`;
 }
@@ -2938,12 +3195,12 @@ function linienSvg(sessions, rekordKeys, infoId){
   const x = i => n === 1 ? B / 2 : P + i * (B - 2 * P) / (n - 1), y = v => H - 6 - (H - 20) * v / max;
   const pfad = f => sessions.map((s, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(f(s)).toFixed(1)}`).join(' ');
   return `<svg class="graph" viewBox="0 0 ${B} ${H + 4}" data-info="${infoId}">
-    <line x1="0" y1="${H - 6}" x2="${B}" y2="${H - 6}" stroke="#EADBC9" stroke-width="1"/>
-    <path d="${pfad(s => s.summe)}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
-    <path d="${pfad(s => s.best)}" fill="none" stroke="var(--sage-d)" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+    <line x1="0" y1="${H - 6}" x2="${B}" y2="${H - 6}" stroke="var(--line)" stroke-width="1"/>
+    <path d="${pfad(s => s.summe)}" fill="none" stroke="var(--graph-balken)" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="${pfad(s => s.best)}" fill="none" stroke="var(--graph-linie2)" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
     ${sessions.map((s, i) => `<g class="punkt-g" data-i="${i}"><circle cx="${x(i).toFixed(1)}" cy="${y(s.summe).toFixed(1)}" r="12" fill="transparent"/>
       ${rekordKeys.has(s.key) ? `<text x="${x(i).toFixed(1)}" y="${(y(s.summe) + 5).toFixed(1)}" text-anchor="middle" font-size="14">⭐</text>`
-        : `<circle cx="${x(i).toFixed(1)}" cy="${y(s.summe).toFixed(1)}" r="3.5" fill="var(--accent)"/>`}</g>`).join('')}
+        : `<circle cx="${x(i).toFixed(1)}" cy="${y(s.summe).toFixed(1)}" r="3.5" fill="var(--graph-balken)"/>`}</g>`).join('')}
   </svg>`;
 }
 // Tippen auf Balken/Punkte: Info-Zeile füllen
@@ -3005,7 +3262,7 @@ function renderUebungStat(arg){
     </div>
     <div class="card"><h3>Pro Woche</h3>${balkenSvg(wDaten, 'us-info-w')}<p class="graph-info" id="us-info-w">Tippe auf einen Balken.</p></div>
     <div class="card"><h3>Pro Session</h3>${linienSvg(imZr, rekorde, 'us-info-s')}
-      <p class="graph-legende"><i style="background:var(--accent)"></i> Summe <i class="gestrichelt"></i> bester Satz · ⭐ neuer Rekord</p>
+      <p class="graph-legende"><i style="background:var(--graph-balken)"></i> Summe <i class="gestrichelt"></i> bester Satz · ⭐ neuer Rekord</p>
       <p class="graph-info" id="us-info-s">Tippe auf einen Punkt.</p></div>
     <div class="card"><h3>Letzte Sessions</h3>${alle.length ? alle.slice(-15).reverse().map(s => `<div class="sess-zeile"><span>${datumKurz(s.datum)}</span>
       <b>${s.saetze.map(x => (seiteKurz(x.s) ? seiteKurz(x.s) + ' ' : '') + (m === 'zeit' ? x.w + ' s' : x.w)).join(' · ')} = ${m === 'zeit' ? s.summe + ' s' : s.summe}</b></div>`).join('') : '<p class="info-text">Noch keine Einträge.</p>'}</div>`;
@@ -3056,7 +3313,7 @@ function verlaufUeberblick(){
   return `<div class="segment us-zr">${['3m', '1j', 'alle'].map(k => `<button class="${k === UE_ZR ? 'an' : ''}" data-uezr="${k}">${ZEITRAEUME[k][0]}</button>`).join('')}</div>
     <div class="stat-kacheln drei"><div><b>${v.length}</b><span>Trainings</span></div><div><b>${Math.round(v.reduce((n, x) => n + (x.dauer || 0), 0) / 60)}</b><span>Minuten</span></div>
       <div><b>${v.length ? Math.round(v.reduce((n, x) => n + (x.dauer || 0), 0) / 60 / v.length) : 0}</b><span>Min. pro Training</span></div></div>
-    <div class="card"><h3>Pro Monat</h3>${balkenSvg(mDaten, 'ue-info-m', 'var(--sage)')}
+    <div class="card"><h3>Pro Monat</h3>${balkenSvg(mDaten, 'ue-info-m', 'var(--graph-monat, var(--sage))')}
       <div class="monat-anzahl">${mDaten.map(x => `<span>${x.anzahl || ''}</span>`).join('')}</div>
       <p class="graph-legende">Balken = Minuten · Zahl darunter = Trainings</p><p class="graph-info" id="ue-info-m">Tippe auf einen Monat.</p></div>
     <div class="card"><h3>Kategorien</h3>${kListe.length ? kListe.map(([k, n]) => `<div class="hbalken"><span>${kat(k).emoji} ${k}</span>
@@ -4081,6 +4338,13 @@ function renderEinstellungen(){
   const schalter = (key, label, sub) => `<div class="einst"><div><b>${label}</b><small>${sub}</small></div><span class="toggle ${S[key]?'an':''}" data-t="${key}"></span></div>`;
   el.innerHTML = `
     <div class="kopf"><button class="icon-btn" id="s-zur">${I.zurueck}</button><div style="flex:1"><h1>Einstellungen</h1><div class="sub">Profil ${esc(PROFIL)} ${profilInfo(PROFIL).emoji}</div></div></div>
+    <div class="card"><h3>🎨 Design</h3>
+      <div class="design-wahl">
+        <button class="design-karte ${S.design !== 'frost' ? 'an' : ''}" data-design="cozy"><span class="dv dv-cozy"><i></i><i></i><i></i></span><b>🌸 Cozy</b><small>Warm, pastellig, rund</small></button>
+        <button class="design-karte ${S.design === 'frost' ? 'an' : ''}" data-design="frost"><span class="dv dv-frost"><i></i><i></i><i></i></span><b>Frost Mono</b><small>Hell, klar, mit Blau</small></button>
+      </div>
+      <p class="info-text" style="margin:10px 0 0;font-size:.8rem">Gilt für dieses Profil. Das Abenteuer bleibt vorerst im Cozy-Stil.</p>
+    </div>
     <div class="card"><h3>⏱ Timer</h3>
       ${stepper('uebungDauer', 10, 180, 5, 'Übungsdauer', 'Standard für Zeit-Übungen ohne eigenen Wert')}
       ${stepper('pause', 5, 90, 5, 'Pause', 'Zwischen zwei Übungen im Zufallstraining')}
@@ -4105,6 +4369,7 @@ function renderEinstellungen(){
     </div>
     <div class="version">FlivFit v${APP_VERSION}${REPO.stand ? ` · Übungsstand ${new Date(REPO.stand).toLocaleDateString('de-DE')}, ${new Date(REPO.stand).toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'})}` : ''}</div>`;
   el.querySelector('#s-zur').onclick = zurueck;
+  el.querySelectorAll('[data-design]').forEach(b => b.onclick = () => { S.design = b.dataset.design; sSpeichern(); designAnwenden(); renderEinstellungen(); });
   el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => {
     const k = b.dataset.s, basis = k === 'rundenpause' ? rundenPause() : S[k];
     S[k] = Math.min(+b.dataset.max, Math.max(+b.dataset.min, basis + (+b.dataset.d)));

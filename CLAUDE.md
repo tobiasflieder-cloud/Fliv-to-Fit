@@ -199,7 +199,19 @@ Code im Abschnitt `/* ---------- Statistiken` in `index.html`. Der Verlauf hat d
   Besitz/Angelegt weiter in `flivfit.abenteuer.<Profil>` → `ausruestung`; `ausruestungsBonus` wirkt nur über Teile mit Boni.
 
 ## Design
-Warm, pastellig, rund. Farben als CSS-Variablen in `:root` (`--bg`, `--peach`, `--accent` …), Schrift Nunito. Nur fürs Handy (Hochformat) gedacht; Safe-Areas beachten.
+Nur fürs Handy (Hochformat) gedacht; Safe-Areas beachten. Schrift Nunito. **Zwei Designs** (v1.13), pro Profil wählbar in den Einstellungen (Bereich „Design“
+ganz oben), gespeichert in `S.design = 'cozy' | 'frost'` (Standard `'cozy'`). `designAnwenden()` (läuft in `profilLaden()`) setzt `<html data-design="…">`
+und die `theme-color`; Umschalten ohne Neuladen, Profilwechsel wechselt das Design mit.
+- **🌸 Cozy:** warm, pastellig, rund – Werte in `:root`.
+- **Frost Mono:** hell, reduziert, Schwarz-Weiß mit Blau `#2E5BFF` als Akzent (Orange `#FF6B3D` nur für Hinweise), Ecken 4 px, keine weichen Schatten,
+  1-px-Linien, große enge Überschriften, Technik-Labels in System-Monospace (`--mono`, Großbuchstaben, 11 px). Alles im CSS-Block
+  `/* ===== v1.13: Design „Frost Mono“` unter `html[data-design="frost"]`. Startseite mit eigenen Bausteinen (`.nur-frost` / `.nur-cozy`):
+  Profil-Label „● FLIVFIT / FLIV“ (Tippen wechselt das Profil), schwarzer Sechseck-Abzeichen-Knopf (`abzeichenKnopf(true)`), Begrüßung „Hallo / Fliv.“,
+  `kwText()`, blauer Wochenblock (`frostWoche()`), nummerierte Kategorie-Kacheln, Start-Button mit blauem Pfeilkreis. Timer: Pause = blaue Vollfläche.
+- **Regeln:** Oberflächenfarben der normalen App nur über CSS-Variablen (`--flaeche`, `--flaeche2`, `--hinweis-bg`, `--gefahr`, `--nav-bg`, `--graph-*` …),
+  keine neuen fest eingetragenen Hex-Werte in UI-CSS oder UI-Templates. Kategorie-/Gerätefarben, Abzeichen-, Avatar-, Wesen- und Karten-Grafiken bleiben fest.
+  **Abenteuer vorerst ausgenommen:** Bereiche mit `.abenteuer` (Reiter-Inhalt, `#s-training.abenteuer`, Laden, Freundebuch, Garderobe aus dem Abenteuer,
+  Sieg-Screen) setzen unter Frost die Cozy-Grundwerte zurück; Frost-Regeln für gemeinsame Klassen sind mit `:not(.abenteuer *)` bzw. `:not(.abenteuer)` begrenzt.
 
 ## Testen
 Lokal z. B. mit `python3 -m http.server` im Repo-Ordner und im Browser mit Handy-Ansicht (ca. 390 × 800) öffnen.

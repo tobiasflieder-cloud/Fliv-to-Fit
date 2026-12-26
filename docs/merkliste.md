@@ -14,3 +14,7 @@ Für später festgehalten:
 - **Bedingungen für Bosse**, z. B. „nur ohne Gerät“, „in 10 Minuten“.
 - **Eigene Grafiken** statt der SVG-Platzhalter (`wesenSvg()`, `karteSvg()`, `figurBild()`/`teilSvg()`, `ladenBild()` ersetzen).
 - Offen: Laune eines abgebrochenen Kampfs speichern?
+
+## Design
+- **Abenteuer im Frost-Mono-Design:** Die Abenteuer-Screens (Reiter-Inhalt, Kampf, Laden, Freundebuch, Garderobe im Abenteuer, Sieg-Screen) an das gewählte
+  Design anpassen. Bisher bleiben sie auch unter Frost Mono im Cozy-Stil. Nicht dringend.
