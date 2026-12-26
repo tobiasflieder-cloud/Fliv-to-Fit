@@ -654,9 +654,9 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
 html[data-design="frost"] .nur-cozy{display:none !important}
 html[data-design="frost"] .nur-frost{display:revert !important}
 html[data-design="frost"]{
-  --bg:#F1F2EE; --card:#FFFFFF; --ink:#0D0D0D; --muted:#5E615A; --muted2:#8A8C85; --line:#CFD0CA; --linie-stark:#0D0D0D;
+  --bg:#FAFAF8; --card:#FFFFFF; --ink:#0D0D0D; --muted:#5E615A; --muted2:#8A8C85; --line:#CFD0CA; --linie-stark:#0D0D0D;
   --peach:#DCE4FF; --accent:#2E5BFF; --accent-d:#1D44D8; --sage:#DCE4FF; --sage-d:#2E5BFF; --butter:#FFE6DC; --rose:#E9EAE5; --lav:#E9EAE5; --sky:#E4EAFF;
-  --flaeche:#FFFFFF; --flaeche2:#E7E8E3; --flaeche3:#F1F2EE; --flaeche-zart:#E4E5E0; --flaeche-zart2:#E4E5E0; --flaeche-hell:#F7F7F4;
+  --flaeche:#FFFFFF; --flaeche2:#E7E8E3; --flaeche3:#F3F3F1; --flaeche-zart:#E4E5E0; --flaeche-zart2:#E4E5E0; --flaeche-hell:#F7F7F4;
   --hinweis-bg:#FFF1EB; --gefahr-bg:#FFEEE8; --gefahr:#C8401A; --aus:#CFD0CA; --rand-gestrichelt:#B9BAB4; --nav-bg:#FFFFFF;
   --btn-schatten:transparent; --shadow:none; --r:4px;
   --graph-balken:#2E5BFF; --graph-hervor:#0D0D0D; --graph-linie2:#0D0D0D; --graph-monat:#2E5BFF;
@@ -811,7 +811,7 @@ html[data-design="frost"] #s-training:not(.abenteuer) .tr-top .mitte{font-family
 html[data-design="frost"] #s-training:not(.abenteuer) .tr-pause-btn.fertig{background:#0D0D0D;box-shadow:none}
 html[data-design="frost"] #s-training:not(.abenteuer) .tr-seite span{border-radius:3px;background:#0D0D0D;color:#fff}
 html[data-design="frost"] #s-training:not(.abenteuer) .tr-bild .naechste{border-radius:3px;color:var(--accent);font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
-html[data-design="frost"] #s-training:not(.abenteuer) .pausiert-hinweis{background:rgba(241,242,238,.8);color:#0D0D0D}
+html[data-design="frost"] #s-training:not(.abenteuer) .pausiert-hinweis{background:rgba(250,250,248,.8);color:#0D0D0D}
 /* Pause: blaue Vollfläche, weiße Schrift – aus der Entfernung erkennbar */
 html[data-design="frost"] #s-training:not(.abenteuer)[data-phase=pause] .tr-name,html[data-design="frost"] #s-training:not(.abenteuer)[data-phase=pause] .tr-besch,
 html[data-design="frost"] #s-training:not(.abenteuer)[data-phase=pause] .tr-top .mitte,html[data-design="frost"] #s-training:not(.abenteuer)[data-phase=pause] .tr-top .mitte small,
@@ -859,7 +859,7 @@ html[data-design="frost"] .version{font-family:var(--mono);font-size:10px;letter
 .dv-cozy i:nth-child(1){height:14px;width:70%;border-radius:999px;background:#F7CDB6}
 .dv-cozy i:nth-child(2){height:16px;border-radius:8px;background:#fff;box-shadow:0 2px 6px rgba(160,110,80,.15)}
 .dv-cozy i:nth-child(3){height:12px;width:50%;border-radius:999px;background:#E3896A}
-.dv-frost{background:#F1F2EE;border-radius:2px;border:1px solid #CFD0CA}
+.dv-frost{background:#FAFAF8;border-radius:2px;border:1px solid #CFD0CA}
 .dv-frost i:nth-child(1){height:14px;width:55%;background:#0D0D0D}
 .dv-frost i:nth-child(2){height:18px;background:#2E5BFF}
 .dv-frost i:nth-child(3){height:8px;width:40%;background:#CFD0CA}
@@ -926,7 +926,7 @@ html[data-design="frost"] .design-karte.an{border-color:#0D0D0D;box-shadow:inset
 
 <script>
 'use strict';
-const APP_VERSION = '1.13.0';
+const APP_VERSION = '1.13.1';
 const $ = s => document.querySelector(s);
 
 /* ---------- Icons ---------- */
@@ -1035,7 +1035,7 @@ function profilLaden(){
 function designAnwenden(){
   const frost = S.design === 'frost';
   document.documentElement.dataset.design = frost ? 'frost' : 'cozy';
-  const m = document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content', frost ? '#F1F2EE' : '#FBF4EC');
+  const m = document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content', frost ? '#FAFAF8' : '#FBF4EC');
 }
 profilLaden();
 const sSpeichern = () => speichern('einstellungen.'+PROFIL, S);
