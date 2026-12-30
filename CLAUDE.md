@@ -65,6 +65,13 @@ Bei jeder Änderung beide Stellen anpassen, sonst laden die Handys das Update ni
 - **Pro Profil in `localStorage`**: `flivfit.einstellungen.<Profil>` (u. a. `letzteZeit`, `letzteKats`, `letzteGeraete`, `letzteRunden`, `rundenpause`), `flivfit.verlauf.<Profil>`, `flivfit.leistung.<Profil>` (eingetragene Wdh./Sekunden), `flivfit.frei.<Profil>` (laufendes freies Training), `flivfit.abenteuer.<Profil>` (siehe Abenteuer). Aktives Profil: `flivfit.profil`.
 - **Verlauf-Einträge** speichern seit v1.11 zusätzlich `uebungIds`, `kategorien`, `geraete` (`trainingsDaten()`), für Abzeichen. Ältere Einträge ohne diese
   Felder werden aus `kats` (nur echte Kategorien) ausgewertet; fehlende Felder führen nicht zu Fehlern.
+  Seit v1.14 zusätzlich `sid` (Session-Kennung wie `t` in den Leistungen), bei Zufall/Plan `ablauf = {bloecke:[{titel, runde?, gruppe?, geraet?, items:[{id, modus, wert}]}],
+  pause, rundenpause?, runden, planId?, name?, kats, geraete, zeit}` (`ablaufVon()`), bei Frei `freiPlanId`.
+- **Training wiederholen** (v1.14, Abschnitt `/* ---------- Training wiederholen`): Tippen auf einen Verlauf-Eintrag → `verlaufDetail()` (Übungsliste,
+  „🔁 Nochmal machen“, nicht beim Abenteuer); in der Übungs-Statistik „🔁“ pro Session (`trainingZuSession()`: `sid` ↔ `t`, sonst Zeitfenster bzw. gleicher Tag).
+  `trainingWiederholen()`: Zufall/Plan → `planAusVerlauf()` → Plan-Vorschau (`PLAN.wiederholung`, Buttons nur 💾 und „Los geht’s“; gespeicherte Pläne
+  übernehmen die Werte); fehlende Übungen werden weggelassen (Toast); ohne `ablauf` aus `uebungIds` mit Standardwerten (Toast „Ältere Trainings: …“).
+  Titel bei Zufall „🔁 Wiederholung vom 28.12.“. Frei → existierender Frei-Plan (über `freiPlanId`, bei alten Einträgen über den Namen) oder freies Training mit `uebungIds`.
 - **Abzeichen** (`flivfit.abzeichen.<Profil>` = `{<reihe-id>:{stufe, datum}, _start:true}`), siehe Abschnitt „Abzeichen & Avatar“.
 - Export (`exportieren()`) erzeugt eine ZIP mit `data/uebungen.json` + `data/bilder/` (inkl. Videos), die Tobi ins Repo hochlädt.
 
@@ -82,7 +89,12 @@ Arme, Beine, Bauch, Rücken, Po, Schulter, Hüfte, Beckenboden, Ganzkörper (9 H
   Zeit anteilig nach Anzahl der Übungen je Gruppe; Plan-Vorschau zeigt die Gruppen als Überschriften („🏋️ Hantel“).
   **Runden** (v1.12, `AUSWAHL.runden`/`S.letzteRunden`: Aus · 2–5): `zirkel()` in `erstellePlan()` wählt N Übungen (eine ausgewogene Runde aus `rundenFolge()`),
   sodass jede R-mal in die Hauptzeit passt (Rundenpausen eingerechnet); Blöcke „Runde r von R“ mit `runde`/`gruppe`, gleiche Reihenfolge in jeder Runde.
-  Mit „Geräte nacheinander“ macht jede Gerätegruppe ihre R Runden komplett. Auf-/Abwärmen je einmal. **Rundenpause** (`rundenPause()`, Einstellung
+  Mit „Geräte nacheinander“ macht jede Gerätegruppe ihre R Runden komplett.
+  **„📌 Fest dabei“** (v1.14, `AUSWAHL.fest` = Übungs-IDs, nicht gespeichert; Auswahl über `renderAuswahl` Zweck `'fest'`): feste Übungen kommen immer in den
+  Hauptteil (auch außerhalb der Kategorien/Geräte), als eigene Gruppe in `rundenFolge()`; `festSichern()` fügt fehlende gleichmäßig verteilt ein und
+  streicht dafür andere Übungen (die häufigste zuerst). Mit Runden in jeder Runde, mit „Geräte nacheinander“ in der passenden Gerätegruppe (sonst wie ohne Gerät).
+  Nur feste Übungen passend → Training nur daraus. Vorschau: 📌 vor dem Namen, Hinweis „Dauert ca. X statt Y Min“. Liste wird beim Start (`starteTraining`)
+  und Profilwechsel geleert; „Neu mischen“ behält sie. `PLAN.fest` = IDs. Auf-/Abwärmen je einmal. **Rundenpause** (`rundenPause()`, Einstellung
   „Rundenpause“ 10–120 s, Standard Pause × 1,5): `bauePhasen()` nimmt sie zwischen Runden derselben Gruppe (Pause-Phase mit `hinweis` „Gleich Runde 3“),
   `planInfo()` rechnet sie mit. Vorschau „🔁 3 Runden“ mit den N Übungen; „Als Plan speichern“ übernimmt Runden, Pause und `rundenpause`
   (Pläne haben optional `rundenpause`, im Plan-Editor einstellbar ab 2 Runden).
@@ -181,6 +193,10 @@ Code im Abschnitt `/* ---------- Statistiken` in `index.html`. Der Verlauf hat d
   je Hauptkategorie „…-Meister“ und je Gerät „…-Fan“ (Trainings 10·25·50·100·200, +200), Frühaufsteher (Start vor 8 Uhr), Nachteule (Start ab 21 Uhr),
   Wochenend-Held (Sa/So) (je 5·15·30·60·100, +50). Einzel: Allrounder (alle Hauptkategorien), Glückspilz (Zufall), Planer (Timer-Plan), Freigeist (Frei).
   Start eines Trainings = `datum − dauer` (Abenteuer: `datum`). Werte in `azStatistik()`/`azWert()`, Stufe in `azStufe()` (nach der letzten Grenze je `plus` eine Stufe).
+- **Frost Mono** (v1.14): `abzeichenSvg(reihe, optik, sterne, zahl)` verzweigt bei `S.design === 'frost'` zu `abzeichenFrostSvg()`: 0 grauer gestrichelter
+  Umriss · 1 weiß mit schwarzer Linie · 2 schwarz · 3 + blauer Ring · 4 + feiner schwarzer Außenring · 5 + blauer Querbalken · 6 blau mit feinem blauem Ring,
+  Sterne weiß über dem Symbol. Mitte: Linien-Symbol aus `AZ_LINIEN` (je Reihen-ID, 24er-Raster), darunter die Stufen-Grenze in Monospace (`azFrostZahl()`).
+  Gesperrte Abzeichen in der Wand und im Detail = Optik 0. Startseiten-Knopf in Frost: letztes Abzeichen + Anzahl (`.frost-az-knopf`).
 - **Optik** (`abzeichenSvg(reihe, optik, sterne)`, `azOptik()`): Sechseck mit Symbol und Reihenfarbe; Optik 0 Umriss · 1 blass · 2 farbig · 3 Rahmen ·
   4 Band · 5 Lorbeer · 6 Krone mit Edelsteinen, danach je Stufe ★ (ab ★★★ Glitzern, bei `prefers-reduced-motion` aus). Rahmenfarbe Silber → Bronze → Gold → Rosé.
   Dranbleiber nutzt alle Optiken (Stufe 1 = Umriss), andere Reihen beginnen bei „farbig“ (Stufe 1 = Optik 2), Einzel-Abzeichen = Optik 2.
@@ -206,7 +222,7 @@ und die `theme-color`; Umschalten ohne Neuladen, Profilwechsel wechselt das Desi
 - **Frost Mono:** hell, reduziert, Schwarz-Weiß mit Blau `#2E5BFF` als Akzent (Orange `#FF6B3D` nur für Hinweise), Ecken 4 px, keine weichen Schatten,
   1-px-Linien, große enge Überschriften, Technik-Labels in System-Monospace (`--mono`, Großbuchstaben, 11 px). Alles im CSS-Block
   `/* ===== v1.13: Design „Frost Mono“` unter `html[data-design="frost"]`. Startseite mit eigenen Bausteinen (`.nur-frost` / `.nur-cozy`):
-  Profil-Label „● FLIVFIT / FLIV“ (Tippen wechselt das Profil), schwarzer Sechseck-Abzeichen-Knopf (`abzeichenKnopf(true)`), Begrüßung „Hallo / Fliv.“,
+  Profil-Label „● FLIVFIT / FLIV“ (Tippen wechselt das Profil), Abzeichen-Knopf in Frost-Optik (`abzeichenKnopf(true)`), Begrüßung „Hallo / Fliv.“,
   `kwText()`, blauer Wochenblock (`frostWoche()`), nummerierte Kategorie-Kacheln, Start-Button mit blauem Pfeilkreis. Timer: Pause = blaue Vollfläche.
 - **Regeln:** Oberflächenfarben der normalen App nur über CSS-Variablen (`--flaeche`, `--flaeche2`, `--hinweis-bg`, `--gefahr`, `--nav-bg`, `--graph-*` …),
   keine neuen fest eingetragenen Hex-Werte in UI-CSS oder UI-Templates. Kategorie-/Gerätefarben, Abzeichen-, Avatar-, Wesen- und Karten-Grafiken bleiben fest.
