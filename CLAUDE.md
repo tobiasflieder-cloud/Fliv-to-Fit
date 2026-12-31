@@ -67,8 +67,8 @@ Bei jeder Änderung beide Stellen anpassen, sonst laden die Handys das Update ni
   Felder werden aus `kats` (nur echte Kategorien) ausgewertet; fehlende Felder führen nicht zu Fehlern.
   Seit v1.14 zusätzlich `sid` (Session-Kennung wie `t` in den Leistungen), bei Zufall/Plan `ablauf = {bloecke:[{titel, runde?, gruppe?, geraet?, items:[{id, modus, wert}]}],
   pause, rundenpause?, runden, planId?, name?, kats, geraete, zeit}` (`ablaufVon()`), bei Frei `freiPlanId`.
-- **Training wiederholen** (v1.14, Abschnitt `/* ---------- Training wiederholen`): Tippen auf einen Verlauf-Eintrag → `verlaufDetail()` (Übungsliste,
-  „🔁 Nochmal machen“, nicht beim Abenteuer); in der Übungs-Statistik „🔁“ pro Session (`trainingZuSession()`: `sid` ↔ `t`, sonst Zeitfenster bzw. gleicher Tag).
+- **Training wiederholen** (v1.14, Abschnitt `/* ---------- Training wiederholen`): „🔁 Nochmal machen“ in der Trainings-Detailansicht (nicht beim Abenteuer);
+  in der Übungs-Statistik „🔁“ pro Session öffnet die Detailansicht des Trainings (`trainingZuSession()`: `sid` ↔ `t`, sonst Zeitfenster bzw. gleicher Tag).
   `trainingWiederholen()`: Zufall/Plan → `planAusVerlauf()` → Plan-Vorschau (`PLAN.wiederholung`, Buttons nur 💾 und „Los geht’s“; gespeicherte Pläne
   übernehmen die Werte); fehlende Übungen werden weggelassen (Toast); ohne `ablauf` aus `uebungIds` mit Standardwerten (Toast „Ältere Trainings: …“).
   Titel bei Zufall „🔁 Wiederholung vom 28.12.“. Frei → existierender Frei-Plan (über `freiPlanId`, bei alten Einträgen über den Namen) oder freies Training mit `uebungIds`.
@@ -185,6 +185,16 @@ Code im Abschnitt `/* ---------- Statistiken` in `index.html`. Der Verlauf hat d
 - **📊 Überblick** (`verlaufUeberblick`, Zeitraum 3 Monate · 1 Jahr · Alles): Minuten und Trainings pro Monat, Kategorien-Verteilung (über `trainingKats`),
   Top 10 Übungen nach Sessions, Trainingsarten (Anzahl und Minuten).
 - Graphen sind eigenes SVG ohne Bibliothek.
+- **Verlauf-Liste** (v1.16, Abschnitt `/* ---------- Verlauf-Liste und Trainings-Detail`): kompakte Zeilen mit Datum-Kachel, „Name · Dauer“ (`trainingName()`:
+  Zufall / 🔁 Wiederholung / Planname / Frei bzw. Frei-Planname / 🌳 Abenteuer), Zeile „Wochentag Uhrzeit · X Übungen · Y Sätze“ (Abenteuer: Angriffe · Wesen),
+  „abgebrochen“ dezent, Kategorien-Farbbalken (`katBalken()`, Anteile nach Sätzen; Cozy Kategorie-Farben, Frost `--kb1…--kb6`), ★-Anzahl neuer Rekorde, „›“.
+  **Zählung** (`trainingZahlen()`): Übungen = verschiedene IDs (Sätze + `uebungIds`, nicht mehr `uebungen`), Sätze = Leistungs-Einträge des Trainings
+  (`trainingSaetze()`: `t === sid`, ohne `sid` über das Zeitfenster des Trainings, Einträge ohne `t` über `d`). Ohne Satzdaten nur die Übungszahl.
+- **Trainings-Detail** (Screen `trainingdetail`, `renderTrainingDetail({datum})`, Zustand `TD`): Kopf mit Datum und 🗑 (Löschen mit Bestätigung), Titel
+  (Frost mit blauem Punkt) + Kategorien, Kacheln Dauer · Wdh. gesamt · Übungen / Sätze · Haltezeit (nur > 0); Abenteuer: Angriffe, EP, Glühbeeren, Wesen.
+  Übungen in der Reihenfolge der Sätze (`uebungGruppen()`: je Übung und Modus Summe, Vergleich zur vorigen Session ↑/↓/±0, Satz-Rekord = Kästchen blau mit ★,
+  Session-Rekord = ★ neben der Summe, gegenüber allen früheren Sessions); danach Übungen ohne Werte („keine Werte gespeichert“). Erst 3 Übungen,
+  „+ X weitere Übungen“ zum Aufklappen. Tippen auf eine Übung → `uebungstat`. Unten „🔁 Nochmal machen“ (nicht beim Abenteuer).
 - **Wochenziel** (v1.15): Minuten pro Woche, pro Profil in `S.wochenziel` (`null` = kein Ziel). Einstellen im Verlauf (Reiter Trainings, Karte „Diese Woche“:
   „🎯 Wochenziel setzen“ bzw. Antippen der Zielanzeige → `wochenzielEinstellen()`, 10–1200 Min in 10er-Schritten, „Kein Ziel“). Anzeige mit Balken und ✓ bei
   erreichtem Ziel (`zielStand()`, zählt wie `dieseWoche()` alle Trainings inkl. Abenteuer) im Verlauf, auf der Startseite (Cozy: im Wochen-Kasten,

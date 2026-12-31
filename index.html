@@ -648,6 +648,63 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
   .wesen .koerper,.figur-bob,.ab-wesen-svg,.partikel,.grummelwolke,.ab-pop.an,.ab-bar.wackel,.konfetti i,.levelup .lu-stern,#s-fertig .gross-em{animation:none !important}
   .partikel,.grummelwolke,.konfetti{display:none}
 }
+/* ===== v1.16: Verlauf-Liste und Trainings-Detail ===== */
+.v-zeile{width:100%;text-align:left;align-items:center}
+.v-zeile .info{min-width:0}
+.v-meta{display:block}
+.v-abbr{font-style:normal;color:var(--muted2);font-weight:600}
+.kat-balken{display:flex;height:4px;border-radius:999px;overflow:hidden;margin-top:6px;gap:1px;max-width:220px}
+.kat-balken i{display:block;min-width:3px}
+.v-sterne{flex:none;font-size:.8rem;font-weight:800;color:var(--accent-d)}
+.v-pfeil{flex:none;font-size:1.4rem;color:var(--muted2);line-height:1;margin-left:2px}
+.td-kopf{align-items:center}
+.td-datum{flex:1;text-align:center;font-weight:700;color:var(--muted);font-size:.88rem}
+.td-titel{font-size:1.8rem;margin:6px 2px 2px;line-height:1.05}
+.td-punkt{display:none}
+.td-kats{color:var(--muted);font-weight:700;font-size:.88rem;margin:0 2px 14px}
+.td-kacheln{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.td-k{padding:14px;border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
+.td-k b{display:block;font-size:1.6rem;line-height:1.1}
+.td-k b small{font-size:.85rem;color:var(--muted)}
+.td-k span{font-size:.78rem;color:var(--muted);font-weight:700}
+.td-k.k1{background:var(--peach)}
+.td-ue{display:block;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--line)}
+.td-ue:last-of-type{border-bottom:0}
+.td-ue-kopf{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.td-summe{flex:none;font-weight:800;font-size:.9rem}
+.vgl{font-style:normal;font-size:.78rem;font-weight:800;margin-left:6px}
+.vgl.hoch{color:var(--vgl-hoch)}
+.vgl.runter{color:var(--gefahr)}
+.vgl.gleich{color:var(--muted2)}
+.td-stern{font-style:normal;color:var(--accent-d);margin-right:4px}
+.saetze-reihe{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.satz{padding:3px 7px;border-radius:8px;background:var(--flaeche);font:700 .78rem var(--mono)}
+.satz i{font-style:normal;color:var(--muted);margin-right:3px}
+.satz.rekord{background:var(--accent);color:#fff}
+.satz.rekord i{color:inherit;opacity:.8}
+.td-mehr{width:100%;padding:10px 0 2px;font-weight:800;color:var(--accent-d);font-size:.88rem}
+#td-nochmal{width:100%;margin-top:4px}
+:root{--vgl-hoch:#5E9A54}
+html[data-design="frost"]{--vgl-hoch:#1F8A4C; --kb1:#2E5BFF; --kb2:#0D0D0D; --kb3:#8A8C85; --kb4:#9DB1FF; --kb5:#5E615A; --kb6:#CFD0CA}
+html[data-design="frost"] .kat-balken{border-radius:0}
+html[data-design="frost"] .v-meta{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+html[data-design="frost"] .v-meta .v-abbr{text-transform:lowercase}
+html[data-design="frost"] .eintrag .tag small{font-family:var(--mono);text-transform:uppercase;font-size:9px;letter-spacing:.06em}
+html[data-design="frost"] .v-sterne{color:var(--accent);font-family:var(--mono)}
+html[data-design="frost"] .td-datum{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+html[data-design="frost"] .td-titel{font-size:2.4rem;letter-spacing:-.04em;line-height:.95}
+html[data-design="frost"] .td-punkt{display:inline;color:var(--accent)}
+html[data-design="frost"] .td-kats{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+html[data-design="frost"] .td-k{border-radius:4px;box-shadow:none;border:1px solid var(--line);background:#fff}
+html[data-design="frost"] .td-k.k1{background:var(--accent);border-color:var(--accent);color:#fff}
+html[data-design="frost"] .td-k.k2{background:#0D0D0D;border-color:#0D0D0D;color:#fff}
+html[data-design="frost"] .td-k.k1 span,html[data-design="frost"] .td-k.k2 span,html[data-design="frost"] .td-k.k1 b small,html[data-design="frost"] .td-k.k2 b small{color:rgba(255,255,255,.75)}
+html[data-design="frost"] .td-k b{letter-spacing:-.04em;font-size:1.9rem}
+html[data-design="frost"] .td-k span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+html[data-design="frost"] .satz{border-radius:2px;background:#fff;border:1px solid var(--line)}
+html[data-design="frost"] .satz.rekord{background:var(--accent);border-color:var(--accent)}
+html[data-design="frost"] .td-mehr{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+html[data-design="frost"] .vgl{font-family:var(--mono)}
 /* ===== v1.15: Wochenziel ===== */
 .wochenziel{display:block;width:100%;margin-top:12px;padding:12px;border-radius:16px;background:var(--flaeche3);text-align:left}
 .wochenziel .wz-kopf{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.9rem;font-weight:700}
@@ -959,6 +1016,7 @@ html[data-design="frost"] .design-karte.an{border-color:#0D0D0D;box-shadow:inset
 <section class="screen abenteuer" id="s-ausruestung"></section>
 <section class="screen" id="s-abzeichen"></section>
 <section class="screen" id="s-uebungstat"></section>
+<section class="screen" id="s-trainingdetail"></section>
 
 <nav class="nav">
   <button data-nav="home"></button>
@@ -973,7 +1031,7 @@ html[data-design="frost"] .design-karte.an{border-color:#0D0D0D;box-shadow:inset
 
 <script>
 'use strict';
-const APP_VERSION = '1.15.0';
+const APP_VERSION = '1.16.0';
 const $ = s => document.querySelector(s);
 
 /* ---------- Icons ---------- */
@@ -1753,23 +1811,6 @@ function trainingWiederholen(v){
   if(!p){ toast('Die Übungen gibt es nicht mehr'); return; }
   if(!p.kats.length) p.kats = ['Mischung'];
   PLAN = p; navigiere('plan');
-}
-// Kleine Detailansicht eines Verlauf-Eintrags mit „🔁 Nochmal machen“
-function verlaufDetail(v){
-  const name = id => (exById(id) || {name:'Gelöschte Übung'}).name;
-  let liste;
-  if(v.ablauf){
-    const bl = v.ablauf.bloecke.filter(b => !b.runde || b.runde === 1);
-    const titel = b => { if(!b.runde || !(v.ablauf.runden > 1)) return b.titel; const t = b.titel.replace(/( · )?Runde \d+ von \d+$/, ''); return `${t ? t + ' · ' : ''}🔁 ${v.ablauf.runden} Runden`; };
-    liste = bl.map(b => `<p class="vd-titel">${esc(titel(b))}</p>`
-      + b.items.map(it => `<div class="vd-zeile"><span>${esc(name(it.id))}</span><b>${it.modus === 'wdh' ? it.wert + ' Wdh.' : fmtSek(it.wert)}</b></div>`).join('')).join('');
-  } else liste = (v.uebungIds || []).map(id => `<div class="vd-zeile"><span>${esc(name(id))}</span></div>`).join('') || '<p class="info-text">Keine Übungen gespeichert.</p>';
-  const d = new Date(v.datum), kann = kannWiederholen(v);
-  modal(`<div class="v-detail"><h2>${esc(v.titel || (v.art === 'frei' ? 'Freies Training' : v.art === 'plan' ? 'Plan' : 'Zufallstraining'))}</h2>
-      <p class="muted" style="margin:0 0 10px">${d.toLocaleDateString('de-DE', {weekday:'short', day:'numeric', month:'numeric', year:'numeric'})}, ${d.toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'})} · ${Math.max(1, Math.round(v.dauer / 60))} Min</p>
-      <div class="vd-liste">${liste}</div>${v.details ? `<p class="info-text" style="margin-top:8px">${esc(v.details)}</p>` : ''}</div>
-    <div class="reihe">${kann ? '<button class="btn" data-a="nochmal">🔁 Nochmal machen</button>' : ''}<button class="btn zweit" data-a="zu">Schließen</button></div>`,
-    (e, zu, m) => { const b = e.target.closest('[data-a]'); if(!b && e.target !== m) return; zu(); if(b && b.dataset.a === 'nochmal') trainingWiederholen(v); });
 }
 // Verlauf-Eintrag zu einer Session einer Übung (Session-Kennung t ↔ sid; ältere Einträge: Zeitfenster bzw. gleicher Tag)
 function trainingZuSession(sess, id){
@@ -3508,7 +3549,7 @@ function renderUebungStat(arg){
     <div class="card"><h3>Letzte Sessions</h3>${alle.length ? alle.slice(-15).reverse().map(s => { const v = trainingZuSession(s, ex.id); return `<div class="sess-zeile"><span>${datumKurz(s.datum)}</span>
       <b>${s.saetze.map(x => (seiteKurz(x.s) ? seiteKurz(x.s) + ' ' : '') + (m === 'zeit' ? x.w + ' s' : x.w)).join(' · ')} = ${m === 'zeit' ? s.summe + ' s' : s.summe}</b>${v ? `<button class="sess-nochmal" data-nochmal="${VERLAUF.indexOf(v)}" aria-label="Training nochmal machen">🔁</button>` : ''}</div>`; }).join('') : '<p class="info-text">Noch keine Einträge.</p>'}</div>`;
   el.querySelector('#us-zur').onclick = zurueck;
-  el.querySelectorAll('[data-nochmal]').forEach(b => b.onclick = () => verlaufDetail(VERLAUF[+b.dataset.nochmal]));
+  el.querySelectorAll('[data-nochmal]').forEach(b => b.onclick = () => navigiere('trainingdetail', true, {datum:VERLAUF[+b.dataset.nochmal].datum}));
   el.querySelectorAll('[data-zr]').forEach(b => b.onclick = () => { US.zeitraum = b.dataset.zr; renderUebungStat(); });
   el.querySelectorAll('[data-modus]').forEach(b => b.onclick = () => { US.modus = b.dataset.modus; renderUebungStat(); });
   graphBinden(el, {'us-info-w':wInfo, 'us-info-s':sInfo});
@@ -4515,6 +4556,131 @@ async function exportieren(){
 }
 
 /* ---------- Verlauf ---------- */
+/* ---------- Verlauf-Liste und Trainings-Detail (v1.16) ---------- */
+// Alle Leistungs-Einträge als flache, nach Zeit sortierte Liste {id, d, m, w, s?, t?}
+function alleSaetze(){
+  const res = [];
+  for(const [id, l] of Object.entries(LEISTUNG)) for(const x of l) res.push(Object.assign({id}, x));
+  return res.sort((a, b) => a.d - b.d);
+}
+// Leistungs-Einträge eines Trainings: über die Session-Kennung (sid ↔ t), bei älteren Einträgen über das Zeitfenster des Trainings
+function trainingSaetze(v, alle = alleSaetze()){
+  const a = v.art === 'abenteuer' ? new Date(v.datum).getTime() : trainingsStart(v).getTime(), b = a + (v.dauer || 0) * 1000;
+  return alle.filter(x => v.sid ? x.t === v.sid : x.t ? x.t >= a - 180000 && x.t <= b + 60000 : x.d >= a - 60000 && x.d <= b + 120000);
+}
+// Anzeigename: Art bzw. Planname
+function trainingName(v){
+  if(v.art === 'abenteuer') return '🌳 Abenteuer';
+  if(v.art === 'plan') return v.titel || 'Plan';
+  if(v.art === 'frei') return v.titel && v.titel !== 'Freies Training' ? v.titel : 'Frei';
+  return v.titel && v.titel.startsWith('🔁') ? '🔁 Wiederholung' : 'Zufall';
+}
+// Übungen (verschiedene IDs), Sätze und neue Rekorde eines Trainings
+function trainingZahlen(v, alle){
+  const saetze = v.art === 'abenteuer' ? [] : trainingSaetze(v, alle);
+  const ids = [...new Set([...saetze.map(x => x.id), ...(v.uebungIds || [])])];
+  const n = ids.length || v.uebungen || 0;
+  const z = {saetze, ids, uebungen:n, sterne:0};
+  if(v.art === 'abenteuer'){
+    const w = (v.wesen || []).length;
+    z.text = `${v.uebungen} ${v.uebungen === 1 ? 'Angriff' : 'Angriffe'}${w ? ` · ${w} ${w === 1 ? 'Wesen' : 'Wesen'}` : ''}`;
+    return z;
+  }
+  z.text = `${n} ${n === 1 ? 'Übung' : 'Übungen'}${saetze.length ? ` · ${saetze.length} ${saetze.length === 1 ? 'Satz' : 'Sätze'}` : ''}`;
+  z.gruppen = uebungGruppen(saetze);
+  z.sterne = z.gruppen.reduce((k, g) => k + (g.satzRekord ? 1 : 0) + (g.sessionRekord ? 1 : 0), 0);
+  return z;
+}
+// Sätze je Übung und Modus (Reihenfolge wie gemacht), mit Vergleich zur vorigen Session und Rekorden (Logik wie in der Übungs-Statistik)
+function uebungGruppen(saetze){
+  const map = new Map();
+  for(const x of saetze){ const k = x.id + '|' + x.m; if(!map.has(k)) map.set(k, {id:x.id, m:x.m, saetze:[]}); map.get(k).saetze.push(x); }
+  return [...map.values()].map(g => {
+    g.summe = g.saetze.reduce((n, x) => n + x.w, 0); g.best = Math.max(...g.saetze.map(x => x.w));
+    const x0 = g.saetze[0], key = x0.t ? 't' + x0.t : 'd' + tagKey(x0.d);
+    const sess = uebungSessions(g.id, g.m), idx = sess.findIndex(s => s.key === key);
+    const frueher = idx > 0 ? sess.slice(0, idx) : [];
+    if(frueher.length){
+      g.diff = g.summe - frueher[frueher.length - 1].summe;
+      g.satzRekord = g.best > Math.max(...frueher.map(s => s.best));
+      g.sessionRekord = g.summe > Math.max(...frueher.map(s => s.summe));
+    }
+    return g;
+  });
+}
+// Dünner Farbbalken mit den Kategorie-Anteilen (gewichtet nach Sätzen, sonst je Übung 1)
+function katBalken(v, z){
+  const anteil = {};
+  const zaehle = (id, n) => { const ex = exById(id); if(!ex) return; const ks = ex.kategorien.filter(k => HAUPT.some(h => h.id === k)); ks.forEach(k => anteil[k] = (anteil[k] || 0) + n / ks.length); };
+  if(z.saetze.length) z.saetze.forEach(x => zaehle(x.id, 1)); else z.ids.forEach(id => zaehle(id, 1));
+  if(!Object.keys(anteil).length) (v.kategorien || v.kats || []).filter(k => HAUPT.some(h => h.id === k)).forEach(k => anteil[k] = 1);
+  const liste = Object.entries(anteil).sort((a, b) => b[1] - a[1]);
+  if(!liste.length) return '';
+  const summe = liste.reduce((n, x) => n + x[1], 0);
+  return `<div class="kat-balken">${liste.map(([k, n], i) => `<i style="flex:${(n / summe).toFixed(3)};background:var(--kb${Math.min(i + 1, 6)}, ${kat(k).farbe})"></i>`).join('')}</div>`;
+}
+let TD = null;   // Zustand der Detailansicht (aufgeklappt)
+function renderTrainingDetail(arg){
+  const el = $('#s-trainingdetail');
+  if(arg && (!TD || TD.token !== arg.token)) TD = {token:arg.token, datum:arg.datum, offen:false};
+  const v = TD && VERLAUF.find(x => x.datum === TD.datum);
+  if(!v){ el.innerHTML = ''; return; }
+  const d = new Date(v.datum), ab = v.art === 'abenteuer', z = trainingZahlen(v, alleSaetze());
+  const kats = [...new Set(z.ids.flatMap(id => (exById(id) || {kategorien:[]}).kategorien).filter(k => HAUPT.some(h => h.id === k)))];
+  const katText = (kats.length ? kats : (v.kategorien || v.kats || []).filter(k => k !== 'Mischung')).join(' · ');
+  const wdh = z.saetze.filter(x => x.m === 'wdh').reduce((n, x) => n + x.w, 0), sek = z.saetze.filter(x => x.m === 'zeit').reduce((n, x) => n + x.w, 0);
+  const kachel = (wert, label, kl = '') => `<div class="td-k ${kl}"><b>${wert}</b><span>${label}</span></div>`;
+  const kacheln = [kachel(`${Math.max(1, Math.round(v.dauer / 60))}<small> min</small>`, 'Dauer', 'k1')];
+  if(ab){
+    kacheln.push(kachel(v.uebungen, v.uebungen === 1 ? 'Angriff' : 'Angriffe', 'k2'), kachel(v.ep || 0, 'EP'), kachel(v.beeren || 0, '🫐 Glühbeeren'),
+      kachel((v.wesen || []).length, 'Wesen aufgeheitert'));
+  } else {
+    kacheln.push(kachel(wdh, 'Wdh. gesamt', 'k2'), kachel(`${z.uebungen}${z.saetze.length ? `<small> / ${z.saetze.length}</small>` : ''}`, z.saetze.length ? 'Übungen / Sätze' : 'Übungen'));
+    if(sek) kacheln.push(kachel(fmtSek(sek), 'Haltezeit'));
+  }
+  // Übungen: zuerst die mit Werten (Reihenfolge wie gemacht), dann die ohne Werte (Ablauf bzw. uebungIds)
+  let zeilen = [];
+  if(ab){
+    zeilen = (v.uebungIds || []).map(id => ({id}));
+  } else {
+    zeilen = z.gruppen.slice();
+    const reihenfolge = v.ablauf ? v.ablauf.bloecke.flatMap(b => b.items.map(it => it.id)) : (v.uebungIds || []);
+    [...new Set(reihenfolge)].filter(id => !zeilen.some(g => g.id === id)).forEach(id => zeilen.push({id}));
+  }
+  const zeile = g => {
+    const ex = exById(g.id), name = ex ? ex.name : 'Gelöschte Übung';
+    if(!g.saetze) return `<button class="td-ue" ${ex ? `data-ue="${esc(g.id)}"` : ''}><div class="td-ue-kopf"><b>${esc(name)}</b></div>${ab ? '' : '<small class="muted">keine Werte gespeichert</small>'}</button>`;
+    const einheit = g.m === 'zeit' ? ' s' : '';
+    const vgl = g.diff == null ? '' : g.diff > 0 ? `<em class="vgl hoch">↑${g.diff}</em>` : g.diff < 0 ? `<em class="vgl runter">↓${-g.diff}</em>` : '<em class="vgl gleich">±0</em>';
+    let rekordGesetzt = false;
+    const kaesten = g.saetze.map(x => {
+      const rek = g.satzRekord && !rekordGesetzt && x.w === g.best; if(rek) rekordGesetzt = true;
+      return `<span class="satz ${rek ? 'rekord' : ''}">${seiteKurz(x.s) ? `<i>${seiteKurz(x.s)}</i>` : ''}${x.w}${einheit}${rek ? ' ★' : ''}</span>`;
+    }).join('');
+    return `<button class="td-ue" data-ue="${esc(g.id)}"><div class="td-ue-kopf"><b>${esc(name)}</b><span class="td-summe">${g.sessionRekord ? '<em class="td-stern">★</em>' : ''}${g.m === 'zeit' ? fmtSek(g.summe) : g.summe + ' Wdh.'}${vgl}</span></div>
+      <div class="saetze-reihe">${kaesten}</div></button>`;
+  };
+  const sichtbar = TD.offen ? zeilen : zeilen.slice(0, 3), rest = zeilen.length - 3;
+  el.innerHTML = `
+    <div class="kopf td-kopf"><button class="icon-btn" id="td-zur">${I.zurueck}</button><div class="td-datum">${d.toLocaleDateString('de-DE', {weekday:'short', day:'numeric', month:'numeric', year:'numeric'})} · ${d.toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'})}</div>
+      <button class="icon-btn" id="td-weg" aria-label="Training löschen">${I.muell}</button></div>
+    <h1 class="td-titel">${esc(trainingName(v))}<b class="td-punkt">.</b></h1>
+    <div class="td-kats">${esc(katText)}${v.vollstaendig ? '' : ' · abgebrochen'}</div>
+    <div class="td-kacheln">${kacheln.join('')}</div>
+    ${zeilen.length ? `<div class="card"><h3>${ab ? 'Angriffe' : 'Übungen'}</h3>${sichtbar.map(zeile).join('')}
+      ${rest > 0 ? `<button class="td-mehr" id="td-mehr">${TD.offen ? 'weniger anzeigen' : `+ ${rest} weitere ${rest === 1 ? 'Übung' : 'Übungen'}`}</button>` : ''}</div>` : ''}
+    ${kannWiederholen(v) ? '<button class="btn" id="td-nochmal">🔁 Nochmal machen</button>' : ''}`;
+  el.querySelector('#td-zur').onclick = zurueck;
+  el.querySelector('#td-weg').onclick = async () => {
+    if(await frage('Eintrag löschen?', 'Dieses Training wird aus dem Verlauf entfernt.', 'Löschen', 'Abbrechen', true)){
+      const i = VERLAUF.indexOf(v); if(i >= 0){ VERLAUF.splice(i, 1); vSpeichern(); }
+      zurueck();
+    }
+  };
+  const mehr = el.querySelector('#td-mehr'); if(mehr) mehr.onclick = () => { TD.offen = !TD.offen; renderTrainingDetail(); };
+  el.querySelectorAll('[data-ue]').forEach(b => b.onclick = () => navigiere('uebungstat', true, {id:b.dataset.ue}));
+  const n = el.querySelector('#td-nochmal'); if(n) n.onclick = () => trainingWiederholen(v);
+}
 function renderVerlauf(){
   const el = $('#s-verlauf');
   const reiter = `<div class="modus-tabs v-tabs">${[['trainings','Trainings'],['uebungen','📈 Übungen'],['ueberblick','📊 Überblick']].map(([k, t]) => `<button class="${V_TAB===k?'an':''}" data-vtab="${k}">${t}</button>`).join('')}</div>`;
@@ -4554,23 +4720,19 @@ function renderVerlauf(){
         : `<button class="btn zweit klein" id="v-ziel" style="margin-top:12px;width:100%">🎯 Wochenziel setzen</button>`)(zielStand())}
     </div>
     <div class="card"><h3>Alle Trainings <span class="muted" style="font-weight:700">· ${VERLAUF.length} · ${gesamtMin} Min</span></h3>
-      ${VERLAUF.length ? VERLAUF.slice(0, 100).map((v, i) => {
-        const d = new Date(v.datum);
-        return `<div class="eintrag"><div class="tag ${v.vollstaendig?'':'halb'}">${d.getDate()}<small>${d.toLocaleDateString('de-DE',{month:'short'})}</small></div>
-          <div class="info" data-v="${i}"><b>${artIcon(v)}${Math.max(1, Math.round(v.dauer/60))} Min · ${v.uebungen} ${v.art === 'abenteuer' ? (v.uebungen === 1 ? 'Angriff' : 'Angriffe') : 'Übungen'}</b><span>${d.toLocaleDateString('de-DE',{weekday:'short'})}, ${d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} · ${esc(v.titel || (v.kats||[]).join(', '))}${v.vollstaendig ? '' : ' · abgebrochen'}</span>
-          ${v.details ? `<span class="details">${esc(v.details)}</span>` : ''}</div>
-          <button class="weg" data-weg="${i}" aria-label="Eintrag löschen">${I.x}</button></div>`;
-      }).join('') : `<div class="leer-box"><span class="em">🌱</span>Noch keine Trainings. Dein erstes wartet!</div>`}
+      ${VERLAUF.length ? (() => { const alle = alleSaetze(); return VERLAUF.slice(0, 100).map((v, i) => {
+        const d = new Date(v.datum), z = trainingZahlen(v, alle), mon = d.toLocaleDateString('de-DE', {month:'short'}).replace('.', '');
+        return `<button class="eintrag v-zeile" data-v="${i}"><div class="tag ${v.vollstaendig?'':'halb'}">${d.getDate()}<small>${mon}</small></div>
+          <div class="info"><b>${esc(trainingName(v))} · ${Math.max(1, Math.round(v.dauer/60))} min</b>
+          <span class="v-meta">${d.toLocaleDateString('de-DE',{weekday:'short'}).replace('.', '')} ${d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} · ${z.text}${v.vollstaendig ? '' : ' · <em class="v-abbr">abgebrochen</em>'}</span>
+          ${katBalken(v, z)}</div>
+          ${z.sterne ? `<span class="v-sterne">★ ${z.sterne}</span>` : ''}<span class="v-pfeil">›</span></button>`;
+      }).join(''); })() : `<div class="leer-box"><span class="em">🌱</span>Noch keine Trainings. Dein erstes wartet!</div>`}
     </div>`;
   el.querySelector('#v-abzeichen').onclick = () => navigiere('abzeichen');
   el.querySelectorAll('[data-vtab]').forEach(b => b.onclick = () => { V_TAB = b.dataset.vtab; renderVerlauf(); });
-  el.querySelectorAll('[data-v]').forEach(b => b.onclick = () => verlaufDetail(VERLAUF[+b.dataset.v]));
+  el.querySelectorAll('[data-v]').forEach(b => b.onclick = () => navigiere('trainingdetail', true, {datum:VERLAUF[+b.dataset.v].datum}));
   el.querySelector('#v-ziel').onclick = async () => { if(await wochenzielEinstellen()) renderVerlauf(); };
-  el.querySelectorAll('[data-weg]').forEach(b => b.onclick = async () => {
-    if(await frage('Eintrag löschen?', 'Dieses Training wird aus dem Verlauf entfernt.', 'Löschen', 'Abbrechen', true)){
-      VERLAUF.splice(+b.dataset.weg, 1); vSpeichern(); renderVerlauf();
-    }
-  });
 }
 
 /* ---------- Einstellungen ---------- */
@@ -4638,7 +4800,7 @@ function renderEinstellungen(){
 
 /* ---------- Start ---------- */
 const RENDER = {home:renderHome, plan:renderPlan, fertig:renderFertig, uebungen:renderUebungen, edit:renderEdit, verlauf:renderVerlauf,
-                einstellungen:renderEinstellungen, auswahl:renderAuswahl, frei:renderFrei, planedit:renderPlanEdit, freundebuch:renderFreundebuch, laden:renderLaden, ausruestung:renderAusruestung, abzeichen:renderAbzeichen, uebungstat:renderUebungStat};
+                einstellungen:renderEinstellungen, auswahl:renderAuswahl, frei:renderFrei, planedit:renderPlanEdit, freundebuch:renderFreundebuch, laden:renderLaden, ausruestung:renderAusruestung, abzeichen:renderAbzeichen, uebungstat:renderUebungStat, trainingdetail:renderTrainingDetail};
 document.querySelectorAll('.nav button').forEach(b => {
   const k = b.dataset.nav;
   b.innerHTML = {home:I.home + 'Training', uebungen:I.liste + 'Übungen', verlauf:I.verlauf + 'Verlauf'}[k];
