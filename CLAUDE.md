@@ -185,6 +185,10 @@ Code im Abschnitt `/* ---------- Statistiken` in `index.html`. Der Verlauf hat d
 - **📊 Überblick** (`verlaufUeberblick`, Zeitraum 3 Monate · 1 Jahr · Alles): Minuten und Trainings pro Monat, Kategorien-Verteilung (über `trainingKats`),
   Top 10 Übungen nach Sessions, Trainingsarten (Anzahl und Minuten).
 - Graphen sind eigenes SVG ohne Bibliothek.
+- **Wochenziel** (v1.15): Minuten pro Woche, pro Profil in `S.wochenziel` (`null` = kein Ziel). Einstellen im Verlauf (Reiter Trainings, Karte „Diese Woche“:
+  „🎯 Wochenziel setzen“ bzw. Antippen der Zielanzeige → `wochenzielEinstellen()`, 10–1200 Min in 10er-Schritten, „Kein Ziel“). Anzeige mit Balken und ✓ bei
+  erreichtem Ziel (`zielStand()`, zählt wie `dieseWoche()` alle Trainings inkl. Abenteuer) im Verlauf, auf der Startseite (Cozy: im Wochen-Kasten,
+  Frost: „ZIEL 60 MIN ✓“ im blauen Wochenblock). Fertig-Screen: einmal pro Woche „🎯 Wochenziel geschafft!“ (`zielFeierHtml()`, Merker `S.zielGefeiert` = Wochenstart).
 
 ## Abzeichen & Avatar (v1.11)
 - **Abzeichen** (`AZ_REIHEN`, Code im Abschnitt `/* ---------- Abzeichen` in `index.html`): pro Profil, für alle Trainings inkl. Abenteuer (jeder Verlauf-Eintrag).

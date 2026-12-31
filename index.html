@@ -648,6 +648,35 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
   .wesen .koerper,.figur-bob,.ab-wesen-svg,.partikel,.grummelwolke,.ab-pop.an,.ab-bar.wackel,.konfetti i,.levelup .lu-stern,#s-fertig .gross-em{animation:none !important}
   .partikel,.grummelwolke,.konfetti{display:none}
 }
+/* ===== v1.15: Wochenziel ===== */
+.wochenziel{display:block;width:100%;margin-top:12px;padding:12px;border-radius:16px;background:var(--flaeche3);text-align:left}
+.wochenziel .wz-kopf{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.9rem;font-weight:700}
+.wochenziel i,.ziel-mini i,.fw-ziel i{display:block;height:8px;border-radius:999px;background:var(--flaeche-zart);margin:8px 0 6px;overflow:hidden}
+.wochenziel i b,.ziel-mini i b,.fw-ziel i b{display:block;height:100%;border-radius:inherit;background:var(--accent);transition:width .4s}
+.wochenziel.ok i b,.ziel-mini.ok i b{background:var(--sage-d)}
+.wochenziel small{color:var(--muted);font-weight:600;font-size:.78rem}
+.wz-haken{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--sage-d);color:#fff;font-size:.75rem;margin-right:2px}
+.ziel-mini{display:block;margin-top:6px;font-size:.78rem;font-weight:700;color:var(--muted)}
+.ziel-mini i{height:5px;margin:4px 0 0}
+.ziel-mini.ok{color:var(--sage-d)}
+.ziel-feier{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 14px;border-radius:18px;background:var(--hinweis-bg);margin:0 0 16px;animation:zielPop .6s ease}
+.ziel-feier .em{font-size:1.8rem}
+.ziel-feier small{display:block;color:var(--muted);font-weight:600}
+@keyframes zielPop{0%{transform:scale(.8);opacity:0}60%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion: reduce){ .ziel-feier{animation:none} }
+html[data-design="frost"] .wochenziel{border-radius:4px;background:#fff;border:1px solid var(--line)}
+html[data-design="frost"] .wochenziel.ok{border-color:var(--accent)}
+html[data-design="frost"] .wochenziel .wz-kopf span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+html[data-design="frost"] .wochenziel i,html[data-design="frost"] .ziel-mini i{border-radius:0;height:4px}
+html[data-design="frost"] .wochenziel.ok i b{background:var(--accent)}
+html[data-design="frost"] .wz-haken{border-radius:2px;background:var(--accent)}
+html[data-design="frost"] .wochenziel small{font-family:var(--mono);font-size:10px;letter-spacing:.04em}
+html[data-design="frost"] .ziel-feier{border-radius:4px;background:var(--accent);color:#fff}
+html[data-design="frost"] .ziel-feier small{color:rgba(255,255,255,.85)}
+html[data-design="frost"] .fw-ziel{margin:0 0 10px}
+html[data-design="frost"] .fw-ziel .mono-label{color:#fff}
+html[data-design="frost"] .fw-ziel i{height:3px;border-radius:0;background:rgba(255,255,255,.3);margin:5px 0 0}
+html[data-design="frost"] .fw-ziel i b{background:#fff;border-radius:0}
 /* ===== v1.14: Fest dabei, Verlauf-Detail ===== */
 .fest-bereich{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .fest-kopf{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
@@ -944,7 +973,7 @@ html[data-design="frost"] .design-karte.an{border-color:#0D0D0D;box-shadow:inset
 
 <script>
 'use strict';
-const APP_VERSION = '1.14.0';
+const APP_VERSION = '1.15.0';
 const $ = s => document.querySelector(s);
 
 /* ---------- Icons ---------- */
@@ -1040,7 +1069,7 @@ const profilInfo = id => PROFILE.find(p => p.id === id) || PROFILE[0];
 let PROFIL = laden('profil', 'Fliv');
 if(!PROFILE.some(p => p.id === PROFIL)) PROFIL = 'Fliv';
 
-const DEFAULTS = {uebungDauer:30, pause:15, wechsel:5, freiPause:60, aufwaermen:true, abwaermen:true, toene:true, lautstaerke:'laut', vibration:true, letzteZeit:15, letzteKats:[], letzteGeraete:[], geraeteNacheinander:false, letzteRunden:0, rundenpause:null, design:'cozy', modus:'zufall'};
+const DEFAULTS = {uebungDauer:30, pause:15, wechsel:5, freiPause:60, aufwaermen:true, abwaermen:true, toene:true, lautstaerke:'laut', vibration:true, letzteZeit:15, letzteKats:[], letzteGeraete:[], geraeteNacheinander:false, letzteRunden:0, rundenpause:null, design:'cozy', wochenziel:null, zielGefeiert:null, modus:'zufall'};
 let S, VERLAUF, LEISTUNG;
 function profilLaden(){
   S = Object.assign({}, DEFAULTS, laden('einstellungen.'+PROFIL, {}));
@@ -1269,11 +1298,11 @@ function eingabe(titel, text, wert=''){
   });
 }
 // Zahl eintragen (geschaffte Wiederholungen / Sekunden)
-function zaehler({titel, text='', wert, min=0, max=999, step=1, einheit='', loeschen=false}){
+function zaehler({titel, text='', wert, min=0, max=999, step=1, einheit='', loeschen=false, loeschenText='Eintrag löschen'}){
   return new Promise(res => {
     modal(`<h2>${titel}</h2>${text ? `<p>${text}</p>` : ''}
       <div class="zaehler"><button data-d="-${step}">−</button><div><input type="number" inputmode="numeric" id="z-wert" value="${wert}"><small>${einheit}</small></div><button data-d="${step}">+</button></div>
-      <div class="reihe"><button class="btn" data-a="ok">${I.check} Speichern</button>${loeschen ? `<button class="btn gefahr" data-a="del">${I.muell} Eintrag löschen</button>` : ''}<button class="btn zweit" data-a="x">Abbrechen</button></div>`,
+      <div class="reihe"><button class="btn" data-a="ok">${I.check} Speichern</button>${loeschen ? `<button class="btn gefahr" data-a="del">${I.muell} ${loeschenText}</button>` : ''}<button class="btn zweit" data-a="x">Abbrechen</button></div>`,
       (e, zu, m) => {
         const inp = m.querySelector('#z-wert');
         const d = e.target.closest('[data-d]');
@@ -1360,6 +1389,26 @@ function dieseWoche(){
   const e = VERLAUF.filter(v => new Date(v.datum).getTime() >= ws);
   return {anzahl:e.length, min:Math.round(e.reduce((s, v) => s + v.dauer, 0)/60)};
 }
+/* Wochenziel (v1.15): Minuten pro Woche, pro Profil in S.wochenziel (null = kein Ziel) */
+function zielStand(){
+  const ziel = S.wochenziel, min = dieseWoche().min;
+  return ziel ? {ziel, min, geschafft: min >= ziel, anteil: Math.min(1, min / ziel)} : null;
+}
+async function wochenzielEinstellen(){
+  const v = await zaehler({titel:'🎯 Wochenziel', text:'Wie viele Minuten möchtest du pro Woche trainieren?', wert:S.wochenziel || 60, min:10, max:1200, step:10,
+                           einheit:'Minuten pro Woche', loeschen:!!S.wochenziel, loeschenText:'Kein Ziel'});
+  if(v === null) return false;
+  S.wochenziel = v === 'loeschen' ? null : v; sSpeichern();
+  toast(S.wochenziel ? `Wochenziel: ${S.wochenziel} Min` : 'Kein Wochenziel');
+  return true;
+}
+// Fertig-Screen: einmal pro Woche feiern, wenn das Ziel erreicht ist
+function zielFeierHtml(){
+  const z = zielStand(), ws = wochenStart(new Date()).getTime();
+  if(!z || !z.geschafft || S.zielGefeiert === ws) return '';
+  S.zielGefeiert = ws; sSpeichern();
+  return `<div class="ziel-feier"><span class="em">🎯</span><div><b>Wochenziel geschafft!</b><small>${z.min} von ${z.ziel} Min diese Woche</small></div></div>`;
+}
 // Frost Mono: „KW 52 — SA 26.12.“ und blauer Wochenblock
 function kwText(d = new Date()){
   const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())), tag = t.getUTCDay() || 7;
@@ -1374,6 +1423,7 @@ function frostWoche(w){
   const max = Math.max(15, ...min);
   return `<div class="frost-woche nur-frost"><div class="mono-label">DIESE WOCHE</div>
     <div class="fw-zahl"><b>${w.min}</b><span>min · ${w.anzahl} ${w.anzahl === 1 ? 'Training' : 'Trainings'}</span></div>
+    ${(z => z ? `<div class="fw-ziel"><span class="mono-label">ZIEL ${z.ziel} MIN${z.geschafft ? ' ✓' : ` · NOCH ${z.ziel - z.min}`}</span><i><b style="width:${Math.round(z.anteil * 100)}%"></b></i></div>` : '')(zielStand())}
     <div class="fw-balken">${min.map((m, i) => `<div><i class="${i === heute ? 'heute' : ''}" style="height:${m ? Math.max(10, 100 * m / max) : 6}%"></i><span>${'MDMDFSS'[i]}</span></div>`).join('')}</div></div>`;
 }
 function tageszeitGruss(){ const h = new Date().getHours(); return h < 11 ? 'Guten Morgen' : h < 18 ? 'Hallo' : 'Guten Abend'; }
@@ -1464,7 +1514,8 @@ function renderHome(){
     ${frostWoche(w)}
     <div class="woche-mini nur-cozy"><span class="em">${w.anzahl ? '🌱' : '☕'}</span>
       <div>${w.anzahl ? `Diese Woche: ${w.anzahl} ${w.anzahl===1?'Training':'Trainings'} · ${w.min} Min` : 'Diese Woche noch kein Training'}
-      <small>${w.anzahl ? 'Schön dabei, weiter so!' : 'Perfekter Moment für ein paar Minuten.'}</small></div></div>
+      <small>${w.anzahl ? 'Schön dabei, weiter so!' : 'Perfekter Moment für ein paar Minuten.'}</small>
+      ${(z => z ? `<span class="ziel-mini ${z.geschafft ? 'ok' : ''}">🎯 ${z.geschafft ? `Wochenziel geschafft ✓` : `${z.min} / ${z.ziel} Min`}<i><b style="width:${Math.round(z.anteil * 100)}%"></b></i></span>` : '')(zielStand())}</div></div>
     <div class="modus-tabs">${[['zufall','🎲 Zufall'],['plaene','📋 Pläne'],['frei','✍️ Frei'],['abenteuer','🌳 Abenteuer']].map(([k, t]) => `<button class="${modus===k?'an':''}" data-modus="${k}">${t}</button>`).join('')}</div>
     ${inhalt}`;
   el.querySelector('#h-einst').onclick = () => navigiere('einstellungen');
@@ -3850,6 +3901,7 @@ function renderFertig(e){
       <div><b>${e.uebungen}</b><span>Übungen</span></div>
       <div><b>${dieseWoche().anzahl}</b><span>diese Woche</span></div>
     </div>
+    ${zielFeierHtml()}
     <p class="muted" style="font-weight:700;margin:0 0 8px">${esc(e.titel || e.kats.join(' · '))}</p>
     ${e.details ? `<p class="muted" style="font-weight:600;margin:0 0 24px;font-size:.88rem">${esc(e.details)}</p>` : '<div style="height:16px"></div>'}
     <button class="btn" id="f-ok">Fertig</button>`;
@@ -4497,6 +4549,9 @@ function renderVerlauf(){
         <div><b>${w.min}</b><span>Minuten</span></div>
         <div><b>${serie}</b><span>${serie===1?'Woche':'Wochen'} in Folge</span></div>
       </div>
+      ${(z => z ? `<button class="wochenziel ${z.geschafft ? 'ok' : ''}" id="v-ziel"><div class="wz-kopf"><span>🎯 Wochenziel</span><b>${z.geschafft ? '<span class="wz-haken">✓</span> Geschafft · ' : ''}${z.min} / ${z.ziel} Min</b></div>
+          <i><b style="width:${Math.round(z.anteil * 100)}%"></b></i><small>${z.geschafft ? 'Super, diese Woche ist geschafft!' : `Noch ${z.ziel - z.min} Min bis zum Ziel`} · Antippen zum Ändern</small></button>`
+        : `<button class="btn zweit klein" id="v-ziel" style="margin-top:12px;width:100%">🎯 Wochenziel setzen</button>`)(zielStand())}
     </div>
     <div class="card"><h3>Alle Trainings <span class="muted" style="font-weight:700">· ${VERLAUF.length} · ${gesamtMin} Min</span></h3>
       ${VERLAUF.length ? VERLAUF.slice(0, 100).map((v, i) => {
@@ -4510,6 +4565,7 @@ function renderVerlauf(){
   el.querySelector('#v-abzeichen').onclick = () => navigiere('abzeichen');
   el.querySelectorAll('[data-vtab]').forEach(b => b.onclick = () => { V_TAB = b.dataset.vtab; renderVerlauf(); });
   el.querySelectorAll('[data-v]').forEach(b => b.onclick = () => verlaufDetail(VERLAUF[+b.dataset.v]));
+  el.querySelector('#v-ziel').onclick = async () => { if(await wochenzielEinstellen()) renderVerlauf(); };
   el.querySelectorAll('[data-weg]').forEach(b => b.onclick = async () => {
     if(await frage('Eintrag löschen?', 'Dieses Training wird aus dem Verlauf entfernt.', 'Löschen', 'Abbrechen', true)){
       VERLAUF.splice(+b.dataset.weg, 1); vSpeichern(); renderVerlauf();
