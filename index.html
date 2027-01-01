@@ -648,6 +648,14 @@ body[data-screen=home] .nav,body[data-screen=uebungen] .nav,body[data-screen=ver
   .wesen .koerper,.figur-bob,.ab-wesen-svg,.partikel,.grummelwolke,.ab-pop.an,.ab-bar.wackel,.konfetti i,.levelup .lu-stern,#s-fertig .gross-em{animation:none !important}
   .partikel,.grummelwolke,.konfetti{display:none}
 }
+/* ===== v1.17: Nicht dabei, Vorschau bearbeiten ===== */
+.nicht-chip{text-decoration:line-through;text-decoration-color:var(--muted2)}
+.nicht-chip span{text-decoration:none;display:inline-block;opacity:.7;margin-left:2px}
+.plan-item.tippbar{cursor:pointer}
+.geaendert{font-style:normal;color:var(--muted2);font-weight:700;font-size:.85em}
+.vm-liste{display:flex;flex-direction:column;gap:8px}
+.vm-liste .reihe{margin:0}
+.vm-liste .btn[disabled]{opacity:.4}
 /* ===== v1.16: Verlauf-Liste und Trainings-Detail ===== */
 .v-zeile{width:100%;text-align:left;align-items:center}
 .v-zeile .info{min-width:0}
@@ -1031,7 +1039,7 @@ html[data-design="frost"] .design-karte.an{border-color:#0D0D0D;box-shadow:inset
 
 <script>
 'use strict';
-const APP_VERSION = '1.16.0';
+const APP_VERSION = '1.17.0';
 const $ = s => document.querySelector(s);
 
 /* ---------- Icons ---------- */
@@ -1219,6 +1227,7 @@ function norm(ex){
   ex.werte = w;
   if(!Array.isArray(ex.geraete)) ex.geraete = (STD_GERAETE[ex.id] || []).slice();
   if(![1, 2, 3].includes(ex.staerke)) ex.staerke = 2;   // Stärke im Abenteuer
+  if(!Array.isArray(ex.aehnlich)) ex.aehnlich = [];   // v1.17: ähnliche Übungen (IDs, symmetrisch)
   // Bilder/Videos vom GitHub-Stand mit ?v=<geaendert> laden: Wird eine Datei gleichen Namens ersetzt (Übung geändert),
   // ist die URL neu und das Handy lädt sie frisch statt aus dem Zwischenspeicher.
   if(Array.isArray(ex.bilder) && ex.geaendert) ex.bilder = ex.bilder.map(b => typeof b === 'string' && !b.includes('?') ? `${b}?v=${ex.geaendert}` : b);
@@ -1230,6 +1239,16 @@ const plaeneAktiv = () => PLAENE.filter(p => p.profil === PROFIL && p.art !== 'f
 const freiPlaeneAktiv = () => PLAENE.filter(p => p.profil === PROFIL && p.art === 'frei');     // Frei-Pläne (Reiter „Frei“)
 const hatKat = (ex, k) => ex.kategorien.includes(k);
 const exById = id => POOL.find(u => u.id === id);
+// Ähnlich-Gruppe: alle Übungen, die über „aehnlich“ verbunden sind (auch über mehrere Ecken; Verweise in beide Richtungen, gelöschte ignoriert)
+function aehnlichGruppe(id){
+  const gruppe = new Set([id]), offen = [id];
+  while(offen.length){
+    const x = offen.pop(), ex = exById(x);
+    const nachbarn = new Set([...((ex && ex.aehnlich) || []), ...POOL.filter(u => (u.aehnlich || []).includes(x)).map(u => u.id)]);
+    nachbarn.forEach(n => { if(!gruppe.has(n) && exById(n)){ gruppe.add(n); offen.push(n); } });
+  }
+  return gruppe;
+}
 
 /* Vorgabe einer Übung: Zeit oder Wiederholungen (pro Profil, optional im Plan überschrieben) */
 function wertVon(ex, p = PROFIL, ov){
@@ -1438,7 +1457,7 @@ document.addEventListener('visibilitychange', () => { if(document.visibilityStat
 
 /* ---------- Startseite ---------- */
 const ZEITEN = [10, 15, 20, 30, 45];
-const AUSWAHL = {zeit: S.letzteZeit, kats: new Set(S.letzteKats), geraete: new Set(S.letzteGeraete), runden: S.letzteRunden || 0, fest: []};   // fest: „📌 Fest dabei“ (wird nicht gespeichert)
+const AUSWAHL = {zeit: S.letzteZeit, kats: new Set(S.letzteKats), geraete: new Set(S.letzteGeraete), runden: S.letzteRunden || 0, fest: [], nicht: []};   // fest: „📌 Fest dabei“ (wird nicht gespeichert)
 // Rundenpause: eigene Einstellung, Standard = Pause × 1,5 (10–120 s)
 const rundenPause = () => S.rundenpause != null ? S.rundenpause : Math.min(120, Math.max(10, Math.round(S.pause * 1.5)));
 function wochenStart(d){ const x = new Date(d); x.setHours(0,0,0,0); x.setDate(x.getDate() - ((x.getDay()+6) % 7)); return x; }
@@ -1489,7 +1508,7 @@ function profilWechseln(id){
   if(id === PROFIL) return;
   PROFIL = id; speichern('profil', PROFIL);
   profilLaden();
-  AUSWAHL.zeit = S.letzteZeit; AUSWAHL.kats = new Set(S.letzteKats); AUSWAHL.geraete = new Set(S.letzteGeraete); AUSWAHL.runden = S.letzteRunden || 0; AUSWAHL.fest = [];
+  AUSWAHL.zeit = S.letzteZeit; AUSWAHL.kats = new Set(S.letzteKats); AUSWAHL.geraete = new Set(S.letzteGeraete); AUSWAHL.runden = S.letzteRunden || 0; AUSWAHL.fest = []; AUSWAHL.nicht = [];
   FILTER_PROFIL = PROFIL;
   FREI = laden('frei.'+PROFIL, null);
   abLaden(); azLaden();
@@ -1526,6 +1545,9 @@ function renderHome(){
       <div class="fest-bereich"><div class="fest-kopf"><b>📌 Fest dabei</b><button class="btn klein zweit" id="h-fest">+ Übung</button></div>
         ${AUSWAHL.fest.length ? `<div class="chips">${AUSWAHL.fest.map(exById).filter(Boolean).map(ex => `<button class="chip an fest-chip" data-fest-weg="${esc(ex.id)}">${esc(ex.name)} <span aria-label="entfernen">✕</span></button>`).join('')}</div>`
           : '<p class="info-text" style="margin:4px 0 0;font-size:.8rem">Übungen, die heute auf jeden Fall drankommen sollen</p>'}</div>
+      <div class="fest-bereich"><div class="fest-kopf"><b>🚫 Nicht dabei</b><button class="btn klein zweit" id="h-nicht">+ Übung</button></div>
+        ${AUSWAHL.nicht.length ? `<div class="chips">${AUSWAHL.nicht.map(exById).filter(Boolean).map(ex => `<button class="chip nicht-chip" data-nicht-weg="${esc(ex.id)}">${esc(ex.name)} <span aria-label="entfernen">✕</span></button>`).join('')}</div>`
+          : '<p class="info-text" style="margin:4px 0 0;font-size:.8rem">Übungen, die heute ausgelassen werden</p>'}</div>
     </div>
     <div class="card"><h3>Womit? <span class="muted" style="font-weight:600;font-size:.88rem">· ${AUSWAHL.geraete.size ? 'mehrere möglich' : 'Alle Geräte'}</span></h3>
       <div class="chips">${['ohne', ...GERAETE.map(g => g.id)].map(g => `<button class="chip ${AUSWAHL.geraete.has(g)?'an':''}" data-geraet="${g}">${geraet(g).emoji} ${geraetName(g)}</button>`).join('')}</div>
@@ -1605,6 +1627,8 @@ function renderHome(){
       merkeAuswahl(); renderHome();
     });
     el.querySelector('#h-fest').onclick = () => navigiere('auswahl', true, {zweck:'fest', vorauswahl:[...AUSWAHL.fest]});
+    el.querySelector('#h-nicht').onclick = () => navigiere('auswahl', true, {zweck:'nicht', vorauswahl:[...AUSWAHL.nicht]});
+    el.querySelectorAll('[data-nicht-weg]').forEach(b => b.onclick = () => { AUSWAHL.nicht = AUSWAHL.nicht.filter(id => id !== b.dataset.nichtWeg); renderHome(); });
     el.querySelectorAll('[data-fest-weg]').forEach(b => b.onclick = () => { AUSWAHL.fest = AUSWAHL.fest.filter(id => id !== b.dataset.festWeg); renderHome(); });
     const na = el.querySelector('#h-nacheinander'); if(na) na.onclick = () => { S.geraeteNacheinander = !S.geraeteNacheinander; sSpeichern(); renderHome(); };
     el.querySelector('#h-los').onclick = () => {
@@ -1711,10 +1735,22 @@ const gewaehlteGeraete = () => GERAETE.map(g => g.id).filter(g => AUSWAHL.geraet
 const geraeteNacheinanderAktiv = () => S.geraeteNacheinander && gewaehlteGeraete().length >= 2;
 function erstellePlan(){
   const gesamt = AUSWAHL.zeit * 60;
-  const pool = poolAktiv().filter(u => geraetErlaubt(u, AUSWAHL.geraete));   // Gerätefilter gilt auch für Auf-/Abwärmen
+  const nicht = new Set(AUSWAHL.nicht);
+  const fest = AUSWAHL.fest.filter(id => !nicht.has(id)).map(exById).filter(Boolean);
+  let pool = poolAktiv().filter(u => geraetErlaubt(u, AUSWAHL.geraete) && !nicht.has(u.id));   // Gerätefilter gilt auch für Auf-/Abwärmen; „Nicht dabei“ überall weg
+  // Ähnlich-Gruppen: höchstens eine Übung je Gruppe im ganzen Training (feste kommen immer und sperren die übrigen ihrer Gruppe)
+  const gesperrt = new Set(), gesehen = new Set();
+  for(const u of mischen(pool)){
+    if(gesehen.has(u.id)) continue;
+    const g = aehnlichGruppe(u.id); g.forEach(id => gesehen.add(id));
+    if(g.size < 2) continue;
+    const festIn = fest.filter(f => g.has(f.id));
+    g.forEach(id => { if(festIn.length ? !festIn.some(f => f.id === id) : id !== u.id) gesperrt.add(id); });
+  }
+  fest.forEach(f => { if(!gesehen.has(f.id)) aehnlichGruppe(f.id).forEach(id => { if(!fest.some(x => x.id === id)) gesperrt.add(id); }); });
+  pool = pool.filter(u => !gesperrt.has(u.id));
   const nachKat = k => pool.filter(u => hatKat(u, k));
-  const kats = AUSWAHL.kats.size ? [...AUSWAHL.kats] : HAUPT.map(k => k.id);
-  const fest = AUSWAHL.fest.map(exById).filter(Boolean);   // „📌 Fest dabei“: auf jeden Fall im Hauptteil, auch außerhalb von Kategorien/Geräten
+  const kats = AUSWAHL.kats.size ? [...AUSWAHL.kats] : HAUPT.map(k => k.id);   // „📌 Fest dabei“: auf jeden Fall im Hauptteil, auch außerhalb von Kategorien/Geräten
   const mitFest = (gruppen, f = fest) => f.length ? [...gruppen, f] : gruppen;   // eigene Gruppe → wechselt sich mit den Kategorien ab
   const haupt = kats.map(nachKat).filter(g => g.length);
   if(!haupt.length && !fest.length) return null;
@@ -1763,7 +1799,7 @@ function erstellePlan(){
   const geraete = GERAETE.map(g => g.id).filter(g => AUSWAHL.geraete.has(g));
   if(AUSWAHL.geraete.has('ohne')) geraete.unshift('ohne');
   return {art:'zufall', bloecke, kats: AUSWAHL.kats.size ? [...AUSWAHL.kats] : ['Mischung'], geraete, nacheinander: geraeteNacheinanderAktiv(), zeit: AUSWAHL.zeit, pause: S.pause,
-          runden: R || 1, rundenpause: R ? rp : undefined, fest: fest.map(u => u.id)};
+          runden: R || 1, rundenpause: R ? rp : undefined, fest: fest.map(u => u.id), nicht:[...nicht]};
 }
 function planAusGespeichert(p){
   const items = (p.items || []).map(it => { const ex = exById(it.id); return ex ? eintrag(ex, it) : null; }).filter(Boolean);
@@ -1824,19 +1860,92 @@ function trainingZuSession(sess, id){
   return kannWiederholen(v) ? v : null;
 }
 
+/* ---------- Zufalls-Vorschau bearbeiten (v1.17) ----------
+   Mit Runden gelten Änderungen für den Zirkel: dieselbe Position in allen Runden derselben Gruppe (Blöcke teilen sich ggf. dasselbe items-Array). */
+function vorschauListen(bi){
+  const b = PLAN.bloecke[bi]; if(!b) return [];
+  const bl = b.runde ? PLAN.bloecke.filter(x => x.runde && x.gruppe === b.gruppe) : [b];
+  return [...new Set(bl.map(x => x.items))];
+}
+const vorschauGruppen = ausser => { const g = new Set(); PLAN.bloecke.forEach((b, bi) => b.items.forEach((e, ii) => { if(!ausser || !ausser(bi, ii, e)) aehnlichGruppe(e.ex.id).forEach(id => g.add(id)); })); return g; };
+function vorschauErsetzen(ziel, id, selbst){
+  if(!PLAN || !ziel) return;
+  const listen = vorschauListen(ziel.bi), alt = listen[0] && listen[0][ziel.ii]; const ex = exById(id);
+  if(!alt || !ex) return;
+  if(selbst){
+    const andere = vorschauGruppen((bi, ii) => vorschauListen(bi).includes(listen[0]) && ii === ziel.ii);
+    if(andere.has(id)) toast('Hinweis: Eine ähnliche Übung ist schon im Training');
+  }
+  const neu = Object.assign(eintrag(ex), {geaendert:true});
+  listen.forEach(l => l[ziel.ii] = neu);
+}
+function vorschauZufall(bi, ii){
+  const b = PLAN.bloecke[bi], alt = vorschauListen(bi)[0][ii];
+  const basisKat = b.titel === 'Aufwärmen' ? ['Aufwärmen'] : b.titel === 'Abwärmen' ? ['Abwärmen'] : alt.ex.kategorien.filter(k => k !== 'Aufwärmen' && k !== 'Abwärmen');
+  const nicht = new Set(PLAN.nicht || []), geraete = new Set(PLAN.geraete || []);
+  const imTraining = new Set(PLAN.bloecke.flatMap(x => x.items.map(e => e.ex.id)));
+  const belegt = vorschauGruppen((bj, ij) => vorschauListen(bj).includes(vorschauListen(bi)[0]) && ij === ii);
+  const kand = poolAktiv().filter(u => u.id !== alt.ex.id && !nicht.has(u.id) && geraetErlaubt(u, geraete) && u.kategorien.some(k => basisKat.includes(k)) && !belegt.has(u.id));
+  if(!kand.length){ toast('Keine passende Übung gefunden'); return false; }
+  const schluessel = bi + '/' + ii; PLAN.versucht = PLAN.versucht || {};
+  const vers = PLAN.versucht[schluessel] = PLAN.versucht[schluessel] || new Set();
+  vers.add(alt.ex.id);
+  let wahl = kand.filter(u => !imTraining.has(u.id) && !vers.has(u.id));
+  if(!wahl.length) wahl = kand.filter(u => !vers.has(u.id));
+  if(!wahl.length){ vers.clear(); vers.add(alt.ex.id); wahl = kand; }   // alle durch: wieder von vorn
+  vorschauErsetzen({bi, ii}, wahl[Math.floor(Math.random() * wahl.length)].id);
+  return true;
+}
+function vorschauMenu(bi, ii){
+  const listen = vorschauListen(bi), e = listen[0] && listen[0][ii]; if(!e) return;
+  const gesamt = PLAN.bloecke.reduce((n, b) => n + b.items.length, 0);
+  modal(`<h2>${esc(e.ex.name)}</h2><p style="margin:0 0 12px">${wertText(e)}${PLAN.runden > 1 && PLAN.bloecke[bi].runde ? ' · gilt für alle Runden' : ''}</p>
+    <div class="vm-liste">
+      <button class="btn zweit" data-a="zufall">🔀 Zufällig ersetzen</button>
+      <button class="btn zweit" data-a="selbst">🔍 Selbst auswählen</button>
+      <button class="btn zweit" data-a="wert">✏️ Wert ändern</button>
+      <div class="reihe"><button class="btn zweit" data-a="hoch" ${ii === 0 ? 'disabled' : ''}>↑ Nach oben</button><button class="btn zweit" data-a="runter" ${ii === listen[0].length - 1 ? 'disabled' : ''}>↓ Nach unten</button></div>
+      <button class="btn gefahr" data-a="weg" ${gesamt <= 1 ? 'disabled' : ''}>🗑️ Entfernen</button>
+      <button class="btn zweit" data-a="zu">Schließen</button>
+    </div>`, async (ev, zu, m) => {
+    const a = ev.target.closest('[data-a]'); if(!a && ev.target !== m) return;
+    if(a && a.disabled) return;
+    zu();
+    const was = a && a.dataset.a;
+    if(was === 'zufall'){ if(vorschauZufall(bi, ii)){ renderPlan(); vorschauMenu(bi, ii); } return; }
+    if(was === 'selbst'){ navigiere('auswahl', true, {zweck:'ersetzen', ziel:{bi, ii}}); return; }
+    if(was === 'wert'){
+      const v = await wertWaehlen(e.ex, {modus:e.modus, wert:e.wert}); if(!v) return;
+      const neu = Object.assign(eintrag(e.ex, v), {geaendert:true, wertGeaendert:true});
+      listen.forEach(l => l[ii] = neu);
+    } else if(was === 'hoch' || was === 'runter'){
+      const j = was === 'hoch' ? ii - 1 : ii + 1;
+      listen.forEach(l => { [l[ii], l[j]] = [l[j], l[ii]]; l[j].geaendert = true; });
+    } else if(was === 'weg'){
+      listen.forEach(l => l.splice(ii, 1));
+      PLAN.bloecke = PLAN.bloecke.filter(b => b.items.length);
+      if(PLAN.bloecke.every(b => !b.runde)) PLAN.runden = PLAN.runden || 1;
+    } else return;
+    PLAN.versucht = {};
+    renderPlan();
+  });
+}
+
 function renderPlan(){
   const el = $('#s-plan');
   if(!PLAN){ el.innerHTML = ''; return; }
   const info = planInfo(PLAN);
   const fest = new Set(PLAN.fest || []);
-  const zeile = (e, nr) => `<div class="plan-item"><span class="nr">${nr}</span>${thumb(e.ex)}<div><b>${fest.has(e.ex.id) ? '📌 ' : ''}${esc(e.ex.name)}</b><span>${e.ex.einseitig ? '2 × ' : ''}${wertText(e)}${e.ex.einseitig ? ' · einseitig' : ''} · ${esc(katText(e.ex))}</span></div></div>`;
+  const bearbeitbar = PLAN.art === 'zufall';   // v1.17: Übungen in der Zufalls-Vorschau ändern
+  const zeile = (e, nr, bi, ii) => `<div class="plan-item ${bearbeitbar ? 'tippbar' : ''}" ${bearbeitbar ? `data-pb="${bi}" data-pi="${ii}"` : ''}><span class="nr">${nr}</span>${thumb(e.ex)}<div><b>${fest.has(e.ex.id) ? '📌 ' : ''}${esc(e.ex.name)}${e.geaendert ? ' <em class="geaendert">✎</em>' : ''}</b><span>${e.ex.einseitig ? '2 × ' : ''}${wertText(e)}${e.ex.einseitig ? ' · einseitig' : ''} · ${esc(katText(e.ex))}</span></div></div>`;
   let liste;
   if(PLAN.art === 'plan'){
     liste = `<div class="card"><h3>🔁 Zirkel · ${PLAN.runden} ${PLAN.runden===1?'Runde':'Runden'}</h3>${PLAN.items.map((e, i) => zeile(e, i+1)).join('')}</div>`;
   } else {
     let nr = 0;
-    liste = PLAN.bloecke.filter(b => b.items.length && (!b.runde || b.runde === 1)).map(b => b.runde ? `<div class="card"><h3>${b.geraet ? esc(b.titel.split(' · ')[0]) + ' · ' : ''}🔁 ${PLAN.runden} Runden</h3>${b.items.map(e => zeile(e, ++nr)).join('')}
-      <p class="info-text" style="margin:6px 0 0">Läuft ${PLAN.runden}× in dieser Reihenfolge · ${PLAN.rundenpause} s Pause zwischen den Runden</p></div>` : `<div class="card"><h3>${b.geraet ? '' : b.titel === 'Aufwärmen' ? '☀️ ' : b.titel === 'Abwärmen' ? '🌙 ' : '💪 '}${b.titel}</h3>${b.items.map(e => zeile(e, ++nr)).join('')}</div>`).join('');
+    liste = PLAN.bloecke.map((b, bi) => [b, bi]).filter(([b]) => b.items.length && (!b.runde || b.runde === 1)).map(([b, bi]) => b.runde ? `<div class="card"><h3>${b.geraet ? esc(b.titel.split(' · ')[0]) + ' · ' : ''}🔁 ${PLAN.runden} Runden</h3>${b.items.map((e, ii) => zeile(e, ++nr, bi, ii)).join('')}
+      <p class="info-text" style="margin:6px 0 0">Läuft ${PLAN.runden}× in dieser Reihenfolge · ${PLAN.rundenpause} s Pause zwischen den Runden</p></div>` : `<div class="card"><h3>${b.geraet ? '' : b.titel === 'Aufwärmen' ? '☀️ ' : b.titel === 'Abwärmen' ? '🌙 ' : '💪 '}${b.titel}</h3>${b.items.map((e, ii) => zeile(e, ++nr, bi, ii)).join('')}</div>`).join('');
+    if(bearbeitbar) liste = '<p class="info-text" style="margin:-4px 2px 10px;font-size:.8rem">Tippe auf eine Übung, um sie zu ändern.</p>' + liste;
   }
   el.innerHTML = `
     <div class="kopf"><button class="icon-btn" id="p-zur">${I.zurueck}</button><div style="flex:1"><h1>${PLAN.art === 'plan' ? esc(PLAN.name) : PLAN.wiederholung ? '🔁 Nochmal' : 'Dein Training'}</h1><div class="sub">${PLAN.wiederholung ? `Wiederholung vom ${datumTag(PLAN.wiederholung)}` + (PLAN.art === 'plan' ? '' : ' · ') : ''}${PLAN.art === 'plan' ? (PLAN.wiederholung ? '' : 'Fester Plan') : esc(PLAN.kats.join(' · ')) + ((PLAN.geraete || []).length ? ' · ' + PLAN.geraete.map(g => geraet(g).emoji + ' ' + geraetName(g)).join(', ') : '')}</div></div></div>
@@ -1857,13 +1966,14 @@ function renderPlan(){
     </div>`;
   el.querySelector('#p-zur').onclick = zurueck;
   el.querySelector('#p-los').onclick = starteTraining;
+  el.querySelectorAll('[data-pb]').forEach(b => b.onclick = () => vorschauMenu(+b.dataset.pb, +b.dataset.pi));
   const neu = el.querySelector('#p-neu'); if(neu) neu.onclick = () => { const p = erstellePlan(); if(!p){ toast('Keine Übungen für diese Auswahl'); return; } PLAN = p; renderPlan(); };
   const save = el.querySelector('#p-save'); if(save) save.onclick = async () => {
     const name = await eingabe('Als Plan speichern', 'Wie soll der Plan heißen?', PLAN.art === 'plan' ? PLAN.name : `Mix ${new Date().toLocaleDateString('de-DE')}`);
     if(!name) return;
     const rund = PLAN.runden > 1;   // mit Runden: nur eine Runde als Zirkel speichern, Runden und Rundenpause übernehmen
     const p = {id:neueId('p'), name, profil:PROFIL, runden: rund ? PLAN.runden : 1, pause:PLAN.pause, rundenpause: rund ? PLAN.rundenpause : undefined,
-               items:PLAN.bloecke.filter(b => !rund || b.runde === 1).flatMap(b => b.items.map(e => PLAN.wiederholung ? {id:e.ex.id, modus:e.modus, wert:e.wert} : {id:e.ex.id})), geaendert:Date.now()};
+               items:PLAN.bloecke.filter(b => !rund || b.runde === 1).flatMap(b => b.items.map(e => PLAN.wiederholung || e.wertGeaendert ? {id:e.ex.id, modus:e.modus, wert:e.wert} : {id:e.ex.id})), geaendert:Date.now()};
     planLokalSpeichern(p); await bauePool();
     toast(`Plan „${name}“ gespeichert`);
   };
@@ -1896,7 +2006,7 @@ function bauePhasen(plan){
   return {ph, anzahl:items.length};
 }
 function starteTraining(){
-  AUSWAHL.fest = [];   // „Fest dabei“ gilt nur für dieses Training
+  AUSWAHL.fest = []; AUSWAHL.nicht = [];   // „Fest dabei“ / „Nicht dabei“ gelten nur für dieses Training
   const {ph, anzahl} = bauePhasen(PLAN);
   starteTimer(ph, anzahl, PLAN, null);
 }
@@ -3756,14 +3866,15 @@ function freiPauseStopp(still){
 let AUSW = null, AUSW_FILTER = 'Alle', AUSW_GERAET = 'Alle';
 function renderAuswahl(arg){
   if(arg && (!AUSW || AUSW.token !== arg.token)){
-    const slots = arg.zweck === 'slots' || arg.zweck === 'fest';   // Abenteuer-Angriffe (max. slotAnzahl()) und „Fest dabei“: Vorauswahl ist bearbeitbar
-    AUSW = {zweck:arg.zweck, token:arg.token, gewaehlt: slots ? [...(arg.vorauswahl || [])] : [], vorher:new Set(slots ? [] : arg.vorauswahl || []), suche:''};
+    const slots = ['slots', 'fest', 'nicht', 'aehnlich'].includes(arg.zweck);   // Abenteuer-Angriffe (max. slotAnzahl()) und „Fest dabei“: Vorauswahl ist bearbeitbar
+    AUSW = {zweck:arg.zweck, ohne:arg.ohne, ziel:arg.ziel, token:arg.token, gewaehlt: slots ? [...(arg.vorauswahl || [])] : [], vorher:new Set(slots ? [] : arg.vorauswahl || []), suche:''};
   }
   if(!AUSW) return;
   const el = $('#s-auswahl');
   const plan = AUSW.zweck === 'plan';
   const q = AUSW.suche.toLowerCase();
-  const liste = poolAktiv().filter(u => (AUSW_FILTER === 'Alle' || hatKat(u, AUSW_FILTER)) && geraetFilter(u, AUSW_GERAET) && (!q || u.name.toLowerCase().includes(q)));
+  const einzeln = AUSW.zweck === 'ersetzen';   // Einfachauswahl: Übung in der Vorschau ersetzen
+  const liste = (AUSW.zweck === 'aehnlich' ? POOL : poolAktiv()).filter(u => u.id !== AUSW.ohne).filter(u => (AUSW_FILTER === 'Alle' || hatKat(u, AUSW_FILTER)) && geraetFilter(u, AUSW_GERAET) && (!q || u.name.toLowerCase().includes(q)));
   el.innerHTML = `
     <div class="kopf"><button class="icon-btn" id="a-zur">${I.zurueck}</button><div style="flex:1"><h1>Übungen wählen</h1><div class="sub">${AUSW.gewaehlt.length}${AUSW.zweck === 'slots' ? ` von ${slotAnzahl()} Angriffen` : ' ausgewählt'}${plan ? ' · in Tipp-Reihenfolge' : ''}</div></div></div>
     <input class="suche" id="a-suche" placeholder="Suchen …" value="${esc(AUSW.suche)}" autocomplete="off">
@@ -3773,7 +3884,7 @@ function renderAuswahl(arg){
       const i = AUSW.gewaehlt.indexOf(ex.id), dabei = AUSW.vorher.has(ex.id);
       return `<button class="wahl-item ${i >= 0 ? 'an' : ''}" data-id="${esc(ex.id)}" ${dabei ? 'style="opacity:.5"' : ''}>${thumb(ex)}<div class="info"><b>${esc(ex.name)}</b><span>${exMeta(ex)} · ${esc(katText(ex))}${geraetEmojis(ex)}${dabei ? ' · schon dabei' : ''}</span></div><span class="haken">${i >= 0 ? (plan ? i+1 : '✓') : ''}</span></button>`;
     }).join('') || `<div class="leer-box"><span class="em">🔍</span>Keine Übungen gefunden</div>`}</div>
-    <div class="unten-leiste"><button class="btn" id="a-ok" ${AUSW.gewaehlt.length || AUSW.zweck === 'fest' ? '' : 'style="opacity:.5"'}>${AUSW.zweck === 'frei' ? `${I.play} Los geht's` : AUSW.zweck === 'slots' || AUSW.zweck === 'fest' ? `${I.check} Übernehmen` : `${I.check} Hinzufügen`} (${AUSW.gewaehlt.length})</button></div>`;
+    ${einzeln ? '' : `<div class="unten-leiste"><button class="btn" id="a-ok" ${AUSW.gewaehlt.length || ['fest', 'nicht', 'aehnlich'].includes(AUSW.zweck) ? '' : 'style="opacity:.5"'}>${AUSW.zweck === 'frei' ? `${I.play} Los geht's` : ['slots', 'fest', 'nicht', 'aehnlich'].includes(AUSW.zweck) ? `${I.check} Übernehmen` : `${I.check} Hinzufügen`} (${AUSW.gewaehlt.length})</button></div>`}`;
   el.querySelector('#a-zur').onclick = zurueck;
   const s = el.querySelector('#a-suche');
   s.oninput = e => { AUSW.suche = e.target.value; const pos = e.target.selectionStart; renderAuswahl(); const n = $('#a-suche'); n.focus(); n.setSelectionRange(pos, pos); };
@@ -3781,12 +3892,14 @@ function renderAuswahl(arg){
   el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { AUSW_GERAET = b.dataset.g; renderAuswahl(); });
   el.querySelectorAll('[data-id]').forEach(b => b.onclick = () => {
     const id = b.dataset.id, i = AUSW.gewaehlt.indexOf(id);
+    if(einzeln){ const ziel = AUSW.ziel; AUSW = null; vorschauErsetzen(ziel, id, true); zurueck(); return; }
     if(i < 0 && AUSW.zweck === 'slots' && AUSW.gewaehlt.length >= slotAnzahl()){ toast(`Höchstens ${slotAnzahl()} Angriffe – erst einen abwählen`); return; }
     i >= 0 ? AUSW.gewaehlt.splice(i, 1) : AUSW.gewaehlt.push(id);
     const y = window.scrollY; renderAuswahl(); window.scrollTo(0, y);
   });
+  if(einzeln) return;
   el.querySelector('#a-ok').onclick = () => {
-    if(!AUSW.gewaehlt.length && AUSW.zweck !== 'fest'){ toast('Bitte mindestens eine Übung wählen'); return; }
+    if(!AUSW.gewaehlt.length && !['fest', 'nicht', 'aehnlich'].includes(AUSW.zweck)){ toast('Bitte mindestens eine Übung wählen'); return; }
     const ids = [...AUSW.gewaehlt], zweck = AUSW.zweck; AUSW = null;
     if(zweck === 'frei'){
       audioInit();
@@ -3799,7 +3912,11 @@ function renderAuswahl(arg){
     } else if(zweck === 'slots'){
       AB.slots = ids; abSpeichern(); zurueck();
     } else if(zweck === 'fest'){
-      AUSWAHL.fest = ids; zurueck();
+      AUSWAHL.fest = ids; AUSWAHL.nicht = AUSWAHL.nicht.filter(id => !ids.includes(id)); zurueck();   // eine Übung steht nur in einer Liste
+    } else if(zweck === 'nicht'){
+      AUSWAHL.nicht = ids; AUSWAHL.fest = AUSWAHL.fest.filter(id => !ids.includes(id)); zurueck();
+    } else if(zweck === 'aehnlich'){
+      if(EDIT) EDIT.aehnlich = ids; zurueck();
     }
   };
 }
@@ -3987,8 +4104,8 @@ function renderEdit(arg){
   if(arg && (arg.id || arg.neu) && (!EDIT || EDIT.token !== arg.token)){
     const ex = arg.id ? exById(arg.id) : null;
     const werte = {}; PROFILE.forEach(p => werte[p.id] = ex ? Object.assign({}, ex.werte[p.id]) : {modus:'zeit', wert:null});
-    EDIT = ex ? {id:ex.id, name:ex.name, kategorien:[...ex.kategorien], geraete:[...ex.geraete], staerke:ex.staerke, profile:[...ex.profile], werte, beschreibung:ex.beschreibung||'', einseitig:!!ex.einseitig, bilder:[...(ex.bilder||[])], quelle:ex.quelle, neu:false, token:arg.token}
-              : {id:null, name:'', kategorien: FILTER !== 'Alle' ? [FILTER] : [], geraete: FILTER_GERAET !== 'Alle' && FILTER_GERAET !== 'ohne' ? [FILTER_GERAET] : [], staerke:2, profile:[FILTER_PROFIL !== 'Alle' ? FILTER_PROFIL : PROFIL], werte, beschreibung:'', einseitig:false, bilder:[], neu:true, token:arg.token};
+    EDIT = ex ? {id:ex.id, name:ex.name, aehnlich:(ex.aehnlich || []).filter(id => exById(id) && id !== ex.id), kategorien:[...ex.kategorien], geraete:[...ex.geraete], staerke:ex.staerke, profile:[...ex.profile], werte, beschreibung:ex.beschreibung||'', einseitig:!!ex.einseitig, bilder:[...(ex.bilder||[])], quelle:ex.quelle, neu:false, token:arg.token}
+              : {id:null, name:'', aehnlich:[], kategorien: FILTER !== 'Alle' ? [FILTER] : [], geraete: FILTER_GERAET !== 'Alle' && FILTER_GERAET !== 'ohne' ? [FILTER_GERAET] : [], staerke:2, profile:[FILTER_PROFIL !== 'Alle' ? FILTER_PROFIL : PROFIL], werte, beschreibung:'', einseitig:false, bilder:[], neu:true, token:arg.token};
   }
   if(!EDIT) return;
   const el = $('#s-edit');
@@ -4010,6 +4127,9 @@ function renderEdit(arg){
     </div></div>` : ''}
     <div class="feld"><label>Fotos & Videos <span class="muted" style="font-weight:600">· Videos bis ${VIDEO_MAX_MB} MB</span></label><div class="bilder" id="e-bilder"></div></div>
     <div class="feld"><label>Beschreibung</label><textarea id="e-besch" placeholder="Wie geht die Übung? Worauf achten?">${esc(EDIT.beschreibung)}</textarea></div>
+    <div class="feld"><label>Ähnlich zu … <span class="muted" style="font-weight:600">· im Zufallstraining kommt nur eine davon</span></label>
+      <div class="chips">${EDIT.aehnlich.map(exById).filter(Boolean).map(x => `<button class="chip an fest-chip" data-ae-weg="${esc(x.id)}">${esc(x.name)} <span>✕</span></button>`).join('')}
+      <button class="chip" id="e-aehnlich">+ Übung</button></div></div>
     <div class="feld"><button class="schalter" id="e-seit"><div>Einseitige Übung<small>Läuft links und rechts direkt hintereinander</small></div><span class="toggle ${EDIT.einseitig?'an':''}"></span></button></div>
     <button class="btn" id="e-save" style="margin-top:8px">Speichern</button>
     ${EDIT.id && (LEISTUNG[EDIT.id] || []).length ? `<button class="btn zweit" id="e-stat" style="margin-top:10px">📈 Statistik</button>` : ''}
@@ -4040,6 +4160,8 @@ function renderEdit(arg){
   });
   el.querySelector('#e-seit').onclick = () => { EDIT.einseitig = !EDIT.einseitig; el.querySelector('#e-seit .toggle').classList.toggle('an', EDIT.einseitig); };
   el.querySelector('#e-save').onclick = speichereEdit;
+  el.querySelector('#e-aehnlich').onclick = () => navigiere('auswahl', true, {zweck:'aehnlich', vorauswahl:[...EDIT.aehnlich], ohne:EDIT.id});
+  el.querySelectorAll('[data-ae-weg]').forEach(b => b.onclick = () => { EDIT.aehnlich = EDIT.aehnlich.filter(id => id !== b.dataset.aeWeg); renderEdit(); });
   const est = el.querySelector('#e-stat'); if(est) est.onclick = () => navigiere('uebungstat', true, {id:EDIT.id});
   const del = el.querySelector('#e-del'); if(del) del.onclick = loescheEdit;
 }
@@ -4476,8 +4598,18 @@ async function speichereEdit(){
   const rec = {id: EDIT.id || neueId(), name:EDIT.name.trim(), kategorien:[...EDIT.kategorien].sort((a, b) => reihe(a) - reihe(b)),
                geraete:GERAETE.map(g => g.id).filter(g => EDIT.geraete.includes(g)), staerke:EDIT.staerke,
                profile:PROFILE.map(p => p.id).filter(p => EDIT.profile.includes(p)), werte:EDIT.werte, beschreibung:EDIT.beschreibung.trim(),
-               einseitig:!!EDIT.einseitig, bilder:EDIT.bilder, geaendert:Date.now()};
-  await DB.put(rec); await bauePool();
+               einseitig:!!EDIT.einseitig, aehnlich:EDIT.aehnlich.filter(id => exById(id) && id !== EDIT.id), bilder:EDIT.bilder, geaendert:Date.now()};
+  await DB.put(rec);
+  // Ähnlich-Verknüpfung symmetrisch halten: Gegenrichtung bei den anderen Übungen ergänzen bzw. entfernen (lokal speichern)
+  for(const u of POOL){
+    if(u.id === rec.id) continue;
+    const soll = rec.aehnlich.includes(u.id), hat = (u.aehnlich || []).includes(rec.id);
+    if(soll === hat) continue;
+    const kopie = Object.assign({}, u, {aehnlich: soll ? [...(u.aehnlich || []), rec.id] : u.aehnlich.filter(id => id !== rec.id), geaendert:Date.now()});
+    delete kopie.quelle; delete kopie.neu;
+    await DB.put(kopie);
+  }
+  await bauePool();
   toast(EDIT.neu ? 'Übung angelegt' : 'Gespeichert');
   EDIT = null; zurueck();
 }
@@ -4527,7 +4659,7 @@ async function exportieren(){
         files.push({name:pfad, data:new Uint8Array(await blob.arrayBuffer())}); pfade.push(pfad);
       }catch(err){ console.warn('Datei fehlt', b, err); }
     }
-    liste.push({id:ex.id, name:ex.name, kategorien:ex.kategorien, geraete:ex.geraete, staerke:ex.staerke, profile:ex.profile, werte:ex.werte, beschreibung:ex.beschreibung||'', einseitig:!!ex.einseitig, bilder:pfade, geaendert:ex.geaendert||0});
+    liste.push({id:ex.id, name:ex.name, kategorien:ex.kategorien, geraete:ex.geraete, staerke:ex.staerke, profile:ex.profile, werte:ex.werte, beschreibung:ex.beschreibung||'', einseitig:!!ex.einseitig, aehnlich:(ex.aehnlich || []).filter(id => exById(id)), bilder:pfade, geaendert:ex.geaendert||0});
   }
   const plaene = PLAENE.map(p => Object.assign({id:p.id, name:p.name, profil:p.profil}, p.art === 'frei' ? {art:'frei'} : {runden:p.runden, pause:p.pause, rundenpause:p.rundenpause}, {items:p.items, geaendert:p.geaendert||0}));
   const json = {app:'FlivFit', stand:new Date().toISOString(), uebungen:liste, plaene};

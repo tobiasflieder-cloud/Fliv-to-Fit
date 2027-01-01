@@ -48,6 +48,10 @@ Bei jeder Änderung beide Stellen anpassen, sonst laden die Handys das Update ni
     Im Training: Fotos wechseln alle 2,5 s, Videos laufen stumm bis zum Ende (einziges Medium: in Schleife), siehe `zeigeMedium()`.
     Der Service Worker lädt Videos immer komplett und cacht sie, damit sie offline laufen.
   - Ältere Felder (`kategorie`, `dauer`) werden in `norm()` automatisch umgewandelt.
+  - `aehnlich` (v1.17): IDs ähnlicher Übungen, fehlt → `[]` (`norm()`), Export schreibt es mit (nur existierende IDs). Im Übungs-Editor Feld „Ähnlich zu …“
+    (Chips + „+ Übung“, Auswahl-Zweck `'aehnlich'` aus dem ganzen Pool). **Symmetrisch:** `speichereEdit()` ergänzt/entfernt die Gegenrichtung bei den anderen
+    Übungen und speichert diese lokal (`geaendert` neu). `aehnlichGruppe(id)` = alle über `aehnlich` verbundenen Übungen (beide Richtungen, mehrere Ecken,
+    gelöschte ignoriert). Wirkt nur im Zufallstraining, nicht bei Plänen/Frei.
   - `staerke`: 1–3 Sterne, „Wie anstrengend?“ (für das Abenteuer). Fehlt sie, setzt `norm()` 2.
   - `geraete`: Liste aus `GERAETE` (Hantel, Kettlebell, Theraband, Ringe, Klimmzugstange, Liegestützgriffe); leeres Array = „Ohne Gerät“.
     Fehlt das Feld (z. B. ältere lokale Kopien am Handy), setzt `norm()` den Standard aus `STD_GERAETE`, sonst `[]`.
@@ -94,10 +98,20 @@ Arme, Beine, Bauch, Rücken, Po, Schulter, Hüfte, Beckenboden, Ganzkörper (9 H
   Hauptteil (auch außerhalb der Kategorien/Geräte), als eigene Gruppe in `rundenFolge()`; `festSichern()` fügt fehlende gleichmäßig verteilt ein und
   streicht dafür andere Übungen (die häufigste zuerst). Mit Runden in jeder Runde, mit „Geräte nacheinander“ in der passenden Gerätegruppe (sonst wie ohne Gerät).
   Nur feste Übungen passend → Training nur daraus. Vorschau: 📌 vor dem Namen, Hinweis „Dauert ca. X statt Y Min“. Liste wird beim Start (`starteTraining`)
-  und Profilwechsel geleert; „Neu mischen“ behält sie. `PLAN.fest` = IDs. Auf-/Abwärmen je einmal. **Rundenpause** (`rundenPause()`, Einstellung
+  und Profilwechsel geleert; „Neu mischen“ behält sie. `PLAN.fest` = IDs.
+  **„🚫 Nicht dabei“** (v1.17, `AUSWAHL.nicht`, direkt unter „Fest dabei“, Auswahl-Zweck `'nicht'`): diese Übungen lässt `erstellePlan()` überall weg
+  (Hauptteil, Auf-/Abwärmen, Runden, Gerätegruppen, Ersetzen in der Vorschau, `PLAN.nicht`). Eine Übung steht nur in einer der beiden Listen (Auswahl in einer
+  entfernt sie aus der anderen). Geleert wie `fest`. **Ähnlich-Gruppen:** `erstellePlan()` sperrt vorab pro Gruppe alle bis auf eine zufällige Übung
+  (über das ganze Training); feste Übungen kommen immer (auch zwei ähnliche) und sperren die übrigen ihrer Gruppe. Auf-/Abwärmen je einmal. **Rundenpause** (`rundenPause()`, Einstellung
   „Rundenpause“ 10–120 s, Standard Pause × 1,5): `bauePhasen()` nimmt sie zwischen Runden derselben Gruppe (Pause-Phase mit `hinweis` „Gleich Runde 3“),
   `planInfo()` rechnet sie mit. Vorschau „🔁 3 Runden“ mit den N Übungen; „Als Plan speichern“ übernimmt Runden, Pause und `rundenpause`
   (Pläne haben optional `rundenpause`, im Plan-Editor einstellbar ab 2 Runden).
+- **Zufalls-Vorschau bearbeiten** (v1.17, nur `PLAN.art === 'zufall'`, auch „Nochmal machen“ einer Zufalls-Wiederholung): Tippen auf eine Übung
+  (`.plan-item[data-pb][data-pi]` = Block-/Item-Index) → `vorschauMenu()`: 🔀 Zufällig ersetzen (`vorschauZufall()`: gemeinsame Kategorie bzw. Auf-/Abwärmen,
+  erlaubte Geräte, nicht „Nicht dabei“, keine schon enthaltene Ähnlich-Gruppe, möglichst neu; `PLAN.versucht` merkt bereits gezeigte), 🔍 Selbst auswählen
+  (Auswahl-Zweck `'ersetzen'`, Einfachauswahl, Warnung bei ähnlicher Übung), ✏️ Wert ändern (`wertWaehlen()`, `wertGeaendert`), ↑/↓, 🗑️ Entfernen
+  (mind. eine bleibt). `vorschauListen(bi)` liefert die betroffenen `items`-Arrays: mit Runden dieselbe Position in allen Runden derselben `gruppe`.
+  Geänderte Einträge haben `geaendert:true` (✎). „Neu mischen“ verwirft, 💾 speichert den Stand (geänderte Werte mit `modus`/`wert`), der Verlauf-`ablauf` auch.
 - **Plan**: fester Zirkel mit Runden und eigener Pause, optional eigene Werte pro Übung.
 - **Frei**: ohne Timer, Wiederholungen/Sekunden pro Durchgang eintragen, Pausen-Uhr.
   Frei-Pläne: im Reiter Frei anlegen (`renderFreiPlanEdit`: Name, Übungen in fester Reihenfolge, Sätze pro Übung 1–10), starten (`freiPlanStarten`).
